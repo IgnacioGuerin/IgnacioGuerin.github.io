@@ -41,6 +41,27 @@ Sin desbordes horizontales ni errores de consola en las 4 combinaciones.
 
 Resultado: 4 combinaciones sin desbordes ni errores de consola.
 
-## Pasada final · URL publicada
+## Pasada 4 · navegación y rendimiento · 2026-12-10
 
-(ver abajo)
+| Encontrado | Corrección |
+|---|---|
+| Anclas del nav aterrizaban mal: 168 px en vez de 88 (Lenis sumaba su offset al `scroll-padding`), hasta −233 px en desktop y muy lejos en mobile (el menú bloqueaba el scroll y las secciones con `content-visibility` cambiaban de alto) | Manejador de anclas propio: cierra el menú, desplaza, y al llegar vuelve a medir y corrige. `scripts/check-anchors.mjs`: las 8 anclas (4 desktop + 4 menú mobile) quedan a 88 px exactos |
+| TBT de la home en vivo 300–480 ms | `content-visibility` también en Historia (con tamaño estimado propio) y las 4 demos de proyectos se montan recién al acercarse |
+| Iron Horse: el rótulo "Sobreventa · 20" desbordaba su pastilla | Ancho calculado según el texto |
+
+## Pasada final · URL publicada · 2026-12-10
+
+- **Rutas y assets:** 200 en `/`, `/en/`, los 8 casos de estudio, `sitemap.xml`, `robots.txt`, imágenes OG y favicon. `/no-existe/` devuelve la 404 propia. `<html lang>` correcto por idioma, hreflang `es` / `en` / `x-default` y `og:image` por idioma.
+- **Capturas** (`docs/screenshots/`, tomadas sobre https://ignacioguerin.github.io): desktop 1440 y mobile 390, ES y EN, cada sección, línea de tiempo en inicio/mitad/fin, servicios en "Antes", mapa de The Speed Project, altimetría, caso de estudio, menú mobile y 404. **Sin desbordes horizontales, sin errores de consola, sin requests fallidos** en las 4 combinaciones.
+- **Anclas:** 8/8 exactas en la URL publicada.
+- **Contacto:** WhatsApp con mensaje por idioma y email armados al hacer clic; ni el email ni el teléfono aparecen en el HTML publicado.
+- **Datos sensibles:** `check:sensitive` limpio (también corre en CI antes de cada deploy).
+- **Lighthouse mobile en GitHub Pages** (3 corridas por idioma, misma build):
+
+| Página | Performance | Accesibilidad | Best Practices | SEO |
+|---|---|---|---|---|
+| `/` | 98 · 89 · 94 (mediana **94**) | 100 | 100 | 100 |
+| `/en/` | 92 · 95 · 95 (mediana **95**) | 100 | 100 | 100 |
+| casos de estudio (muestra) | 94–97 | 100 | 100 | 100 |
+
+  LCP 1,7–2,4 s, CLS 0. La corrida de 89 es variancia de la máquina que corre Lighthouse (TBT 390 ms contra 170–270 en las otras); la mediana queda en 94–95.

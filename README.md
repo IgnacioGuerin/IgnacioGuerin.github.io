@@ -61,6 +61,7 @@ npm run lint              # TypeScript estricto
 npm run check:sensitive   # sin nombres de clientes, números internos ni contacto en texto plano
 npm run shots             # capturas Playwright: desktop 1440 y mobile 390, ES y EN → docs/screenshots/
 node scripts/lighthouse.mjs [url...]   # Lighthouse mobile (por defecto, el sitio local)
+node scripts/check-anchors.mjs [base]  # las anclas del nav aterrizan exactas (desktop y mobile)
 ```
 
 `npm run shots` necesita el sitio corriendo (`npm start`). Acepta `--base=https://ignacioguerin.github.io` para revisar lo publicado y `--only=es-mobile,en-desktop` para una parte.

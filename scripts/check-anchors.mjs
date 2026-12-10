@@ -1,3 +1,5 @@
+// Verifica que cada ancla del nav (desktop y menú mobile) deje la sección justo debajo del nav (88 px).
+// Uso: node scripts/check-anchors.mjs [base]   (por defecto http://localhost:4173)
 import { chromium } from "playwright";
 const base = process.argv[2] ?? "http://localhost:4173";
 const b = await chromium.launch();
