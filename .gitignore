@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+dist/
+.env*
+*.log
+# fotos crudas y perfiles de navegador: nunca al repo
+assets-raw/
+.browser-profile/
+.nacho-portfolio-chrome/
+playwright-report/
+test-results/
