@@ -4,6 +4,7 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 
 const root = path.resolve(import.meta.dirname, "..", "out");
 const port = Number(process.env.PORT ?? 4173);
@@ -20,7 +21,12 @@ createServer(async (req, res) => {
   if (url.endsWith("/")) file = path.join(file, "index.html");
   try {
     const body = await readFile(file);
-    res.writeHead(200, { "content-type": TYPES[path.extname(file)] ?? "application/octet-stream" }).end(body);
+    const type = TYPES[path.extname(file)] ?? "application/octet-stream";
+    // gzip como GitHub Pages, para que Lighthouse local sea comparable.
+    if (/text|javascript|json|xml|svg/.test(type) && /gzip/.test(String(req.headers["accept-encoding"]))) {
+      return res.writeHead(200, { "content-type": type, "content-encoding": "gzip", vary: "accept-encoding" }).end(gzipSync(body));
+    }
+    res.writeHead(200, { "content-type": type }).end(body);
   } catch {
     try {
       // Sin barra final: probar como carpeta (redirige como Pages).

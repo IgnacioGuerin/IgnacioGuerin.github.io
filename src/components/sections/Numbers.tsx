@@ -6,7 +6,7 @@ export function Numbers({ lang }: { lang: Lang }) {
   const d = getDict(lang).numbers;
   const locale = lang === "es" ? "es-AR" : "en-US";
   return (
-    <section className="on-dark bg-blue py-20 text-white md:py-28" aria-labelledby="numbers-title">
+    <section className="cv on-dark bg-blue py-20 text-white md:py-28" aria-labelledby="numbers-title">
       <div className="container-x">
         <div className="grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-end">
           <div data-reveal>

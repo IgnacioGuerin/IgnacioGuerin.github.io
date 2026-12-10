@@ -6,7 +6,7 @@ const ACCENT = ["#ff4300", "#0466e8", "#12a150", "#7a5af8"];
 export function Process({ lang }: { lang: Lang }) {
   const d = getDict(lang).process;
   return (
-    <section className="bg-sand/60 py-20 md:py-28" aria-labelledby="process-title">
+    <section className="cv bg-sand/60 py-20 md:py-28" aria-labelledby="process-title">
       <div className="container-x">
         <div className="max-w-3xl" data-reveal>
           <p className="kicker">{d.kicker}</p>

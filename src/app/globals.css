@@ -204,6 +204,12 @@
   }
 }
 
+/* Secciones de abajo: el navegador no las dibuja hasta que se acercan (menos trabajo en la carga). */
+.cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}
+
 /* ───────────── Reveal en scroll (lo activa components/Reveal.tsx) ───────────── */
 .js [data-reveal] {
   opacity: 0;

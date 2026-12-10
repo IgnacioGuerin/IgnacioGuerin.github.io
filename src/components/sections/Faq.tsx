@@ -4,7 +4,7 @@ import { getDict } from "@/lib/site";
 export function Faq({ lang }: { lang: Lang }) {
   const d = getDict(lang).faq;
   return (
-    <section className="py-20 md:py-28" aria-labelledby="faq-title">
+    <section className="cv py-20 md:py-28" aria-labelledby="faq-title">
       <div className="container-x grid gap-10 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16">
         <div data-reveal>
           <p className="kicker">{d.kicker}</p>

@@ -1,6 +1,7 @@
 import type { Lang } from "@/content/types";
 import { getDict } from "@/lib/site";
 import { Timeline } from "./Timeline";
+import { MilestoneItem } from "./MilestoneItem";
 
 export function Story({ lang }: { lang: Lang }) {
   const d = getDict(lang).story;
@@ -20,7 +21,14 @@ export function Story({ lang }: { lang: Lang }) {
             {d.intro}
           </p>
         </div>
-        <Timeline d={d} />
+        <Timeline
+          d={{ yearLabel: d.yearLabel, kmLabel: d.kmLabel, kmHint: d.kmHint, legend: d.legend }}
+          ms={d.milestones.map((m) => ({ year: m.year, km: m.km, special: m.special }))}
+        >
+          {d.milestones.map((m, i) => (
+            <MilestoneItem key={m.id} m={m} i={i} d={d} />
+          ))}
+        </Timeline>
       </div>
     </section>
   );

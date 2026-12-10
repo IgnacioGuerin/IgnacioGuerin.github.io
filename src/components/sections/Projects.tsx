@@ -29,7 +29,7 @@ export function ProjectDemo({ slug, lang }: { slug: ProjectSlug; lang: Lang }) {
 export function Projects({ lang }: { lang: Lang }) {
   const d = getDict(lang).projects;
   return (
-    <section id="proyectos" className="py-20 md:py-28" aria-labelledby="projects-title">
+    <section id="proyectos" className="cv py-20 md:py-28" aria-labelledby="projects-title">
       <div className="container-x">
         <div className="grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-end">
           <div data-reveal>

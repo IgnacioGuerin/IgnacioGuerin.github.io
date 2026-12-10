@@ -5,7 +5,7 @@ import { ContactLinks } from "../ContactLinks";
 export function Contact({ lang }: { lang: Lang }) {
   const d = getDict(lang).contact;
   return (
-    <section id="contacto" className="on-dark relative overflow-hidden bg-navy py-20 text-cream md:py-32" aria-labelledby="contact-title">
+    <section id="contacto" className="cv on-dark relative overflow-hidden bg-navy py-20 text-cream md:py-32" aria-labelledby="contact-title">
       {/* Pista de carrera que cruza el fondo */}
       <svg aria-hidden className="pointer-events-none absolute -bottom-10 left-0 h-56 w-full opacity-40" viewBox="0 0 1200 200" preserveAspectRatio="none">
         <path d="M0 160 C 300 60, 500 200, 800 100 S 1100 40, 1200 80" fill="none" stroke="#ff4300" strokeWidth="5" strokeLinecap="round" />

@@ -1,19 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { Dict, Milestone, MilestoneKind } from "@/content/types";
-import { TspMap, Elevation } from "./Illustrations";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import type { Dict, MilestoneKind } from "@/content/types";
+import { KIND_COLOR } from "./colors";
 
-export const KIND_COLOR: Record<MilestoneKind, string> = {
-  vida: "#ff8a5c",
-  trabajo: "#86b6ff",
-  estudio: "#ffd166",
-  proyecto: "#7ee2a8",
-  deporte: "#ff9bb0",
-  valores: "#c9b8ff",
-  presente: "#ff4300",
-  futuro: "#f6f2e9",
-};
+
 
 interface Geometry {
   solid: string;
@@ -69,8 +60,10 @@ function buildPath(points: Pt[], amp: number) {
   return { d, lut, total: len };
 }
 
-export function Timeline({ d }: { d: Dict["story"] }) {
-  const ms = d.milestones;
+type Labels = Pick<Dict["story"], "yearLabel" | "kmLabel" | "kmHint" | "legend">;
+export type MsLite = { year: number | null; km?: number; special?: string };
+
+export function Timeline({ d, ms, children }: { d: Labels; ms: MsLite[]; children: ReactNode }) {
   const hereIdx = Math.max(
     0,
     ms.findIndex((m) => m.special === "here"),
@@ -114,7 +107,26 @@ export function Timeline({ d }: { d: Dict["story"] }) {
     });
   }, [hereIdx]);
 
+  // 0) Recién se arma cuando la sección se acerca a la pantalla: así no compite con la carga inicial.
+  const [armed, setArmed] = useState(false);
   useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e?.isIntersecting) {
+          setArmed(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "800px 0px" },
+    );
+    io.observe(root);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!armed) return;
     measure();
     const track = trackRef.current;
     if (!track) return;
@@ -129,7 +141,7 @@ export function Timeline({ d }: { d: Dict["story"] }) {
       ro.disconnect();
       cancelAnimationFrame(raf);
     };
-  }, [measure]);
+  }, [measure, armed]);
 
   // 2) Sincronizar el dibujo con el scroll (GSAP + ScrollTrigger, cargados recién acá).
   useEffect(() => {
@@ -227,6 +239,7 @@ export function Timeline({ d }: { d: Dict["story"] }) {
     update(0);
 
     let st: { kill: () => void } | null = null;
+    let bodyRO: ResizeObserver | null = null;
     let cancelled = false;
     (async () => {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
@@ -240,11 +253,19 @@ export function Timeline({ d }: { d: Dict["story"] }) {
         onUpdate: (self) => update(self.progress),
         onRefresh: (self) => update(self.progress),
       });
+      // Si cambia el alto de la página (por ejemplo, secciones que se renderizan tarde), recalcular.
+      let t = 0;
+      bodyRO = new ResizeObserver(() => {
+        clearTimeout(t);
+        t = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+      });
+      bodyRO.observe(document.body);
     })();
 
     return () => {
       cancelled = true;
       st?.kill();
+      bodyRO?.disconnect();
       kmTween?.kill();
     };
   }, [geo, ms]);
@@ -323,68 +344,9 @@ export function Timeline({ d }: { d: Dict["story"] }) {
               </g>
             </svg>
           )}
-          {ms.map((m, i) => (
-            <MilestoneItem key={m.id} m={m} i={i} d={d} />
-          ))}
+          {children}
         </ol>
       </div>
     </div>
-  );
-}
-
-function MilestoneItem({ m, i, d }: { m: Milestone; i: number; d: Dict["story"] }) {
-  const color = KIND_COLOR[m.kind];
-  const here = m.special === "here";
-  const goals = m.special === "goals";
-  const kindLabel = m.kind in d.legend ? d.legend[m.kind as keyof Dict["story"]["legend"]] : here ? d.here : d.next;
-  return (
-    <li data-ms className={`tl-item relative grid grid-cols-[3.25rem_1fr] gap-3 pb-8 sm:grid-cols-[5.5rem_1fr] sm:gap-4 md:pb-10 ${here ? "pt-4" : ""}`}>
-      <div className="relative flex justify-center">
-        <span
-          data-marker
-          className={`tl-dot relative z-10 flex h-11 w-11 flex-col items-center justify-center rounded-full border-[3px] font-display font-extrabold leading-none ${
-            here ? "pulse h-14 w-14 text-orange" : ""
-          } ${goals ? "border-dashed" : ""}`}
-          style={{ ["--c" as string]: color }}
-        >
-          {here ? (
-            <span className="relative z-10 flex h-full w-full items-center justify-center rounded-full bg-orange text-lg text-white">▶</span>
-          ) : (
-            <>
-              <span className="text-[0.55rem] tracking-wider opacity-70">KM</span>
-              <span className="text-[0.95rem]">{i}</span>
-            </>
-          )}
-        </span>
-      </div>
-
-      <article
-        className={`tl-card rounded-[1.5rem] border-2 p-5 sm:p-6 ${here ? "border-orange bg-orange/10" : "border-cream/15 bg-cream/[0.04]"} ${goals ? "border-dashed" : ""}`}
-        style={{ ["--c" as string]: color }}
-      >
-        <div className="flex flex-wrap items-center gap-2 text-sm">
-          {here ? (
-            <span className="rounded-full bg-orange px-3 py-1 font-bold uppercase tracking-wider text-white">{d.here}</span>
-          ) : null}
-          {m.date ? <span className="font-semibold tabular-nums text-cream/85">{m.date}</span> : null}
-          {!here && <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/20 px-2.5 py-0.5 text-xs font-semibold text-cream/85">
-            <span className="h-2 w-2 rounded-full" style={{ background: color }} aria-hidden />
-            {kindLabel}
-          </span>}
-          {m.km ? (
-            <span className="rounded-full bg-[#ff9bb0] px-2.5 py-0.5 text-xs font-extrabold text-navy-deep">+{m.km} km</span>
-          ) : null}
-        </div>
-        <h3 className={`mt-3 font-extrabold leading-[1.05] ${here ? "text-3xl sm:text-4xl" : "text-2xl sm:text-[1.75rem]"}`}>{m.title}</h3>
-        <p className="mt-2 max-w-2xl text-[1.025rem] leading-relaxed text-cream/85">{m.text}</p>
-        {m.special === "tsp" && <TspMap d={d.tsp} />}
-        {goals && <Elevation aria={d.elevationAria} />}
-        {m.link && (
-          <a href={`#proyecto-${m.link}`} className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#ffb199] underline-offset-4 hover:underline">
-            {d.seeProject} ↓
-          </a>
-        )}
-      </article>
-    </li>
   );
 }

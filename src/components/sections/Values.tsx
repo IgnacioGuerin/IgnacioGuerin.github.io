@@ -41,7 +41,7 @@ const TINT: Record<ValueId, string> = { burbuja: "bg-sky", constancia: "bg-[#ffe
 export function Values({ lang }: { lang: Lang }) {
   const d = getDict(lang).values;
   return (
-    <section className="py-20 md:py-28" aria-labelledby="values-title">
+    <section className="cv py-20 md:py-28" aria-labelledby="values-title">
       <div className="container-x">
         <div className="max-w-3xl" data-reveal>
           <p className="kicker">{d.kicker}</p>
