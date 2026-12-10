@@ -56,7 +56,7 @@ export function ServiceCard({ item, index, labels }: { item: Item; index: number
         <ServiceVisual id={item.id} ordered={ordered} />
         <span
           className={`absolute left-3 top-3 rounded-full border-2 border-ink px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider transition-colors duration-500 ${
-            ordered ? "bg-[#12a150] text-white" : "bg-paper text-ink"
+            ordered ? "bg-[#0b7a3b] text-white" : "bg-paper text-ink"
           }`}
           aria-hidden
         >
@@ -87,7 +87,7 @@ export function ServiceCard({ item, index, labels }: { item: Item; index: number
               <span
                 aria-hidden
                 className={`mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full text-[0.7rem] font-black text-white ${
-                  ordered ? "bg-[#12a150]" : "bg-orange-ink"
+                  ordered ? "bg-[#0b7a3b]" : "bg-orange-ink"
                 }`}
               >
                 {ordered ? "✓" : "✕"}

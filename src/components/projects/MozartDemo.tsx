@@ -73,7 +73,7 @@ export function MozartDemo({ d, lang }: { d: Dict["projects"]["demos"]["mozart"]
               <span className="text-[#7a5af8]">{kRate}</span>: <span className="text-blue-ink">{RATE}</span> {"}"}
             </p>
             <div className="mt-2 flex gap-1.5 font-sans">
-              <span className={`rounded-full px-2.5 py-1 text-[0.7rem] font-bold transition-colors duration-300 ${step >= 2 ? "bg-[#12a150] text-white" : "bg-sand"}`}>
+              <span className={`rounded-full px-2.5 py-1 text-[0.7rem] font-bold transition-colors duration-300 ${step >= 2 ? "bg-[#0b7a3b] text-white" : "bg-sand"}`}>
                 ✓ {d.confirm}
               </span>
               <span className="rounded-full bg-sand px-2.5 py-1 text-[0.7rem] font-bold text-ink-mute">{d.cancel}</span>
@@ -96,7 +96,7 @@ export function MozartDemo({ d, lang }: { d: Dict["projects"]["demos"]["mozart"]
                 {d.opBuy} · {AMOUNT} USD
               </span>
               <span className="tabular-nums">× {nf.format(RATE)}</span>
-              <span className="rounded-full bg-[#12a150] px-2 text-[0.65rem] text-white">{d.recorded}</span>
+              <span className="rounded-full bg-[#0b7a3b] px-2 text-[0.65rem] text-white">{d.recorded}</span>
             </div>
           </div>
         </div>

@@ -32,7 +32,7 @@ export function Hero({ lang }: { lang: Lang }) {
       <div className="container-x grid items-center gap-10 pb-16 md:pb-24 lg:grid-cols-[1.15fr_1fr] lg:gap-6">
         <div className="relative z-10">
           <p className="inline-flex items-center gap-2.5 rounded-full border-2 border-ink bg-paper px-4 py-2 text-sm font-semibold">
-            <span className="pulse relative inline-block h-2.5 w-2.5 rounded-full bg-[#12a150] text-[#12a150]" aria-hidden />
+            <span className="pulse relative inline-block h-2.5 w-2.5 rounded-full bg-[#0b7a3b] text-[#12a150]" aria-hidden />
             {d.badge}
             <span className="hidden text-ink-mute sm:inline" aria-hidden>
               ·

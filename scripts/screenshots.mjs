@@ -92,6 +92,11 @@ for (const [lang, home] of Object.entries(LANGS)) {
     await page.waitForTimeout(2500);
     await page.screenshot({ path: `${OUT}/${tag}-90-caso.png`, fullPage: device === "mobile" ? false : true });
 
+    // Página 404 propia
+    await page.goto(BASE + "/no-existe/", { waitUntil: "networkidle" });
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: `${OUT}/${tag}-92-404.png` });
+
     // Menú mobile abierto
     if (device === "mobile") {
       await page.goto(BASE + home, { waitUntil: "networkidle" });

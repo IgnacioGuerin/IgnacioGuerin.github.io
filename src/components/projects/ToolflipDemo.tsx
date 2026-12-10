@@ -39,7 +39,7 @@ export function ToolflipDemo({ d, lang }: { d: Dict["projects"]["demos"]["toolfl
   ];
 
   const tone = {
-    good: "bg-[#12a150] text-white",
+    good: "bg-[#0b7a3b] text-white",
     fair: "bg-[#ffd166] text-ink",
     bad: "bg-orange-ink text-white",
   }[r.verdict];

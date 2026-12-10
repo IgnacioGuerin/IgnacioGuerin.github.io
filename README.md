@@ -1,0 +1,81 @@
+# Nacho Guerin · Portfolio
+
+Sitio personal de Nacho Guerin: freelance en desarrollo web, martech, datos y automatización con IA para pymes y negocios tradicionales.
+
+- **Publicado:** https://ignacioguerin.github.io/ (ES) · https://ignacioguerin.github.io/en/ (EN)
+- **Stack:** Next.js 16 (export estático) · TypeScript estricto · Tailwind CSS 4 · GSAP + ScrollTrigger · Lenis
+- **Deploy:** GitHub Actions → GitHub Pages en cada push a `main`
+
+## Correrlo en local
+
+Requiere Node 20.9 o superior (probado con Node 21 y 22).
+
+```bash
+npm install
+npm run dev        # desarrollo en http://localhost:3000
+npm run build      # export estático en out/
+npm start          # sirve out/ en http://localhost:4173 (con gzip, como Pages)
+```
+
+> El build usa webpack (`next build --webpack`). Con Node 21, Turbopack no puede cargar Tailwind 4.
+> Con Node 22 o superior también funciona Turbopack, pero no hace falta cambiar nada.
+
+## Editar el contenido
+
+Todo el texto vive en dos archivos, uno por idioma:
+
+| Archivo | Ruta del sitio |
+|---|---|
+| `src/content/es.ts` | `/` y `/proyectos/<slug>/` |
+| `src/content/en.ts` | `/en/` y `/en/projects/<slug>/` |
+
+Los dos cumplen el tipo `Dict` de `src/content/types.ts`: si agregás un campo en uno y no en el otro, TypeScript no compila. Así se mantiene la paridad ES/EN.
+
+Qué se edita dónde:
+
+- **Hitos de la línea de tiempo:** `story.milestones`. Cada hito tiene `date` (texto visible), `year` (para el contador fijo), `kind` (color), `value` (valor asociado), `km` opcional (suma al contador de km de carrera) y `special` (`tsp`, `here`, `goals`).
+- **Proyectos:** `projects.items` (tarjeta, caso de estudio y textos de las demos en `projects.demos`).
+- **Números:** `numbers.items`. Solo números de proyectos propios y de la vida, nunca de clientes de la agencia.
+- **FAQ, proceso, servicios, contacto:** cada uno en su bloque.
+
+Lo que espera un dato de Nacho está marcado con `TODO(nacho)` en el código y listado en [`PENDIENTES.md`](PENDIENTES.md).
+
+### Contacto
+
+El email y el WhatsApp **no** están en texto plano en el HTML: se arman en el navegador al hacer clic (`src/lib/contact.ts`). Para cambiarlos, regenerá los códigos con el comando del comentario de ese archivo.
+
+### Fotos
+
+Las fotos originales van en `assets-raw/` (está en `.gitignore`, nunca se suben). Para procesarlas:
+
+```bash
+npm run images
+```
+
+`scripts/process-photos.mjs` aplica a todas el mismo tratamiento (grade cálido, recortes consistentes, AVIF + WebP) y genera también las imágenes para compartir (`og-es.jpg`, `og-en.jpg`). Las fotos extra entran solo si pasaron la curaduría y están listadas en `assets-raw/photos.json` (formato en el comentario del script).
+
+## Calidad
+
+```bash
+npm run lint              # TypeScript estricto
+npm run check:sensitive   # sin nombres de clientes, números internos ni contacto en texto plano
+npm run shots             # capturas Playwright: desktop 1440 y mobile 390, ES y EN → docs/screenshots/
+node scripts/lighthouse.mjs [url...]   # Lighthouse mobile (por defecto, el sitio local)
+```
+
+`npm run shots` necesita el sitio corriendo (`npm start`). Acepta `--base=https://ignacioguerin.github.io` para revisar lo publicado y `--only=es-mobile,en-desktop` para una parte.
+
+El chequeo de datos sensibles corre también en CI: si falla, no se publica. La lista negra está guardada como hashes para no publicar los nombres en el propio repo.
+
+## Deploy
+
+Cada push a `main` dispara `.github/workflows/deploy.yml`: instala, chequea tipos y datos sensibles, buildea y publica `out/` en GitHub Pages. No hace falta nada más.
+
+Para un deploy manual: pestaña **Actions** → *Deploy a GitHub Pages* → *Run workflow*.
+
+## Documentación
+
+- [`docs/architecture.md`](docs/architecture.md): decisiones técnicas.
+- [`docs/design.md`](docs/design.md): tipografía, paleta, patrones y movimiento.
+- [`docs/qa-log.md`](docs/qa-log.md): qué se encontró y corrigió en cada pasada de QA.
+- [`docs/screenshots/`](docs/screenshots/): capturas finales.

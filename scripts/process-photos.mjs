@@ -1,5 +1,11 @@
-// Genera las imágenes optimizadas del sitio a partir de assets-raw/ (que no va al repo).
+// Procesa las fotos del sitio a partir de assets-raw/ (que no va al repo) con un tratamiento común:
+// mismo grade cálido (leve desaturación + tono crema), mismos recortes por sección y AVIF/WebP.
 // Uso: npm run images
+//
+// Fotos extra (Instagram, etc.): solo entran las que pasaron la curaduría (regla 6 del brief).
+// Se listan en assets-raw/photos.json, por ejemplo:
+//   [{ "src": "instagram/ig-tsp-01.jpg", "name": "tsp", "ratio": "4:5", "width": 800 }]
+// y salen como public/img/photo-<name>-<width>.{avif,webp}.
 import sharp from "sharp";
 import { mkdir, access } from "node:fs/promises";
 import path from "node:path";
@@ -17,9 +23,19 @@ try {
   process.exit(0);
 }
 
+/** Grade común: leve desaturación y un toque cálido, para que todas las fotos se vean como una serie. */
+const grade = (img) =>
+  img
+    .modulate({ saturation: 0.9, brightness: 1.01 })
+    .recomb([
+      [1.03, 0.02, 0],
+      [0.01, 1.0, 0],
+      [0, 0.02, 0.95],
+    ]);
+
 // Foto de perfil: la original es 400×400. Nunca se estira por encima de eso.
 for (const size of [320, 400]) {
-  const base = sharp(src).resize(size, size, { fit: "cover" });
+  const base = grade(sharp(src).resize(size, size, { fit: "cover" }));
   await base.clone().avif({ quality: 60 }).toFile(path.join(out, `nacho-${size}.avif`));
   await base.clone().webp({ quality: 80 }).toFile(path.join(out, `nacho-${size}.webp`));
 }
@@ -29,7 +45,7 @@ const og = {
   es: { title: "Datos, automatización<br/>y web para tu negocio.", tag: "Desarrollo web · Martech · Datos · Automatización con IA" },
   en: { title: "Data, automation<br/>and web for your business.", tag: "Web development · Martech · Data · AI automation" },
 };
-const photo = await sharp(src).resize(400, 400).png().toBuffer();
+const photo = await grade(sharp(src).resize(400, 400)).png().toBuffer();
 for (const [lang, t] of Object.entries(og)) {
   const lines = t.title.split("<br/>");
   const svg = `
@@ -56,4 +72,15 @@ for (const [lang, t] of Object.entries(og)) {
     .jpeg({ quality: 86, mozjpeg: true })
     .toFile(path.join(out, `og-${lang}.jpg`));
 }
-console.log("Imágenes generadas en public/img");
+// Fotos curadas adicionales
+const listPath = path.join(raw, "photos.json");
+const list = await import("node:fs/promises").then((fs) => fs.readFile(listPath, "utf8").then(JSON.parse).catch(() => []));
+for (const p of list) {
+  const [rw, rh] = (p.ratio ?? "4:5").split(":").map(Number);
+  const width = p.width ?? 800;
+  const height = Math.round((width * rh) / rw);
+  const base = grade(sharp(path.join(raw, p.src)).rotate().resize(width, height, { fit: "cover", position: "attention", withoutEnlargement: true }));
+  await base.clone().avif({ quality: 55 }).toFile(path.join(out, `photo-${p.name}-${width}.avif`));
+  await base.clone().webp({ quality: 78 }).toFile(path.join(out, `photo-${p.name}-${width}.webp`));
+}
+console.log(`Imágenes generadas en public/img (${list.length} fotos curadas extra)`);

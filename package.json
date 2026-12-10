@@ -8,7 +8,7 @@
     "build": "next build --webpack",
     "start": "node scripts/serve.mjs",
     "lint": "tsc --noEmit",
-    "images": "node scripts/optimize-images.mjs",
+    "images": "node scripts/process-photos.mjs",
     "shots": "node scripts/screenshots.mjs",
     "check:sensitive": "node scripts/check-sensitive.mjs"
   },
