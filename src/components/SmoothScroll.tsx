@@ -24,11 +24,16 @@ export function SmoothScroll() {
         lenis.destroy();
       };
     };
-    // Arranca cuando el navegador está libre, para no competir con la carga inicial.
-    const id = setTimeout(() => void start(), 1200);
+    // Arranca con la primera interacción (rueda, touch o teclado): no suma trabajo a la carga inicial.
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    const kick = () => {
+      events.forEach((ev) => window.removeEventListener(ev, kick));
+      void start();
+    };
+    events.forEach((ev) => window.addEventListener(ev, kick, { passive: true, once: true }));
     return () => {
       cancelled = true;
-      clearTimeout(id);
+      events.forEach((ev) => window.removeEventListener(ev, kick));
       destroy?.();
     };
   }, []);

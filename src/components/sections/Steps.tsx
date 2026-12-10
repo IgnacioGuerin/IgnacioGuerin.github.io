@@ -54,7 +54,7 @@ const TINTS = ["bg-[#ffe3d6]", "bg-sky", "bg-[#fff1c2]", "bg-mint", "bg-[#e7defc
 export function Steps({ lang }: { lang: Lang }) {
   const d = getDict(lang).steps;
   return (
-    <section className="py-20 md:py-28" aria-labelledby="steps-title">
+    <section className="cv py-20 md:py-28" aria-labelledby="steps-title">
       <div className="container-x">
         <div className="grid gap-6 md:grid-cols-[1fr_1fr] md:items-end">
           <div data-reveal>

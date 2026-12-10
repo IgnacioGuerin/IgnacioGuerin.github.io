@@ -3,7 +3,7 @@
 // Uso: npm run build && npx serve out -l 4173 (en otra terminal) && npm run shots [-- --base=URL] [--only=es-desktop]
 // Reporta errores de consola, requests fallidos y desbordes horizontales.
 import { chromium } from "playwright";
-import { mkdir, rm } from "node:fs/promises";
+import { mkdir, readdir, rm } from "node:fs/promises";
 import path from "node:path";
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, "").split("=")));
@@ -11,8 +11,11 @@ const BASE = (args.base ?? "http://localhost:4173").replace(/\/$/, "");
 const OUT = path.resolve(import.meta.dirname, "..", args.out ?? "docs/screenshots");
 const ONLY = args.only;
 const SECTIONS = args.sections !== "no";
-await rm(OUT, { recursive: true, force: true }).catch(() => {});
 await mkdir(OUT, { recursive: true });
+// Borra solo las capturas de las combinaciones que se van a regenerar.
+for (const f of await readdir(OUT)) {
+  if (f.endsWith(".png") && (!ONLY || ONLY.split(",").some((t) => f.startsWith(t + "-")))) await rm(path.join(OUT, f));
+}
 
 const VIEWPORTS = {
   desktop: { width: 1440, height: 900, deviceScaleFactor: 1, isMobile: false },
