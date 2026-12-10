@@ -10,3 +10,9 @@ assets-raw/
 .nacho-portfolio-chrome/
 playwright-report/
 test-results/
+next-env.d.ts
+*.tsbuildinfo
+.lighthouse/
+
+# brief interno: nombra clientes y datos privados, nunca al repo público
+BRIEF.md

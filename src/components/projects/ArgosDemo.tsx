@@ -1,0 +1,81 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { Dict } from "@/content/types";
+import { useInView, usePrefersReducedMotion } from "./useInView";
+
+const CYCLE = 5; // 0 portal · 1 expediente · 2 LexDoctor · 3-4 fuera
+
+export function ArgosDemo({ d }: { d: Dict["projects"]["demos"]["argos"] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref);
+  const reduce = usePrefersReducedMotion();
+  const [tick, setTick] = useState(0);
+  const [done, setDone] = useState(0);
+
+  useEffect(() => {
+    if (reduce || !inView) return;
+    const id = window.setInterval(() => setTick((t) => t + 1), 1100);
+    return () => clearInterval(id);
+  }, [inView, reduce]);
+
+  // Cada vez que una fila llega a LexDoctor, suma una novedad procesada.
+  useEffect(() => {
+    if (tick === 0) return;
+    const arrived = d.kinds.filter((_, i) => (((tick - i * 1) % CYCLE) + CYCLE) % CYCLE === 2).length;
+    if (arrived) setDone((n) => n + arrived);
+  }, [tick, d.kinds]);
+
+  const cols = [d.inbox, d.match, d.load];
+
+  return (
+    <div ref={ref} className="flex h-full flex-col rounded-2xl border-2 border-ink bg-paper p-3 sm:p-4" aria-hidden>
+      <div className="flex items-center justify-between">
+        <span className="inline-flex items-center gap-2 rounded-full bg-navy px-3 py-1 text-xs font-bold text-cream">
+          <svg width="12" height="12" viewBox="0 0 12 12">
+            <path d="M8.5 1.5A5 5 0 1 0 10.5 8 4 4 0 0 1 8.5 1.5Z" fill="#ffd166" />
+          </svg>
+          {d.night} · 03:00
+        </span>
+        <span className="text-right text-xs font-semibold text-ink-soft">
+          <span className="font-display text-2xl font-extrabold tabular-nums text-ink">{reduce ? d.kinds.length : done}</span> {d.processed}
+        </span>
+      </div>
+
+      <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[0.7rem] font-bold uppercase tracking-wider text-ink-mute">
+        {cols.map((c) => (
+          <span key={c} className="rounded-lg bg-sand py-1.5">
+            {c}
+          </span>
+        ))}
+      </div>
+
+      <div className="relative mt-2 flex flex-1 flex-col justify-around gap-2">
+        {d.kinds.map((k, i) => {
+          const col = reduce ? 2 : (((tick - i) % CYCLE) + CYCLE) % CYCLE;
+          const visible = col <= 2;
+          return (
+            <div key={i} className="relative h-12">
+              <div className="absolute inset-y-0 left-0 right-0 flex items-center">
+                <div className="mx-[16%] h-0.5 w-[68%] bg-[repeating-linear-gradient(90deg,var(--color-line)_0_6px,transparent_6px_12px)]" />
+              </div>
+              <div
+                className="absolute inset-y-0 w-1/3 px-1 transition-[left,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                style={{ left: `${(Math.min(col, 2) * 100) / 3}%`, opacity: visible ? 1 : 0 }}
+              >
+                <div
+                  className={`flex h-full flex-col justify-center rounded-xl border-2 px-2 text-left text-[0.7rem] leading-tight transition-colors duration-500 ${
+                    col === 0 ? "border-ink bg-white" : col === 1 ? "border-blue bg-sky" : "border-[#12a150] bg-[#d9f3e3]"
+                  }`}
+                >
+                  <span className="truncate font-bold">{k}</span>
+                  <span className="truncate text-ink-soft">{col === 0 ? "· · ·" : col === 1 ? `✓ ${d.matched}` : `${d.loaded} ${d.deadline}`}</span>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
