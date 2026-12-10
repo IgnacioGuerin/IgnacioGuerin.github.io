@@ -209,6 +209,14 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 1100px;
 }
+.cv-story {
+  contain-intrinsic-size: auto 9500px;
+}
+@media (min-width: 1024px) {
+  .cv-story {
+    contain-intrinsic-size: auto 5200px;
+  }
+}
 
 /* ───────────── Reveal en scroll (lo activa components/Reveal.tsx) ───────────── */
 .js [data-reveal] {

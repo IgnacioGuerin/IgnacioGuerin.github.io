@@ -6,7 +6,7 @@ import { MilestoneItem } from "./MilestoneItem";
 export function Story({ lang }: { lang: Lang }) {
   const d = getDict(lang).story;
   return (
-    <section id="historia" className="on-dark relative overflow-x-clip bg-navy py-20 text-cream md:py-28" aria-labelledby="story-title">
+    <section id="historia" className="cv cv-story on-dark relative overflow-x-clip bg-navy py-20 text-cream md:py-28" aria-labelledby="story-title">
       {/* Textura de pista: líneas de carril muy suaves */}
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(90deg,transparent_0,transparent_119px,rgba(246,242,233,0.035)_119px,rgba(246,242,233,0.035)_120px)]" />
       <div className="container-x relative">
