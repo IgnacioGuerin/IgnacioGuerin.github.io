@@ -11,17 +11,16 @@ const ROUTE = "M18 122 C 52 118, 66 98, 96 92 S 140 80, 160 70 S 206 52, 226 42 
 export function TspMap({ d }: { d: Dict["story"]["tsp"] }) {
   return (
     <figure className="tl-ill mt-5 max-w-md rounded-2xl border border-cream/15 bg-navy-deep/70 p-4">
-      <svg viewBox="0 0 300 140" className="w-full" role="img" aria-label={d.aria}>
-        <path d="M0 132 H300" stroke="rgba(246,242,233,0.12)" strokeDasharray="2 6" />
+      <svg viewBox="0 0 300 140" className="w-full overflow-visible" role="img" aria-label={d.aria}>
         <path d={ROUTE} pathLength={550} fill="none" stroke="rgba(246,242,233,0.18)" strokeWidth="8" strokeLinecap="round" />
         <path d={ROUTE} pathLength={550} fill="none" stroke="#f6f2e9" strokeWidth="3" strokeLinecap="round" className="tsp-route" />
         <path d={ROUTE} pathLength={550} fill="none" stroke="#ff4300" strokeWidth="8" strokeLinecap="butt" strokeDasharray="20.75 113.25" strokeDashoffset="-30" className="tsp-mine" />
         <circle cx="18" cy="122" r="6" fill="#86b6ff" stroke="#0a285a" strokeWidth="2" />
         <circle cx="284" cy="22" r="6" fill="#ffd166" stroke="#0a285a" strokeWidth="2" />
-        <text x="18" y="106" fontSize="11" fontWeight="700" fill="#f6f2e9" fontFamily="system-ui, sans-serif">
+        <text x="30" y="134" fontSize="11" fontWeight="700" fill="#f6f2e9" fontFamily="system-ui, sans-serif">
           {d.from}
         </text>
-        <text x="284" y="44" textAnchor="end" fontSize="11" fontWeight="700" fill="#f6f2e9" fontFamily="system-ui, sans-serif">
+        <text x="272" y="12" textAnchor="end" fontSize="11" fontWeight="700" fill="#f6f2e9" fontFamily="system-ui, sans-serif">
           {d.to}
         </text>
       </svg>

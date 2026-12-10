@@ -45,7 +45,7 @@ export function Nav({ lang, nav }: { lang: Lang; nav: Dict["nav"] }) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
-        scrolled || open ? "bg-cream/85 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md" : "bg-transparent"
+        open ? "bg-cream" : scrolled ? "bg-cream/85 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md" : "bg-transparent"
       }`}
     >
       <nav className="container-x flex h-16 items-center justify-between gap-4 md:h-[4.5rem]" aria-label="Principal">

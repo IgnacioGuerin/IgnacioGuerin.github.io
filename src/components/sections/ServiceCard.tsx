@@ -49,7 +49,7 @@ export function ServiceCard({ item, index, labels }: { item: Item; index: number
       </div>
 
       <div
-        className={`relative mx-6 mt-6 aspect-[16/9] rounded-2xl border-2 border-ink p-4 transition-colors duration-700 md:mx-8 ${
+        className={`relative mx-6 mt-6 aspect-[16/9] overflow-hidden rounded-2xl border-2 border-ink p-4 transition-colors duration-700 md:mx-8 ${
           ordered ? "bg-[#d9f3e3]" : "bg-[#f7dfd3]"
         }`}
       >

@@ -34,10 +34,11 @@ for (const [lang, home] of Object.entries(LANGS)) {
     const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: vp.deviceScaleFactor, isMobile: vp.isMobile, hasTouch: vp.hasTouch });
     const page = await ctx.newPage();
     const errors = [];
-    page.on("console", (m) => m.type() === "error" && errors.push(`console: ${m.text()}`));
+    let expect404 = false; // la visita a /no-existe/ es intencional
+    page.on("console", (m) => m.type() === "error" && !expect404 && errors.push(`console: ${m.text()}`));
     page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
     page.on("requestfailed", (r) => errors.push(`requestfailed: ${r.url()}`));
-    page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()}: ${r.url()}`));
+    page.on("response", (r) => r.status() >= 400 && !expect404 && errors.push(`${r.status()}: ${r.url()}`));
 
     await page.goto(BASE + home, { waitUntil: "networkidle" });
     await page.waitForTimeout(1500);
@@ -87,15 +88,38 @@ for (const [lang, home] of Object.entries(LANGS)) {
       }
     }
 
+    // Estados extra: servicios en "Antes" e ilustraciones de la línea de tiempo.
+    if (SECTIONS) {
+      await page.locator("#servicios").scrollIntoViewIfNeeded();
+      await page.waitForTimeout(2500);
+      for (const btn of await page.locator("#servicios [role=group] button:first-child").all()) {
+        await btn.scrollIntoViewIfNeeded();
+        await btn.click();
+      }
+      await page.waitForTimeout(1200);
+      const first = page.locator("#servicios article").first();
+      await first.scrollIntoViewIfNeeded();
+      await first.screenshot({ path: `${OUT}/${tag}-03b-servicio-antes.png` });
+      for (const [k, sel] of [["tsp", "figure:has(svg[aria-label*='Las Vegas'])"], ["lanin", "figure:has(svg[aria-label*='Lan'])"]]) {
+        const el = page.locator(sel).first();
+        const y = await el.evaluate((e) => e.getBoundingClientRect().top + scrollY);
+        await page.evaluate((yy) => scrollTo(0, yy - 300), y);
+        await page.waitForTimeout(2800);
+        await el.screenshot({ path: `${OUT}/${tag}-04b-${k}.png` });
+      }
+    }
+
     // Caso de estudio
     await page.goto(BASE + CASES[lang], { waitUntil: "networkidle" });
     await page.waitForTimeout(2500);
     await page.screenshot({ path: `${OUT}/${tag}-90-caso.png`, fullPage: device === "mobile" ? false : true });
 
     // Página 404 propia
+    expect404 = true;
     await page.goto(BASE + "/no-existe/", { waitUntil: "networkidle" });
     await page.waitForTimeout(600);
     await page.screenshot({ path: `${OUT}/${tag}-92-404.png` });
+    expect404 = false;
 
     // Menú mobile abierto
     if (device === "mobile") {
