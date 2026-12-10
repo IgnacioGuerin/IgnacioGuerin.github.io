@@ -171,7 +171,7 @@ export const en: Dict = {
           "A Next.js dashboard shows live balances per cash box, client accounts and volume, with an AI assistant that answers business questions without seeing client names.",
           "I designed the move to PostgreSQL with double-entry accounting and automated tests, so the system can grow with the business.",
         ],
-        results: ["~1,760 trades recorded in 4 months", "Data load from 2–17 s down to under 20 ms", "Automatic deploy on every change"],
+        results: ["~1,760 trades recorded in 4 months", "Data load from 2–1700a0s down to under 20 ms", "Automatic deploy on every change"],
         stack: ["n8n", "Telegram", "OpenAI · Gemini", "Next.js", "TypeScript", "PostgreSQL", "Docker", "GitHub Actions"],
       },
       {
@@ -245,7 +245,7 @@ export const en: Dict = {
     items: [
       { value: 1760, prefix: "~", suffix: "", label: "trades recorded by Mozart in 4 months" },
       { value: 155, prefix: "", suffix: "", label: "nodes in Mozart’s n8n workflow" },
-      { value: 20, prefix: "<", suffix: "ms", label: "dashboard data load (down from 2–17 s)" },
+      { value: 20, prefix: "<", suffix: "ms", label: "dashboard data load (down from 2–1700a0s)" },
       { value: 800, prefix: "", suffix: "+", label: "automated tests in Iron Horse" },
       { value: 83, prefix: "", suffix: "km", label: "run by me at The Speed Project (550 as a team)" },
       { value: 2, prefix: "", suffix: "", label: "marathons, plus a 37 km trail race in Ushuaia (UTMB)" },

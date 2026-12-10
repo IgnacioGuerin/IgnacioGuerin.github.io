@@ -18,25 +18,55 @@ export const KIND_COLOR: Record<MilestoneKind, string> = {
 interface Geometry {
   solid: string;
   dotted: string;
+  /** Muestras (largo, x, y) del camino sólido, calculadas en JS para no consultar el DOM. */
+  lut: { len: number; x: number; y: number }[];
+  total: number;
   width: number;
   height: number;
   hereY: number;
   markerYs: number[];
 }
 
-/** Arma un camino con curvas en S que pasa por el centro de cada marcador. */
-function buildPath(points: { x: number; y: number }[], amp: number): string {
-  if (points.length === 0) return "";
+type Pt = { x: number; y: number };
+
+/**
+ * Arma un camino con curvas en S que pasa por el centro de cada marcador y, a la vez,
+ * una tabla de muestras (largo acumulado → punto). Todo en JS: consultar getPointAtLength
+ * en loop sobre un camino largo es O(n²) y bloqueaba el hilo principal.
+ */
+function buildPath(points: Pt[], amp: number) {
+  const lut: { len: number; x: number; y: number }[] = [];
+  if (points.length === 0) return { d: "", lut, total: 0 };
   const first = points[0]!;
   let d = `M${first.x} 0 L${first.x} ${first.y}`;
+  let len = 0;
+  let prev: Pt = { x: first.x, y: 0 };
+  const push = (p: Pt) => {
+    len += Math.hypot(p.x - prev.x, p.y - prev.y);
+    lut.push({ len, x: p.x, y: p.y });
+    prev = p;
+  };
+  lut.push({ len: 0, x: first.x, y: 0 });
+  push(first);
   for (let i = 1; i < points.length; i++) {
     const a = points[i - 1]!;
     const b = points[i]!;
     const dy = b.y - a.y;
     const w = (i % 2 ? 1 : -1) * amp;
-    d += ` C${a.x + w} ${a.y + dy * 0.38} ${b.x + w} ${b.y - dy * 0.38} ${b.x} ${b.y}`;
+    const c1 = { x: a.x + w, y: a.y + dy * 0.38 };
+    const c2 = { x: b.x + w, y: b.y - dy * 0.38 };
+    d += ` C${c1.x} ${c1.y} ${c2.x} ${c2.y} ${b.x} ${b.y}`;
+    const steps = Math.max(8, Math.ceil(dy / 6));
+    for (let k = 1; k <= steps; k++) {
+      const t = k / steps;
+      const u = 1 - t;
+      push({
+        x: u * u * u * a.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * b.x,
+        y: u * u * u * a.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * b.y,
+      });
+    }
   }
-  return d;
+  return { d, lut, total: len };
 }
 
 export function Timeline({ d }: { d: Dict["story"] }) {
@@ -51,6 +81,7 @@ export function Timeline({ d }: { d: Dict["story"] }) {
   const dottedRef = useRef<SVGPathElement>(null);
   const runnerRef = useRef<SVGGElement>(null);
   const [geo, setGeo] = useState<Geometry | null>(null);
+  const lastKey = useRef("");
 
   // 1) Medir los marcadores y construir el camino (se recalcula al cambiar el tamaño).
   const measure = useCallback(() => {
@@ -66,9 +97,15 @@ export function Timeline({ d }: { d: Dict["story"] }) {
     const solidPts = pts.slice(0, hereIdx + 1);
     const last = pts[pts.length - 1]!;
     const dottedPts = [...pts.slice(hereIdx), { x: last.x, y: Math.min(tr.height, last.y + 140) }];
-    const dotted = buildPath(dottedPts, amp).replace(/^M[^L]+L/, "M");
+    const dotted = buildPath(dottedPts, amp).d.replace(/^M[^L]+L/, "M");
+    const solid = buildPath(solidPts, amp);
+    const key = `${tr.width}|${tr.height}|${pts.map((p) => Math.round(p.y)).join(",")}`;
+    if (key === lastKey.current) return;
+    lastKey.current = key;
     setGeo({
-      solid: buildPath(solidPts, amp),
+      solid: solid.d,
+      lut: solid.lut,
+      total: solid.total,
       dotted,
       width: tr.width,
       height: tr.height,
@@ -103,15 +140,8 @@ export function Timeline({ d }: { d: Dict["story"] }) {
     if (!track || !solid || !root) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const total = solid.getTotalLength();
     // Tabla y → largo del camino, para que la punta siga exactamente la altura del scroll.
-    const lut: { len: number; x: number; y: number }[] = [];
-    for (let l = 0; l <= total; l += 3) {
-      const p = solid.getPointAtLength(l);
-      lut.push({ len: l, x: p.x, y: p.y });
-    }
-    const end = solid.getPointAtLength(total);
-    lut.push({ len: total, x: end.x, y: end.y });
+    const { lut, total } = geo;
 
     const items = Array.from(track.querySelectorAll<HTMLElement>("[data-ms]"));
     const yearEls = Array.from(root.querySelectorAll<HTMLElement>("[data-hud-year]"));
@@ -275,7 +305,7 @@ export function Timeline({ d }: { d: Dict["story"] }) {
           {geo && (
             <svg className="pointer-events-none absolute left-0 top-0 overflow-visible" width={geo.width} height={geo.height} aria-hidden>
               <path d={geo.solid} fill="none" stroke="rgba(246,242,233,0.14)" strokeWidth="6" strokeLinecap="round" />
-              <path ref={solidRef} d={geo.solid} fill="none" stroke="#ff4300" strokeWidth="6" strokeLinecap="round" />
+              <path ref={solidRef} d={geo.solid} pathLength={geo.total} fill="none" stroke="#ff4300" strokeWidth="6" strokeLinecap="round" />
               <path
                 ref={dottedRef}
                 d={geo.dotted}
