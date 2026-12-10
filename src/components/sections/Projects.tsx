@@ -4,6 +4,7 @@ import { MozartDemo } from "../projects/MozartDemo";
 import { ArgosDemo } from "../projects/ArgosDemo";
 import { ToolflipDemo } from "../projects/ToolflipDemo";
 import { IronHorseDemo } from "../projects/IronHorseDemo";
+import { LazyMount } from "../projects/LazyMount";
 
 export const PROJECT_TINT: Record<ProjectSlug, string> = {
   mozart: "bg-sky",
@@ -91,7 +92,9 @@ export function Projects({ lang }: { lang: Lang }) {
               <div className={`relative border-t-2 border-ink p-4 sm:p-6 lg:border-l-2 lg:border-t-0 ${PROJECT_TINT[p.slug]} ${i % 2 ? "lg:order-1 lg:border-l-0 lg:border-r-2" : ""}`}>
                 <p className="mb-3 text-xs font-bold uppercase tracking-wider text-ink-soft">{d.demo}</p>
                 <div className="min-h-[19rem]">
-                  <ProjectDemo slug={p.slug} lang={lang} />
+                  <LazyMount>
+                    <ProjectDemo slug={p.slug} lang={lang} />
+                  </LazyMount>
                 </div>
               </div>
             </article>
