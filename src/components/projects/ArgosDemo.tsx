@@ -55,7 +55,7 @@ export function ArgosDemo({ d }: { d: Dict["projects"]["demos"]["argos"] }) {
           const col = reduce ? 2 : (((tick - i) % CYCLE) + CYCLE) % CYCLE;
           const visible = col <= 2;
           return (
-            <div key={i} className="relative h-12">
+            <div key={i} className="relative h-14 sm:h-12">
               <div className="absolute inset-y-0 left-0 right-0 flex items-center">
                 <div className="mx-[16%] h-0.5 w-[68%] bg-[repeating-linear-gradient(90deg,var(--color-line)_0_6px,transparent_6px_12px)]" />
               </div>
@@ -64,12 +64,12 @@ export function ArgosDemo({ d }: { d: Dict["projects"]["demos"]["argos"] }) {
                 style={{ left: `${(Math.min(col, 2) * 100) / 3}%`, opacity: visible ? 1 : 0 }}
               >
                 <div
-                  className={`flex h-full flex-col justify-center rounded-xl border-2 px-2 text-left text-[0.7rem] leading-tight transition-colors duration-500 ${
+                  className={`flex h-full flex-col justify-center rounded-xl border-2 px-1.5 text-left text-[0.65rem] leading-tight sm:px-2 sm:text-[0.7rem] transition-colors duration-500 ${
                     col === 0 ? "border-ink bg-white" : col === 1 ? "border-blue bg-sky" : "border-[#12a150] bg-[#d9f3e3]"
                   }`}
                 >
-                  <span className="truncate font-bold">{k}</span>
-                  <span className="truncate text-ink-soft">{col === 0 ? "· · ·" : col === 1 ? `✓ ${d.matched}` : `${d.loaded} ${d.deadline}`}</span>
+                  <span className="font-bold [overflow-wrap:anywhere]">{k}</span>
+                  <span className="line-clamp-1 text-ink-soft">{col === 0 ? "· · ·" : col === 1 ? `✓ ${d.matched}` : `${d.loaded} ${d.deadline}`}</span>
                 </div>
               </div>
             </div>

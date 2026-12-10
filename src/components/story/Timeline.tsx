@@ -337,10 +337,10 @@ function MilestoneItem({ m, i, d }: { m: Milestone; i: number; d: Dict["story"] 
             <span className="rounded-full bg-orange px-3 py-1 font-bold uppercase tracking-wider text-white">{d.here}</span>
           ) : null}
           {m.date ? <span className="font-semibold tabular-nums text-cream/85">{m.date}</span> : null}
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/20 px-2.5 py-0.5 text-xs font-semibold text-cream/85">
+          {!here && <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/20 px-2.5 py-0.5 text-xs font-semibold text-cream/85">
             <span className="h-2 w-2 rounded-full" style={{ background: color }} aria-hidden />
             {kindLabel}
-          </span>
+          </span>}
           {m.km ? (
             <span className="rounded-full bg-[#ff9bb0] px-2.5 py-0.5 text-xs font-extrabold text-navy-deep">+{m.km} km</span>
           ) : null}

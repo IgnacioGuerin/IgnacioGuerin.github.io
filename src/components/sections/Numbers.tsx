@@ -21,12 +21,12 @@ export function Numbers({ lang }: { lang: Lang }) {
         </div>
         <dl className="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] border-2 border-white/30 bg-white/30 sm:grid-cols-2 lg:grid-cols-3">
           {d.items.map((n, i) => (
-            <div key={n.label} data-reveal style={{ ["--d" as string]: i % 3 }} className="flex flex-col justify-between gap-6 bg-blue p-6 sm:p-8">
+            <div key={n.label} data-reveal style={{ ["--d" as string]: i % 3 }} className="flex flex-col gap-5 bg-blue p-6 sm:p-8">
               <dt className="order-2 max-w-[18rem] text-base font-medium leading-snug text-white/90">{n.label}</dt>
               <dd className="order-1 flex items-start font-display text-[clamp(3.5rem,9vw,6rem)] font-extrabold leading-none tracking-tight">
-                {n.prefix && <sup className="mr-1 mt-2 text-[0.4em] font-extrabold text-[#ffd166]">{n.prefix}</sup>}
+                {n.prefix && <span className="mr-1 mt-[0.1em] text-[0.42em] font-extrabold leading-none text-[#ffd166]">{n.prefix}</span>}
                 <Counter value={n.value} locale={locale} />
-                {n.suffix && <sup className="ml-1 mt-2 text-[0.4em] font-extrabold text-[#ffd166]">{n.suffix}</sup>}
+                {n.suffix && <span className="ml-1 mt-[0.1em] text-[0.42em] font-extrabold leading-none text-[#ffd166]">{n.suffix}</span>}
               </dd>
             </div>
           ))}

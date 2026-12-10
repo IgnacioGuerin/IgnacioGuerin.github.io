@@ -10,7 +10,7 @@ const ROUTE = "M18 122 C 52 118, 66 98, 96 92 S 140 80, 160 70 S 206 52, 226 42 
  */
 export function TspMap({ d }: { d: Dict["story"]["tsp"] }) {
   return (
-    <figure className="tl-ill mt-5 rounded-2xl border border-cream/15 bg-navy-deep/70 p-4">
+    <figure className="tl-ill mt-5 max-w-md rounded-2xl border border-cream/15 bg-navy-deep/70 p-4">
       <svg viewBox="0 0 300 140" className="w-full" role="img" aria-label={d.aria}>
         <path d="M0 132 H300" stroke="rgba(246,242,233,0.12)" strokeDasharray="2 6" />
         <path d={ROUTE} pathLength={550} fill="none" stroke="rgba(246,242,233,0.18)" strokeWidth="8" strokeLinecap="round" />
@@ -44,7 +44,7 @@ const PROFILE = "M0 104 L30 100 L58 96 L86 90 L110 84 L132 74 L150 62 L168 46 L1
 
 export function Elevation({ aria }: { aria: string }) {
   return (
-    <figure className="tl-ill mt-5 rounded-2xl border border-dashed border-cream/25 bg-navy-deep/70 p-4">
+    <figure className="tl-ill mt-5 max-w-md rounded-2xl border border-dashed border-cream/25 bg-navy-deep/70 p-4">
       <svg viewBox="0 0 300 116" className="w-full" role="img" aria-label={aria}>
         <defs>
           <linearGradient id="elev-fill" x1="0" x2="0" y1="0" y2="1">

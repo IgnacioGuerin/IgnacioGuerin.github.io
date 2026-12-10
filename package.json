@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
-    "start": "npx serve out -l 4173",
+    "start": "node -e \"require('fs').rmSync('.preview',{recursive:true,force:true});require('fs').cpSync('out','.preview',{recursive:true})\" && serve .preview -l 4173 -n",
     "lint": "tsc --noEmit",
     "images": "node scripts/optimize-images.mjs",
     "shots": "node scripts/screenshots.mjs",

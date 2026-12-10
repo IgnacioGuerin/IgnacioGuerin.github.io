@@ -20,7 +20,7 @@ export function Process({ lang }: { lang: Lang }) {
             <li key={s.title} data-reveal style={{ ["--d" as string]: i }} className="card group relative overflow-hidden p-6 sm:p-7">
               <span
                 aria-hidden
-                className="absolute -right-3 -top-6 font-display text-[7.5rem] font-extrabold leading-none opacity-15 transition-transform duration-700 group-hover:-translate-y-2"
+                className="absolute right-5 top-3 font-display text-[5.5rem] font-extrabold leading-none opacity-15 transition-transform duration-700 group-hover:-translate-y-2"
                 style={{ color: ACCENT[i] }}
               >
                 {i + 1}

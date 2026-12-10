@@ -34,15 +34,15 @@ export function Hero({ lang }: { lang: Lang }) {
           <p className="inline-flex items-center gap-2.5 rounded-full border-2 border-ink bg-paper px-4 py-2 text-sm font-semibold">
             <span className="pulse relative inline-block h-2.5 w-2.5 rounded-full bg-[#12a150] text-[#12a150]" aria-hidden />
             {d.badge}
-            <span className="text-ink-mute" aria-hidden>
+            <span className="hidden text-ink-mute sm:inline" aria-hidden>
               ·
             </span>
-            <span className="text-ink-soft">{d.eyebrow}</span>
+            <span className="hidden text-ink-soft sm:inline">{d.eyebrow}</span>
           </p>
 
-          <h1 id="hero-title" className="mt-6 text-[clamp(3rem,10.5vw,7.25rem)] font-extrabold leading-[0.9]">
+          <h1 id="hero-title" className="mt-6 text-[clamp(3rem,11vw,4.5rem)] font-extrabold leading-[0.92] sm:text-[clamp(3.5rem,8.5vw,5.5rem)] xl:text-[6rem]">
             <span className="block">{d.titleA}</span>
-            <span className="relative inline-block text-blue">
+            <span className="relative inline-block whitespace-nowrap text-blue">
               {d.titleB}
               <svg aria-hidden className="absolute -bottom-3 left-0 h-4 w-full md:-bottom-4 md:h-5" viewBox="0 0 300 20" preserveAspectRatio="none">
                 <path d="M4 14 C 60 4, 140 4, 296 10" fill="none" stroke="#ff4300" strokeWidth="6" strokeLinecap="round" className="hero-underline" />

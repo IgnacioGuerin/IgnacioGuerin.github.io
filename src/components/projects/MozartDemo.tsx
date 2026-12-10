@@ -12,17 +12,17 @@ export function MozartDemo({ d, lang }: { d: Dict["projects"]["demos"]["mozart"]
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref);
   const reduce = usePrefersReducedMotion();
-  const [step, setStep] = useState(0); // 0 tipeando · 1 JSON · 2 confirmado · 3 libro · 4 saldos
-  const [typed, setTyped] = useState(0);
+  const [step, setStep] = useState(4); // 0 tipeando · 1 JSON · 2 confirmado · 3 libro · 4 saldos
+  const [typed, setTyped] = useState(d.message.length);
   const nf = new Intl.NumberFormat(lang === "es" ? "es-AR" : "en-US");
 
   useEffect(() => {
-    if (reduce) {
+    // Fuera de pantalla (o con movimiento reducido) muestra el resultado final.
+    if (reduce || !inView) {
       setTyped(d.message.length);
       setStep(4);
       return;
     }
-    if (!inView) return;
     let alive = true;
     const timers: number[] = [];
     const at = (ms: number, fn: () => void) => timers.push(window.setTimeout(() => alive && fn(), ms));

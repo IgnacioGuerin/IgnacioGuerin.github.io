@@ -16,3 +16,4 @@ next-env.d.ts
 
 # brief interno: nombra clientes y datos privados, nunca al repo público
 BRIEF.md
+.preview/

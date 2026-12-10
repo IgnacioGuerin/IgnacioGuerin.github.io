@@ -64,23 +64,25 @@ export function IronHorseDemo({ d }: { d: Dict["projects"]["demos"]["ironhorse"]
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref);
   const reduce = usePrefersReducedMotion();
-  const [play, setPlay] = useState(false);
+  const [play, setPlay] = useState(true);
 
   useEffect(() => {
-    if (reduce) {
+    // Fuera de pantalla (o con movimiento reducido) muestra el gráfico completo.
+    if (reduce || !inView) {
       setPlay(true);
       return;
     }
-    if (!inView) {
+    const timers: number[] = [];
+    const replay = () => {
       setPlay(false);
-      return;
-    }
-    setPlay(true);
-    const id = window.setInterval(() => {
-      setPlay(false);
-      window.setTimeout(() => setPlay(true), 400);
-    }, 9000);
-    return () => clearInterval(id);
+      timers.push(window.setTimeout(() => setPlay(true), 350));
+    };
+    replay();
+    const id = window.setInterval(replay, 9000);
+    return () => {
+      clearInterval(id);
+      timers.forEach(clearTimeout);
+    };
   }, [inView, reduce]);
 
   const sig = minIdx;
