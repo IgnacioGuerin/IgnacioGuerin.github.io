@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor" role="img" aria-label="Argos">
+  <defs>
+    <polygon id="r" points="49.1,50 50.9,50 54.8,3 45.2,3"/>
+  </defs>
+  <use href="#r"/>
+  <use href="#r" transform="rotate(45 50 50)"/>
+  <use href="#r" transform="rotate(90 50 50)"/>
+  <use href="#r" transform="rotate(135 50 50)"/>
+  <use href="#r" transform="rotate(180 50 50)"/>
+  <use href="#r" transform="rotate(225 50 50)"/>
+  <use href="#r" transform="rotate(270 50 50)"/>
+  <use href="#r" transform="rotate(315 50 50)"/>
+</svg>

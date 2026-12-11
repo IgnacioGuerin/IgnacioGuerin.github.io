@@ -1,0 +1,187 @@
+/*
+  Nacho Guerin — Design tokens
+  Fuente única de verdad del sistema visual del portfolio. Replica el sistema
+  "Lacre y alba" de Argos (mismos valores, mismos criterios). La razón de cada
+  valor está en DESIGN.md (raíz del repo). No se escribe un color a mano en un
+  componente: siempre var(--token) o currentColor.
+
+  Principios: monocromo cálido + la paleta "Lacre y alba". La jerarquía la dan
+  la tipografía, el espacio y el contraste; el color tiene tres trabajos:
+    1. Acento   — la acción y lo que el sistema está haciendo ahora.
+    2. Señales  — error y aviso (siempre con su forma; nunca color solo).
+    3. Alba     — el tiempo: horas ahorradas, antes → después, la trayectoria.
+
+  Tema: claro por defecto, oscuro por preferencia del sistema o por elección
+  explícita (data-theme="dark" | "light" en <html>).
+*/
+
+:root {
+  /* ---------- Paleta "Lacre y alba" (igual en los dos temas) ---------- */
+  --lacre: #780116;      /* el lacre que sella un expediente */
+  --bermellon: #c32f27;  /* el sello recién estampado */
+  --brasa: #d8572a;      /* la última hora de la noche */
+  --ocre: #db7c26;       /* el cielo antes de que salga el sol */
+  --azafran: #f7b538;    /* las 7 de la mañana: el equipo llega */
+
+  /* Alba: la paleta como rampa de tiempo. Solo como relleno, con su texto. */
+  --alba-1: var(--lacre);
+  --alba-2: var(--bermellon);
+  --alba-3: var(--brasa);
+  --alba-4: var(--ocre);
+  --alba-5: var(--azafran);
+  --on-alba-1: #fcf9f7;
+  --on-alba-2: #fcf9f7;
+  --on-alba-3: #191211;
+  --on-alba-4: #191211;
+  --on-alba-5: #191211;
+
+  /* ---------- Color: claro ---------- */
+  --bg: #fcf9f7;
+  --bg-subtle: #f6f2ef;
+  --bg-elevated: #fffefd;
+  --bg-inverse: #181110;
+  --fg: #191211;
+  --fg-secondary: #4b4341;
+  --fg-muted: #6f6763;
+  --fg-faint: #918a87;
+  --fg-inverse: #fcf9f7;
+  --line: rgba(25, 18, 17, 0.10);
+  --line-strong: rgba(25, 18, 17, 0.20);
+  --glass: rgba(252, 249, 247, 0.74);
+  --accent: var(--lacre);
+  --accent-hover: #5c0012;
+  --accent-fg: #fcf9f7;
+  --accent-subtle: #fceae8;
+  --danger: var(--bermellon);
+  --danger-subtle: #ffeae6;
+  --warning: #a6560a;
+  --warning-subtle: #fff1de;
+  --shadow-sm: 0 1px 2px rgba(40, 14, 10, 0.05), 0 1px 1px rgba(40, 14, 10, 0.03);
+  --shadow-md: 0 8px 30px rgba(40, 14, 10, 0.07), 0 2px 6px rgba(40, 14, 10, 0.04);
+  --shadow-lg: 0 30px 80px rgba(40, 14, 10, 0.11), 0 8px 20px rgba(40, 14, 10, 0.05);
+  --focus: 0 0 0 3px rgba(120, 1, 22, 0.30);
+  color-scheme: light;
+
+  /* ---------- Tipografía ---------- */
+  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+
+  --text-xs: 0.75rem;     /* 12 */
+  --text-sm: 0.875rem;    /* 14 */
+  --text-base: 1.0625rem; /* 17 */
+  --text-lg: 1.25rem;     /* 20 */
+  --text-xl: 1.5rem;      /* 24 */
+  --text-2xl: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --text-3xl: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+  --text-display: clamp(3rem, 1.6rem + 6.4vw, 7rem);
+
+  --leading-tight: 1.04;
+  --leading-snug: 1.2;
+  --leading-body: 1.55;
+  --tracking-display: -0.045em;
+  --tracking-heading: -0.03em;
+  --tracking-body: -0.011em;
+  --tracking-caps: 0.14em;
+
+  /* ---------- Espacio (base 4) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 144px;
+  --section-y: clamp(96px, 14vw, 180px);
+  --gutter: clamp(16px, 4vw, 40px);
+  --measure: 38rem;
+  --container: 1120px;
+
+  /* ---------- Forma ---------- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* ---------- Movimiento ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 360ms;
+  --dur-slow: 800ms;
+  --dur-reveal: 1100ms;
+}
+
+/* ---------- Color: oscuro ----------
+   De noche el lacre no se ve sobre el fondo: el acento pasa al azafrán, que
+   sobre negro tiene el mismo contraste (11:1) que el lacre sobre blanco. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0707;
+    --bg-subtle: #120d0c;
+    --bg-elevated: #1b1614;
+    --bg-inverse: #f3efec;
+    --fg: #f3efec;
+    --fg-secondary: #cbc6c2;
+    --fg-muted: #99928e;
+    --fg-faint: #68625e;
+    --fg-inverse: #0b0707;
+    --line: rgba(243, 239, 236, 0.10);
+    --line-strong: rgba(243, 239, 236, 0.22);
+    --glass: rgba(11, 7, 7, 0.66);
+    --accent: var(--azafran);
+    --accent-hover: #fdcd68;
+    --accent-fg: #0b0707;
+    --accent-subtle: #2d1b04;
+    --danger: #e7664f;
+    --danger-subtle: #31120f;
+    --warning: var(--ocre);
+    --warning-subtle: #2f1a07;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.7);
+    --focus: 0 0 0 3px rgba(247, 181, 56, 0.40);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0707;
+  --bg-subtle: #120d0c;
+  --bg-elevated: #1b1614;
+  --bg-inverse: #f3efec;
+  --fg: #f3efec;
+  --fg-secondary: #cbc6c2;
+  --fg-muted: #99928e;
+  --fg-faint: #68625e;
+  --fg-inverse: #0b0707;
+  --line: rgba(243, 239, 236, 0.10);
+  --line-strong: rgba(243, 239, 236, 0.22);
+  --glass: rgba(11, 7, 7, 0.66);
+  --accent: var(--azafran);
+  --accent-hover: #fdcd68;
+  --accent-fg: #0b0707;
+  --accent-subtle: #2d1b04;
+  --danger: #e7664f;
+  --danger-subtle: #31120f;
+  --warning: var(--ocre);
+  --warning-subtle: #2f1a07;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.7);
+  --focus: 0 0 0 3px rgba(247, 181, 56, 0.40);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-reveal: 0ms;
+  }
+}
