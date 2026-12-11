@@ -32,16 +32,31 @@ export const en: Dict = {
     themeToLight: "Switch to light mode",
   },
   hero: {
-    eyebrow: "Freelance · Buenos Aires",
+    eyebrow: "Data · Automation · Applied AI · Web",
     titleA: "Less manual work.",
     titleB: "More business.",
-    subtitle:
-      "Web development, martech, data and AI automation for small businesses and traditional companies that want to go digital without the headache.",
-    primary: "Let’s talk",
+    subtitle: "I organize your business information, automate the repetitive work and leave you dashboards, bots and websites that run on their own.",
+    primary: "Tell me your case",
     secondary: "See projects",
-    photoAlt: "Nacho Guerin smiling, wearing a white shirt with his arms crossed",
-    toolsLabel: "Tools I work with",
-    badge: "Available for projects",
+    flow: {
+      summary:
+        "Diagram: loose spreadsheets, WhatsApp messages, portals and forms go into my work (capture, organize, automate, measure and decide) and come out as a dashboard with ~1,760 operations, an AI workflow that processes 60+ notices a day, websites like tool·flip and 63 to 84 person-hours saved per month.",
+      before: "Before · scattered",
+      work: "My work",
+      after: "After · running",
+      inputs: ["Loose spreadsheets", "WhatsApp messages", "Portals and reports", "Forms and emails"],
+      inputsShort: ["Spreadsheets", "WhatsApp", "Portals", "Forms"],
+      steps: ["Capture", "Organize", "Automate", "Measure", "Decide"],
+      hub: "Data + AI + Web, end to end",
+      outputs: [
+        { label: "Dashboard", data: "~1,760 ops" },
+        { label: "AI workflow", data: "60+ a day" },
+        { label: "Websites", data: "tool·flip" },
+        { label: "Hours saved", data: "63–84 h/mo", time: true },
+      ],
+      projects: "Mozart · Argos · tool·flip · Iron Horse",
+      projectsLabel: "real projects",
+    },
   },
   steps: {
     kicker: "How I help",

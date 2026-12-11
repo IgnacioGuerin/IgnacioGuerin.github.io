@@ -56,9 +56,20 @@ export interface Dict {
     subtitle: string;
     primary: string;
     secondary: string;
-    photoAlt: string;
-    toolsLabel: string;
-    badge: string;
+    /** Diagrama del hero: de lo disperso a lo que queda funcionando. */
+    flow: {
+      summary: string;
+      before: string;
+      work: string;
+      after: string;
+      inputs: [string, string, string, string];
+      inputsShort: [string, string, string, string];
+      steps: [string, string, string, string, string];
+      hub: string;
+      outputs: { label: string; data: string; time?: boolean }[];
+      projects: string;
+      projectsLabel: string;
+    };
   };
   steps: { kicker: string; title: string; intro: string; items: { title: string; text: string }[] };
   services: {

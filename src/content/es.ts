@@ -34,16 +34,31 @@ export const es: Dict = {
     themeToLight: "Cambiar a modo claro",
   },
   hero: {
-    eyebrow: "Freelance · Buenos Aires",
+    eyebrow: "Datos · Automatización · IA aplicada · Web",
     titleA: "Menos carga manual.",
     titleB: "Más negocio.",
-    subtitle:
-      "Desarrollo web, martech, datos y automatización con IA para pymes y negocios tradicionales que quieren digitalizarse sin complicarse.",
-    primary: "Hablemos",
+    subtitle: "Ordeno la información de tu negocio, automatizo lo repetitivo y te dejo tableros, bots y webs que funcionan solos.",
+    primary: "Contame tu caso",
     secondary: "Ver proyectos",
-    photoAlt: "Nacho Guerin sonriendo, con camisa blanca y los brazos cruzados",
-    toolsLabel: "Herramientas con las que trabajo",
-    badge: "Disponible para proyectos",
+    flow: {
+      summary:
+        "Diagrama: planillas sueltas, mensajes de WhatsApp, portales y formularios entran a mi trabajo (captura, ordena, automatiza, mide y decide) y salen como un tablero con ~1.760 operaciones, un flujo con IA que procesa más de 60 notificaciones por día, webs como tool·flip y 63 a 84 horas hombre ahorradas por mes.",
+      before: "Antes · disperso",
+      work: "Mi trabajo",
+      after: "Después · funcionando",
+      inputs: ["Planillas sueltas", "Mensajes de WhatsApp", "Portales y reportes", "Formularios y mails"],
+      inputsShort: ["Planillas", "WhatsApp", "Portales", "Formularios"],
+      steps: ["Captura", "Ordena", "Automatiza", "Mide", "Decide"],
+      hub: "Datos + IA + Web, de punta a punta",
+      outputs: [
+        { label: "Tablero", data: "~1.760 ops" },
+        { label: "Flujo con IA", data: "60+ por día" },
+        { label: "Webs", data: "tool·flip" },
+        { label: "Horas ahorradas", data: "63–84 h/mes", time: true },
+      ],
+      projects: "Mozart · Argos · tool·flip · Iron Horse",
+      projectsLabel: "proyectos reales",
+    },
   },
   steps: {
     kicker: "Cómo ayudo",
