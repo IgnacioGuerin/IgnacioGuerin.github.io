@@ -176,3 +176,18 @@ Resultado local:
 - **Lighthouse mobile local:**
   - `/`: 95 · 100 · 100 · 100.
   - `/en/`: 94 · 100 · 100 · 100.
+
+## Pasada 7 · URL publicada · 2026-12-11
+
+- **Deploy:** GitHub Actions OK.
+- **Rutas:** 200 en `/`, `/en/`, `/sobre-mi/` y `/proyectos/argos/`.
+- **Contenido publicado:** el HTML ya trae "Webs con GEO" y el JSON-LD con `FAQPage` y el catálogo de servicios.
+- **Contacto:** ni el email ni el teléfono aparecen en el HTML (ES/EN).
+- **Capturas:** 8 combinaciones sin desbordes ni errores.
+- **Anclas:** 8/8 a 88 px.
+- **Lighthouse mobile en GitHub Pages:**
+  - Accesibilidad, Best Practices y SEO: 100 en `/`, `/en/` y `/sobre-mi/`.
+  - Performance: `/` 85 · 84 · 90; `/en/` 91; `/sobre-mi/` 89 · 92.
+  - LCP 2,4–2,6 s, CLS 0.
+  - El TBT varió entre 280 y 500 ms incluso en "Sobre mí", que no cambió, así que se lee como variación de la máquina que corre Lighthouse. En local, en la misma pasada: `/` 91–95 y `/sobre-mi/` 94.
+  - Queda para seguir: si la mediana de `/` se mantiene debajo de 90 en próximas pasadas, revisar la hidratación de las 5 tarjetas de servicio (hoy cada una es un componente cliente).
