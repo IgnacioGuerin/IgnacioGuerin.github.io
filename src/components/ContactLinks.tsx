@@ -42,12 +42,12 @@ export function ContactLinks({ d }: { d: Dict["contact"] }) {
   };
 
   const base =
-    "group flex w-full items-center justify-between gap-4 rounded-2xl border-2 px-5 py-4 text-left text-lg font-bold transition-[transform,background-color,color,border-color] duration-300 hover:-translate-y-0.5 sm:text-xl";
-  const tone = "border-cream/70 text-cream hover:bg-cream hover:text-navy hover:border-cream";
+    "group flex w-full items-center justify-between gap-4 rounded-2xl border px-5 py-4 text-left text-lg font-semibold transition-[transform,background-color,color,border-color] duration-300 hover:-translate-y-0.5 sm:text-xl";
+  const tone = "border-cream/20 bg-cream/[0.04] text-cream hover:bg-cream/10 hover:border-cream/40";
 
   return (
     <div className="flex flex-col gap-3">
-      <button type="button" onClick={openWhatsApp} className={`${base} border-mint bg-mint text-navy hover:border-cream hover:bg-cream`}>
+      <button type="button" onClick={openWhatsApp} className={`${base} border-transparent bg-[linear-gradient(135deg,#95f9e3,#69ebd0_45%,#49d49d)] text-[#10201a] shadow-[0_12px_32px_-12px_rgba(73,212,157,0.7)] hover:brightness-105`}>
         <span className="flex items-center gap-3">
           {Icon.wa}
           {d.whatsapp}

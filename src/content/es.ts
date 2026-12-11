@@ -1,7 +1,7 @@
 // Contenido en español (idioma por defecto, ruta "/").
 // Para editar textos: cambiá los strings acá y su par en en.ts (el tipo Dict obliga a mantener la paridad).
 // Reglas: no nombrar clientes de ABN, no usar números internos de clientes, no inventar datos.
-// Lo que espera un dato de Nacho está marcado con TODO(nacho) y listado en PENDIENTES.md.
+// Lo que espera un dato de Nacho o es una estimación está listado en PENDIENTES.md.
 
 import type { Dict } from "./types";
 
@@ -19,10 +19,10 @@ export const es: Dict = {
     skip: "Saltar al contenido",
     home: "Nacho Guerin, inicio",
     links: [
-      { href: "#servicios", label: "Servicios" },
-      { href: "#historia", label: "Historia" },
-      { href: "#proyectos", label: "Proyectos" },
-      { href: "#contacto", label: "Contacto" },
+      { href: "/#servicios", label: "Servicios" },
+      { href: "/#proyectos", label: "Proyectos" },
+      { href: "/#impacto", label: "Impacto" },
+      { href: "/sobre-mi/", label: "Sobre mí" },
     ],
     cta: "Hablemos",
     menu: "Abrir menú",
@@ -30,6 +30,8 @@ export const es: Dict = {
     switchLabel: "English",
     switchShort: "EN",
     switchAria: "Ver el sitio en inglés",
+    themeToDark: "Cambiar a modo oscuro",
+    themeToLight: "Cambiar a modo claro",
   },
   hero: {
     eyebrow: "Freelance · Buenos Aires",
@@ -45,7 +47,7 @@ export const es: Dict = {
   },
   steps: {
     kicker: "Cómo ayudo",
-    title: "Del dato suelto a la decisión.",
+    title: "Así ordeno los datos de tu negocio.",
     intro: "Cinco pasos que se repiten en cada proyecto, sea una web, un tablero o un bot.",
     items: [
       { title: "Captura", text: "Los datos entran solos: ventas, formularios, WhatsApp, Telegram o la web." },
@@ -57,8 +59,8 @@ export const es: Dict = {
   },
   services: {
     kicker: "Servicios",
-    title: "Del caos a resuelto.",
-    intro: "Cuatro servicios, un mismo objetivo: que tu negocio funcione con menos fricción. Tocá cada tarjeta para ver el antes y el después.",
+    title: "Qué puedo hacer por tu negocio.",
+    intro: "Cuatro servicios con un mismo objetivo: que tu negocio funcione con menos trabajo manual. En cada uno, el antes y el después.",
     before: "Antes",
     after: "Después",
     toggleAria: "Mostrar antes o después",
@@ -97,61 +99,65 @@ export const es: Dict = {
       },
     ],
   },
-  story: {
-    kicker: "Historia",
-    title: "Mi carrera es de larga distancia.",
-    intro:
-      "Corro maratones y trabajo igual: con constancia, midiendo el ritmo y de punta a punta. Cada hito es un kilómetro del recorrido.",
-    yearLabel: "Año",
-    kmLabel: "km de carrera",
-    kmHint: "Suma los kilómetros corridos en competencia a medida que bajás.",
-    here: "Estás acá",
-    next: "Lo que viene",
-    seeProject: "Ver el proyecto",
-    legend: { vida: "Vida", trabajo: "Trabajo", estudio: "Estudio", proyecto: "Proyecto", deporte: "Deporte", valores: "Valores" },
-    tsp: { from: "Los Ángeles", to: "Las Vegas", team: "550 km en equipo", mine: "83 km míos", aria: "Mapa esquemático de la ruta de Los Ángeles a Las Vegas, con el tramo propio resaltado" },
-    elevationAria: "Perfil de altimetría del Volcán Lanín, 3.776 metros",
-    milestones: [
-      { id: "posadas", date: "24/05/2002", year: 2002, kind: "vida", value: "burbuja", title: "Nazco en Posadas, Misiones", text: "Tierra colorada, río Paraná y una ciudad donde todos se conocen." },
-      { id: "cuneo", date: "Feb 2020 – Ene 2021", year: 2020, kind: "trabajo", value: "medir", title: "Casa Cuneo S.A. · Auxiliar administrativo", text: "Primer trabajo y primer número: implementé pagos electrónicos y débito automático y bajamos la incobrabilidad un 10%." },
-      { id: "baires", date: "2021", year: 2021, kind: "estudio", value: "burbuja", title: "Me mudo a Buenos Aires", text: "Para romper la burbuja de la niñez. Entro a la Universidad Austral, a la Licenciatura en Negocios Digitales." },
-      { id: "escalada", date: "Ene – Jun 2023", year: 2023, kind: "trabajo", value: "medir", title: "Estudio Jurídico Escalada & Asoc. · Product Developer", text: "Lideré la digitalización del estudio con herramientas no-code y una campaña digital con ROI del 45%." },
-      { id: "liderazgo", date: "2023 – 2024", year: 2024, kind: "valores", value: "equipo", title: "Liderazgo y comunidad", text: "Co-fundé el ciclo Web 3.0 y Austral, fui seleccionado para CELAFOR y para el Bootcamp ITBA 2024 (entre 150 participantes) y fui voluntario sanitario en la Peregrinación a Luján." },
-      { id: "apex", date: "Ene – Abr 2025", year: 2025, kind: "trabajo", value: "constancia", title: "Apex Business Booster · Finance & Management", text: "Digitalicé la administración financiera de 2 pymes: cash flow, cuentas bancarias, KPIs y tableros." },
-      // TODO(nacho): nombre de la primera maratón y tiempo.
-      { id: "maraton-1", date: "2025", year: 2025, kind: "deporte", value: "constancia", km: 42, title: "Primera maratón · 42 km", text: "La primera de muchas salidas largas. Ahí aprendí que el ritmo se entrena." },
-      { id: "gm", date: "Abr 2025 – Abr 2026", year: 2025, kind: "trabajo", value: "medir", title: "General Motors Argentina · Data & Reporting", text: "Automaticé reportes con Power BI y SQL, diseñé dashboards de alcance nacional y armé prototipos con agentes de IA." },
-      { id: "mozart", date: "Abr 2026", year: 2026, kind: "proyecto", value: "constancia", title: "Lanzo Mozart", text: "Mi primer sistema propio en producción: un bot con IA y un dashboard para una casa de cambio.", link: "mozart" },
-      { id: "abn", date: "May 2026", year: 2026, kind: "trabajo", value: "equipo", title: "ABN Digital · AI & Data Specialist", text: "Datos, medición y automatización para marcas de performance en Latinoamérica y Oceanía." },
-      { id: "argos", date: "Jun 2026", year: 2026, kind: "proyecto", value: "constancia", title: "Argos entra en producción", text: "La procuración de un estudio jurídico pasa a correr sola cada noche. En septiembre lo convierto en un producto instalable.", link: "argos" },
-      { id: "toolflip", date: "Ago 2026", year: 2026, kind: "proyecto", value: "medir", title: "tool·flip", text: "Una calculadora para decidir inversiones inmobiliarias con números, no con intuición.", link: "toolflip" },
-      // TODO(nacho): nombre de la segunda maratón y tiempo.
-      { id: "maraton-2", date: "2026", year: 2026, kind: "deporte", value: "constancia", km: 42, title: "Segunda maratón · 42 km", text: "Otra vez los 42 km, ahora sabiendo dónde duele y cómo seguir." },
-      // TODO(nacho): año de The Speed Project.
-      { id: "tsp", date: "", year: null, kind: "deporte", value: "equipo", km: 83, special: "tsp", title: "The Speed Project", text: "Los Ángeles → Las Vegas en relevos: 550 km en equipo, 83 km corridos por mí. Se gana o se pierde juntos." },
-      // TODO(nacho): año del trail de Ushuaia.
-      { id: "ushuaia", date: "", year: null, kind: "deporte", value: "constancia", km: 37, title: "Ushuaia by UTMB · trail de 37 km", text: "Montaña, barro y frío en el fin del mundo." },
-      { id: "egreso", date: "2026", year: 2026, kind: "estudio", value: "burbuja", title: "Me recibo de Licenciado en Negocios Digitales", text: "Cinco años en la Universidad Austral, cerrados." },
-      { id: "ironhorse", date: "Oct 2026", year: 2026, kind: "proyecto", value: "medir", title: "Iron Horse", text: "Una plataforma para invertir con datos y no por impulso. En desarrollo.", link: "iron-horse" },
-      { id: "hoy", date: "Hoy", year: 2026, kind: "presente", value: "equipo", special: "here", title: "Freelance en paralelo", text: "Además de mi trabajo, desarrollo proyectos propios para pymes y negocios tradicionales." },
-      { id: "objetivos", date: "2027", year: 2027, kind: "futuro", value: "constancia", special: "goals", title: "Volcán Lanín e Ironman", text: "Los próximos objetivos: subir el Lanín (3.776 m) y terminar un Ironman." },
+  about: {
+    meta: {
+      title: "Sobre mí · Nacho Guerin",
+      description: "Licenciado en Negocios Digitales. Mi recorrido profesional en datos, automatización y desarrollo web, desde mi primera web en 2020.",
+    },
+    kicker: "Sobre mí",
+    title: "Hola, soy Nacho Guerin.",
+    intro: [
+      "Soy Licenciado en Negocios Digitales por la Universidad Austral y trabajo donde se cruzan el negocio, los datos y la tecnología.",
+      "En 2020 hice mi primera web y en 2021 empecé con el análisis de datos y la programación analítica para tomar mejores decisiones. Desde entonces trabajé en administración, en un estudio jurídico, en consultoría para pymes y en el área de Data & Reporting de General Motors Argentina.",
+      "Hoy soy AI & Data Specialist en ABN Digital y, en paralelo, desarrollo proyectos propios para pymes y negocios tradicionales.",
     ],
-  },
-  values: {
-    kicker: "Más allá del trabajo",
-    lifeLabel: "En la vida",
-    workLabel: "En el trabajo",
-    title: "Lo que aprendo corriendo, lo aplico trabajando.",
-    items: [
-      { id: "burbuja", title: "Salir de la burbuja", life: "De Posadas a Buenos Aires.", work: "Cada proyecto nuevo es un terreno desconocido que vale la pena explorar." },
-      { id: "constancia", title: "Constancia y resistencia", life: "Dos maratones y un trail de 37 km en Ushuaia (UTMB).", work: "Proyectos de punta a punta: del relevamiento al mantenimiento." },
-      { id: "equipo", title: "Competir en equipo", life: "The Speed Project: 550 km en relevos.", work: "Los mejores resultados salen de equipos unidos que comparten lo que saben." },
-      { id: "medir", title: "Medir para mejorar", life: "El ritmo por kilómetro no miente.", work: "Los datos tampoco: lo que se mide, se puede mejorar." },
+    photoAlt: "Nacho Guerin sonriendo, con camisa blanca y los brazos cruzados",
+    facts: [
+      { label: "Formación", value: "Lic. en Negocios Digitales · Universidad Austral" },
+      { label: "Hoy", value: "AI & Data Specialist · ABN Digital" },
+      { label: "En paralelo", value: "Proyectos propios para pymes" },
+      { label: "Base", value: "Buenos Aires · trabajo remoto" },
     ],
+    timeline: {
+      kicker: "Trayectoria",
+      title: "Mi recorrido profesional.",
+      intro: "De la primera web a sistemas en producción. Cada etapa sumó una pieza a lo que hago hoy.",
+      yearLabel: "Año",
+      here: "Hoy",
+      seeProject: "Ver el caso",
+      legend: { trabajo: "Trabajo", estudio: "Formación", proyecto: "Proyecto propio" },
+      milestones: [
+        { id: "web", date: "2020", year: 2020, kind: "proyecto", title: "Creo mi primera web", text: "Mi primer proyecto digital y el punto de partida de todo lo que construyo hoy." },
+        { id: "cuneo", date: "Feb 2020 – Ene 2021", year: 2020, kind: "trabajo", title: "Casa Cuneo S.A. · Auxiliar administrativo", text: "Implementé pagos electrónicos y débito automático, y bajamos la incobrabilidad un 10%." },
+        { id: "datos", date: "2021", year: 2021, kind: "estudio", title: "Empiezo con análisis de datos y programación analítica", text: "Aprendo a usar los datos para tomar decisiones: ordenarlos, analizarlos y convertirlos en respuestas concretas para el negocio." },
+        { id: "austral", date: "2021", year: 2021, kind: "estudio", title: "Universidad Austral · Licenciatura en Negocios Digitales", text: "Empiezo la carrera que une negocio y tecnología, en Buenos Aires." },
+        { id: "escalada", date: "Ene – Jun 2023", year: 2023, kind: "trabajo", title: "Estudio Jurídico Escalada & Asoc. · Product Developer", text: "Lideré la digitalización del estudio con herramientas no-code y una campaña digital con un ROI del 45%." },
+        { id: "liderazgo", date: "2023 – 2024", year: 2024, kind: "estudio", title: "Liderazgo y formación", text: "Co-fundé el ciclo Web 3.0 y Austral y fui seleccionado para CELAFOR y para el Bootcamp ITBA 2024, entre 150 participantes." },
+        { id: "apex", date: "Ene – Abr 2025", year: 2025, kind: "trabajo", title: "Apex Business Booster · Finance & Management", text: "Digitalicé la administración financiera de 2 pymes: cash flow, cuentas bancarias, KPIs y tableros." },
+        { id: "gm", date: "Abr 2025 – Abr 2026", year: 2025, kind: "trabajo", title: "General Motors Argentina · Data & Reporting", text: "Automaticé reportes con Power BI y SQL, diseñé dashboards de alcance nacional y armé prototipos con agentes de IA." },
+        { id: "mozart", date: "Abr 2026", year: 2026, kind: "proyecto", title: "Lanzo Mozart", text: "Mi primer sistema propio en producción: un bot con IA y un dashboard para una casa de cambio.", link: "mozart" },
+        { id: "abn", date: "May 2026", year: 2026, kind: "trabajo", title: "ABN Digital · AI & Data Specialist", text: "Datos, medición y automatización para marcas de performance en Latinoamérica y Oceanía." },
+        { id: "argos", date: "Jun 2026", year: 2026, kind: "proyecto", title: "Argos entra en producción", text: "La procuración de un estudio jurídico pasa a correr sola cada noche. En septiembre lo convierto en un producto instalable.", link: "argos" },
+        { id: "toolflip", date: "Ago 2026", year: 2026, kind: "proyecto", title: "tool·flip", text: "Una calculadora para decidir inversiones inmobiliarias con números, no con intuición.", link: "toolflip" },
+        { id: "egreso", date: "2026", year: 2026, kind: "estudio", title: "Me recibo de Licenciado en Negocios Digitales", text: "Cierro la carrera en la Universidad Austral." },
+        { id: "ironhorse", date: "Oct 2026", year: 2026, kind: "proyecto", title: "Iron Horse", text: "Una plataforma para invertir con datos y no por impulso. En desarrollo.", link: "iron-horse" },
+        { id: "hoy", date: "Hoy", year: 2026, kind: "presente", special: "here", title: "AI & Data Specialist y proyectos propios", text: "Además de mi trabajo, desarrollo proyectos propios para pymes y negocios tradicionales." },
+      ],
+    },
+    skills: {
+      kicker: "Herramientas",
+      title: "Con qué trabajo.",
+      groups: [
+        { title: "Datos y reporting", items: ["SQL", "BigQuery", "Power BI", "Python"] },
+        { title: "Automatización e IA", items: ["n8n", "OpenAI · Gemini · Claude", "Apps Script", "Playwright"] },
+        { title: "Desarrollo web", items: ["Next.js", "React", "TypeScript", "PostgreSQL", "Docker"] },
+        { title: "Medición", items: ["GA4", "GTM", "Meta Pixel y CAPI"] },
+      ],
+    },
   },
   projects: {
-    kicker: "Proyectos",
-    title: "Problemas reales, resueltos de punta a punta.",
+    kicker: "Casos reales",
+    title: "Mis proyectos.",
     intro: "Cuatro proyectos propios. Los clientes son negocios reales, por eso no los nombro.",
     more: "Ver el caso",
     demo: "Demo ilustrativa",
@@ -240,22 +246,34 @@ export const es: Dict = {
     },
     caseLabels: { back: "Volver a proyectos", client: "Para", problem: "El problema", solution: "Qué hice", results: "Resultados", period: "Período", next: "Siguiente proyecto", cta: "¿Tenés un problema parecido?" },
   },
-  numbers: {
-    kicker: "Números",
-    title: "Lo que se mide, se mejora.",
-    note: "Todos los números salen de proyectos propios y de mis carreras.",
+  impact: {
+    kicker: "Impacto",
+    title: "El impacto, en números.",
+    intro: "Resultados medidos en proyectos propios que hoy están en producción.",
     items: [
-      { value: 1760, prefix: "~", suffix: "", label: "operaciones registradas por Mozart en 4 meses" },
-      { value: 155, prefix: "", suffix: "", label: "nodos en el workflow de n8n de Mozart" },
-      { value: 20, prefix: "<", suffix: "ms", label: "de carga de datos en el dashboard (antes 2–17 s)" },
-      { value: 800, prefix: "", suffix: "+", label: "tests automatizados en Iron Horse" },
-      { value: 83, prefix: "", suffix: "km", label: "corridos por mí en The Speed Project (550 en equipo)" },
-      { value: 2, prefix: "", suffix: "", label: "maratones y un trail de 37 km en Ushuaia (UTMB)" },
+      { value: 1760, prefix: "~", suffix: "", label: "operaciones registradas sin planillas en 4 meses", project: "Mozart" },
+      { value: 60, prefix: "", suffix: "+", label: "notificaciones judiciales procesadas solas por día hábil", project: "Argos" },
+      { value: 20, prefix: "<", suffix: "ms", label: "de carga del tablero de gestión (antes, 2–17 s)", project: "Mozart" },
+      { value: 2, prefix: "≤", suffix: "h", label: "para instalar el sistema en un estudio nuevo", project: "Argos" },
     ],
+    hours: {
+      title: "Horas hombre: a mano vs. automatizado",
+      intro: "Cuánto tiempo de una persona llevaba cada tarea y cuánto lleva hoy.",
+      manualLabel: "A mano",
+      autoLabel: "Automatizado",
+      unit: "h hombre",
+      rows: [
+        { project: "Argos", task: "Procuración judicial", period: "por mes", manualMin: 63, manualMax: 84, manualText: "63–84 h hombre", autoText: "0 h de carga manual: corre sola de madrugada" },
+        { project: "Mozart", task: "Carga de operaciones", period: "en 4 meses", manualMin: 29, manualMax: 29, manualText: "~29 h hombre", autoText: "0 h de carga en planillas: se registra al confirmar" },
+      ],
+      totalValue: "63–84 h",
+      totalLabel: "por mes que una persona deja de dedicar a la procuración y puede usar en tareas que suman",
+      note: "Estimación conservadora: 3 minutos por notificación a mano (60–80 por día hábil, 21 días hábiles por mes) y 1 minuto por operación cargada en planilla (~1.760 en 4 meses).",
+    },
   },
   process: {
-    kicker: "Cómo trabajo",
-    title: "Un proceso simple, sin sorpresas.",
+    kicker: "Proceso",
+    title: "Cómo trabajamos, paso a paso.",
     intro: "No vendo paquetes cerrados. Primero entiendo tu negocio y después propongo.",
     items: [
       { title: "Diagnóstico", text: "Charlamos sobre cómo funciona hoy tu negocio y dónde se pierde tiempo o plata." },
@@ -265,8 +283,8 @@ export const es: Dict = {
     ],
   },
   faq: {
-    kicker: "Preguntas frecuentes",
-    title: "Lo que suelen preguntarme.",
+    kicker: "Antes de empezar",
+    title: "Preguntas frecuentes.",
     items: [
       { q: "¿Trabajás de forma remota?", a: "Sí. Trabajo desde Buenos Aires con reuniones por videollamada, así que puedo acompañar negocios de cualquier lugar." },
       { q: "¿Con qué tamaño de negocio trabajás?", a: "Con pymes y negocios tradicionales: comercios, estudios profesionales, casas de cambio, inversores. No hace falta tener un área de sistemas." },

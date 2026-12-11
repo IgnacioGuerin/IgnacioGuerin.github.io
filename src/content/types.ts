@@ -1,22 +1,19 @@
 export type Lang = "es" | "en";
-export type MilestoneKind = "vida" | "trabajo" | "estudio" | "proyecto" | "deporte" | "valores" | "presente" | "futuro";
-export type ValueId = "burbuja" | "constancia" | "equipo" | "medir";
+export type MilestoneKind = "trabajo" | "estudio" | "proyecto" | "presente";
 export type ServiceId = "web" | "martech" | "datos" | "ia";
 export type ProjectSlug = "mozart" | "argos" | "toolflip" | "iron-horse";
 
 export interface Milestone {
   id: string;
-  /** Texto de fecha tal como se muestra. Vacío si falta el dato (TODO(nacho)). */
+  /** Texto de fecha tal como se muestra. */
   date: string;
-  /** Año para el contador fijo. null si falta el dato. */
-  year: number | null;
+  /** Año para el contador fijo. */
+  year: number;
   kind: MilestoneKind;
-  value: ValueId;
   title: string;
   text: string;
-  /** km corridos en competencia (suma al contador). */
-  km?: number;
-  special?: "tsp" | "here" | "goals";
+  special?: "here";
+  /** Caso de estudio relacionado. */
   link?: ProjectSlug;
 }
 
@@ -49,6 +46,8 @@ export interface Dict {
     switchLabel: string;
     switchShort: string;
     switchAria: string;
+    themeToDark: string;
+    themeToLight: string;
   };
   hero: {
     eyebrow: string;
@@ -71,22 +70,25 @@ export interface Dict {
     toggleAria: string;
     items: { id: ServiceId; title: string; line: string; before: string[]; after: string[]; tools: string[] }[];
   };
-  story: {
+  about: {
+    meta: { title: string; description: string };
     kicker: string;
     title: string;
-    intro: string;
-    yearLabel: string;
-    kmLabel: string;
-    kmHint: string;
-    here: string;
-    next: string;
-    seeProject: string;
-    legend: Record<"vida" | "trabajo" | "estudio" | "proyecto" | "deporte" | "valores", string>;
-    tsp: { from: string; to: string; team: string; mine: string; aria: string };
-    elevationAria: string;
-    milestones: Milestone[];
+    intro: string[];
+    photoAlt: string;
+    facts: { label: string; value: string }[];
+    timeline: {
+      kicker: string;
+      title: string;
+      intro: string;
+      yearLabel: string;
+      here: string;
+      seeProject: string;
+      legend: Record<"trabajo" | "estudio" | "proyecto", string>;
+      milestones: Milestone[];
+    };
+    skills: { kicker: string; title: string; groups: { title: string; items: string[] }[] };
   };
-  values: { kicker: string; title: string; lifeLabel: string; workLabel: string; items: { id: ValueId; title: string; life: string; work: string }[] };
   projects: {
     kicker: string;
     title: string;
@@ -104,7 +106,23 @@ export interface Dict {
     };
     caseLabels: { back: string; client: string; problem: string; solution: string; results: string; period: string; next: string; cta: string };
   };
-  numbers: { kicker: string; title: string; note: string; items: { value: number; prefix: string; suffix: string; label: string }[] };
+  impact: {
+    kicker: string;
+    title: string;
+    intro: string;
+    items: { value: number; prefix: string; suffix: string; label: string; project: string }[];
+    hours: {
+      title: string;
+      intro: string;
+      manualLabel: string;
+      autoLabel: string;
+      unit: string;
+      rows: { project: string; task: string; period: string; manualMin: number; manualMax: number; manualText: string; autoText: string }[];
+      totalValue: string;
+      totalLabel: string;
+      note: string;
+    };
+  };
   process: { kicker: string; title: string; intro: string; items: { title: string; text: string }[] };
   faq: { kicker: string; title: string; items: { q: string; a: string }[] };
   contact: {

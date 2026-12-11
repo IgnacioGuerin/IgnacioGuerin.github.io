@@ -39,14 +39,14 @@ export function ToolflipDemo({ d, lang }: { d: Dict["projects"]["demos"]["toolfl
   ];
 
   const tone = {
-    good: "bg-[#0b7a3b] text-white",
-    fair: "bg-[#ffd166] text-ink",
-    bad: "bg-orange-ink text-white",
+    good: "bg-[#49d49d] text-[#10201a]",
+    fair: "bg-[#ffd166] text-[#2a2310]",
+    bad: "bg-[#f3a58c] text-[#2a1712]",
   }[r.verdict];
   const gauge = Math.max(0, Math.min(1, (r.roi + 0.1) / 0.5)); // -10 % → 40 %
 
   return (
-    <div className="grid h-full gap-3 rounded-2xl border-2 border-ink bg-paper p-3 sm:grid-cols-[1.1fr_1fr] sm:p-4">
+    <div className="grid h-full gap-3 rounded-2xl border border-line bg-paper p-3 sm:grid-cols-[1fr_1.15fr] sm:p-4">
       <fieldset className="space-y-3">
         <legend className="mb-1 text-xs font-bold uppercase tracking-wider text-ink-mute">{d.title}</legend>
         {sliders.map((s) => (
@@ -55,7 +55,7 @@ export function ToolflipDemo({ d, lang }: { d: Dict["projects"]["demos"]["toolfl
               <label htmlFor={`${id}-${s.k}`} className="font-semibold">
                 {s.label}
               </label>
-              <output htmlFor={`${id}-${s.k}`} className="font-display font-extrabold tabular-nums">
+              <output htmlFor={`${id}-${s.k}`} className="font-semibold tabular-nums">
                 {s.fmt(s.v)}
               </output>
             </div>
@@ -73,26 +73,26 @@ export function ToolflipDemo({ d, lang }: { d: Dict["projects"]["demos"]["toolfl
         ))}
       </fieldset>
 
-      <div className="flex flex-col rounded-xl bg-ink p-4 text-cream" aria-live="polite">
+      <div className="flex flex-col rounded-xl bg-navy p-4 text-cream" aria-live="polite">
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-bold uppercase tracking-wider text-cream/70">{d.roi}</span>
-          <span className={`rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wider transition-colors ${tone}`}>
+          <span className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider transition-colors ${tone}`}>
             <span className="sr-only">{d.verdictLabel}: </span>
             {d.verdict[r.verdict]}
           </span>
         </div>
-        <p className="mt-1 font-display text-5xl font-extrabold tabular-nums">{pct(r.roi)}</p>
+        <p className="mt-1 text-5xl font-semibold tabular-nums">{pct(r.roi)}</p>
         <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-cream/15" aria-hidden>
-          <div className="h-full rounded-full bg-gradient-to-r from-orange via-[#ffd166] to-[#12a150] transition-[width] duration-300" style={{ width: `${gauge * 100}%` }} />
+          <div className="h-full rounded-full bg-gradient-to-r from-[#f3a58c] via-[#ffd166] to-[#49d49d] transition-[width] duration-300" style={{ width: `${gauge * 100}%` }} />
         </div>
         <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5 text-sm">
           <div>
             <dt className="text-cream/70">{d.invest}</dt>
-            <dd className="font-bold tabular-nums">{usd(r.invest)}</dd>
+            <dd className="whitespace-nowrap font-bold tabular-nums">{usd(r.invest)}</dd>
           </div>
           <div>
             <dt className="text-cream/70">{d.profit}</dt>
-            <dd className={`font-bold tabular-nums ${r.profit < 0 ? "text-[#ffb199]" : "text-[#7ee2a8]"}`}>{usd(r.profit)}</dd>
+            <dd className={`whitespace-nowrap font-bold tabular-nums ${r.profit < 0 ? "text-[#f3a58c]" : "text-aquamarine"}`}>{usd(r.profit)}</dd>
           </div>
           <div>
             <dt className="text-cream/70">{d.annual}</dt>
@@ -100,7 +100,7 @@ export function ToolflipDemo({ d, lang }: { d: Dict["projects"]["demos"]["toolfl
           </div>
           <div>
             <dt className="text-cream/70">{d.ceiling}</dt>
-            <dd className={`font-bold tabular-nums ${buy > r.ceiling ? "text-[#ffb199]" : ""}`}>{usd(r.ceiling)}</dd>
+            <dd className={`whitespace-nowrap font-bold tabular-nums ${buy > r.ceiling ? "text-[#f3a58c]" : ""}`}>{usd(r.ceiling)}</dd>
           </div>
         </dl>
         <p className="mt-auto pt-3 text-[0.7rem] leading-snug text-cream/70">{d.note}</p>

@@ -19,3 +19,6 @@ export const projectPath = (lang: Lang, slug: ProjectSlug) =>
 export const otherLang = (lang: Lang): Lang => (lang === "es" ? "en" : "es");
 
 export const PROJECT_SLUGS: ProjectSlug[] = ["mozart", "argos", "toolflip", "iron-horse"];
+
+/** Ruta de "Sobre mí" por idioma. */
+export const aboutPath = (lang: Lang) => (lang === "es" ? "/sobre-mi/" : "/en/about/");

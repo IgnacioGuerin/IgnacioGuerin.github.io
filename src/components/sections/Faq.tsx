@@ -12,21 +12,21 @@ export function Faq({ lang }: { lang: Lang }) {
             {d.title}
           </h2>
         </div>
-        <div className="divide-y-2 divide-ink border-y-2 border-ink">
+        <div className="divide-y divide-line border-y border-line">
           {d.items.map((f, i) => (
             <details key={f.q} className="faq group" open={i === 0}>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-xl font-bold sm:text-2xl [&::-webkit-details-marker]:hidden">
-                <span className="font-display tracking-tight">{f.q}</span>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-lg font-medium sm:text-xl [&::-webkit-details-marker]:hidden">
+                <span className="tracking-tight">{f.q}</span>
                 <span
                   aria-hidden
-                  className="relative flex h-10 w-10 flex-none items-center justify-center rounded-full border-2 border-ink transition-colors duration-300 group-open:bg-ink group-open:text-cream"
+                  className="relative flex h-10 w-10 flex-none items-center justify-center rounded-full border border-line-strong transition-colors duration-300 group-open:border-transparent group-open:bg-[linear-gradient(135deg,#95f9e3,#49d49d)] group-open:text-[#10201a]"
                 >
                   <span className="absolute h-0.5 w-4 bg-current" />
                   <span className="absolute h-4 w-0.5 bg-current transition-transform duration-300 group-open:rotate-90 group-open:scale-0" />
                 </span>
               </summary>
               <div className="faq-body">
-                <p className="max-w-2xl pb-6 text-lg leading-relaxed text-ink-soft">{f.a}</p>
+                <p className="lead max-w-2xl pb-6">{f.a}</p>
               </div>
             </details>
           ))}

@@ -50,22 +50,31 @@ for (const [lang, t] of Object.entries(og)) {
   const lines = t.title.split("<br/>");
   const svg = `
   <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-    <rect width="1200" height="630" fill="#F6F2E9"/>
-    <circle cx="1010" cy="120" r="260" fill="#EEE7DB"/>
-    <rect x="60" y="64" width="18" height="18" rx="9" fill="#FF4300"/>
-    <text x="92" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#201F0F">Nacho Guerin</text>
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#95F9E3"/><stop offset="0.5" stop-color="#49D49D"/><stop offset="1" stop-color="#558564"/>
+      </linearGradient>
+      <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#49D49D" stop-opacity="0.35"/><stop offset="1" stop-color="#49D49D" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1200" height="630" fill="#121010"/>
+    <circle cx="980" cy="330" r="420" fill="url(#glow)"/>
+    <circle cx="80" cy="0" r="300" fill="url(#glow)" opacity="0.6"/>
+    <rect x="60" y="58" width="32" height="32" rx="10" fill="url(#g)"/>
+    <text x="106" y="83" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" fill="#F4F1EE">Nacho Guerin</text>
     ${lines
       .map(
         (l, i) =>
-          `<text x="60" y="${240 + i * 70}" font-family="Segoe UI Black, Arial Black, sans-serif" font-size="58" font-weight="900" fill="#201F0F">${l}</text>`,
+          `<text x="60" y="${240 + i * 70}" font-family="Segoe UI Semibold, Segoe UI, Arial, sans-serif" font-size="58" font-weight="600" fill="${i === lines.length - 1 ? "#69EBD0" : "#F4F1EE"}">${l}</text>`,
       )
       .join("")}
-    <text x="60" y="${250 + lines.length * 70}" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#4A4636">${t.tag}</text>
-    <rect x="60" y="500" width="200" height="64" rx="32" fill="#0466E8"/>
-    <text x="160" y="541" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#fff">${lang === "es" ? "Hablemos" : "Let’s talk"}</text>
-    <rect x="806" y="196" width="340" height="380" rx="170" fill="#FFFCF7" stroke="#201F0F" stroke-width="3"/>
+    <text x="60" y="${250 + lines.length * 70}" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#D4CDC9">${t.tag}</text>
+    <rect x="60" y="500" width="200" height="64" rx="32" fill="url(#g)"/>
+    <text x="160" y="541" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#10201A">${lang === "es" ? "Hablemos" : "Let’s talk"}</text>
+    <rect x="804" y="194" width="344" height="384" rx="34" fill="url(#g)"/>
   </svg>`;
-  const mask = Buffer.from(`<svg width="336" height="376"><rect width="336" height="376" rx="168" fill="#fff"/></svg>`);
+  const mask = Buffer.from(`<svg width="336" height="376"><rect width="336" height="376" rx="30" fill="#fff"/></svg>`);
   const face = await sharp(photo).resize(376, 376).extract({ left: 20, top: 0, width: 336, height: 376 }).composite([{ input: mask, blend: "dest-in" }]).png().toBuffer();
   await sharp(Buffer.from(svg))
     .composite([{ input: face, left: 808, top: 198 }])

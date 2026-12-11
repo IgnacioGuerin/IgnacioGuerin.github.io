@@ -91,7 +91,7 @@ export function IronHorseDemo({ d }: { d: Dict["projects"]["demos"]["ironhorse"]
   const labelW = Math.round((d.signal.length + 5) * 5.4 + 14);
 
   return (
-    <div ref={ref} className="flex h-full flex-col gap-3 rounded-2xl border-2 border-ink bg-[#0d1424] p-3 text-cream sm:p-4" aria-hidden>
+    <div ref={ref} className="flex h-full flex-col gap-3 rounded-2xl border border-line bg-navy-deep p-3 text-cream sm:p-4" aria-hidden>
       <div className="flex items-center justify-between text-xs font-semibold text-cream/70">
         <span>{d.chart}</span>
         <span className="flex gap-3">
@@ -149,7 +149,7 @@ export function IronHorseDemo({ d }: { d: Dict["projects"]["demos"]["ironhorse"]
         <g style={{ opacity: play ? 1 : 0, transition: play ? "opacity .4s 2s" : "none" }}>
           <path d={`M${x(sig)} ${y(DATA[sig]!.l) + 6}V${H + 10 + ry(sigV) - 8}`} stroke="#ffd166" strokeDasharray="2 3" />
           <rect x={x(sig) - labelW / 2} y={y(DATA[sig]!.l) + 8} width={labelW} height="16" rx="8" fill="#ffd166" />
-          <text x={x(sig)} y={y(DATA[sig]!.l) + 19.5} textAnchor="middle" fontSize="9" fontWeight="800" fill="#0d1424" fontFamily="system-ui, sans-serif">
+          <text x={x(sig)} y={y(DATA[sig]!.l) + 19.5} textAnchor="middle" fontSize="9" fontWeight="800" fill="#171312" fontFamily="system-ui, sans-serif">
             {d.signal} · {Math.round(sigV)}
           </text>
         </g>

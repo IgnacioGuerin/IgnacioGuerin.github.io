@@ -4,7 +4,7 @@ import { chromium } from "playwright";
 const base = process.argv[2] ?? "http://localhost:4173";
 const b = await chromium.launch();
 for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-  for (const id of ["servicios", "historia", "proyectos", "contacto"]) {
+  for (const id of ["servicios", "proyectos", "impacto", "contacto"]) {
     const p = await b.newPage({ viewport: vp });
     await p.goto(base + "/", { waitUntil: "networkidle" });
     await p.mouse.wheel(0, 10); // activa Lenis como un usuario real

@@ -1,14 +1,11 @@
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { Google_Sans_Flex } from "next/font/google";
 
-export const display = Bricolage_Grotesque({
+// Una sola familia variable (eje de peso) para títulos y texto: menos bytes y un tono más sobrio.
+export const sans = Google_Sans_Flex({
   subsets: ["latin"],
-  weight: ["700", "800"],
-  variable: "--font-bricolage",
+  weight: "variable",
+  variable: "--font-gsans",
   display: "swap",
-});
-
-export const sans = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
+  adjustFontFallback: false,
+  fallback: ["system-ui", "Segoe UI", "Arial", "sans-serif"],
 });

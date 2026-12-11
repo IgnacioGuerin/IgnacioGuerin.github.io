@@ -2,67 +2,26 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Dict, MilestoneKind } from "@/content/types";
-import { KIND_COLOR } from "./colors";
-
-
+import { KIND_COLOR, KIND_SHAPE } from "./colors";
 
 interface Geometry {
-  solid: string;
-  dotted: string;
-  /** Muestras (largo, x, y) del camino sólido, calculadas en JS para no consultar el DOM. */
-  lut: { len: number; x: number; y: number }[];
-  total: number;
+  /** Línea recta que pasa por el centro de los marcadores (x fija). */
+  x: number;
+  top: number;
+  hereY: number;
+  end: number;
   width: number;
   height: number;
-  hereY: number;
   markerYs: number[];
 }
 
-type Pt = { x: number; y: number };
+type Labels = Pick<Dict["about"]["timeline"], "yearLabel" | "legend">;
+export type MsLite = { year: number; special?: string };
 
 /**
- * Arma un camino con curvas en S que pasa por el centro de cada marcador y, a la vez,
- * una tabla de muestras (largo acumulado → punto). Todo en JS: consultar getPointAtLength
- * en loop sobre un camino largo es O(n²) y bloqueaba el hilo principal.
+ * Línea de tiempo que se dibuja con el scroll: la línea avanza, cada hito se enciende al pasar
+ * y el contador fijo muestra el año. GSAP + ScrollTrigger se cargan recién al acercarse.
  */
-function buildPath(points: Pt[], amp: number) {
-  const lut: { len: number; x: number; y: number }[] = [];
-  if (points.length === 0) return { d: "", lut, total: 0 };
-  const first = points[0]!;
-  let d = `M${first.x} 0 L${first.x} ${first.y}`;
-  let len = 0;
-  let prev: Pt = { x: first.x, y: 0 };
-  const push = (p: Pt) => {
-    len += Math.hypot(p.x - prev.x, p.y - prev.y);
-    lut.push({ len, x: p.x, y: p.y });
-    prev = p;
-  };
-  lut.push({ len: 0, x: first.x, y: 0 });
-  push(first);
-  for (let i = 1; i < points.length; i++) {
-    const a = points[i - 1]!;
-    const b = points[i]!;
-    const dy = b.y - a.y;
-    const w = (i % 2 ? 1 : -1) * amp;
-    const c1 = { x: a.x + w, y: a.y + dy * 0.38 };
-    const c2 = { x: b.x + w, y: b.y - dy * 0.38 };
-    d += ` C${c1.x} ${c1.y} ${c2.x} ${c2.y} ${b.x} ${b.y}`;
-    const steps = Math.max(8, Math.ceil(dy / 6));
-    for (let k = 1; k <= steps; k++) {
-      const t = k / steps;
-      const u = 1 - t;
-      push({
-        x: u * u * u * a.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * b.x,
-        y: u * u * u * a.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * b.y,
-      });
-    }
-  }
-  return { d, lut, total: len };
-}
-
-type Labels = Pick<Dict["story"], "yearLabel" | "kmLabel" | "kmHint" | "legend">;
-export type MsLite = { year: number | null; km?: number; special?: string };
-
 export function Timeline({ d, ms, children }: { d: Labels; ms: MsLite[]; children: ReactNode }) {
   const hereIdx = Math.max(
     0,
@@ -70,13 +29,12 @@ export function Timeline({ d, ms, children }: { d: Labels; ms: MsLite[]; childre
   );
   const rootRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLOListElement>(null);
-  const solidRef = useRef<SVGPathElement>(null);
-  const dottedRef = useRef<SVGPathElement>(null);
+  const lineRef = useRef<SVGLineElement>(null);
   const runnerRef = useRef<SVGGElement>(null);
   const [geo, setGeo] = useState<Geometry | null>(null);
   const lastKey = useRef("");
 
-  // 1) Medir los marcadores y construir el camino (se recalcula al cambiar el tamaño).
+  // 1) Medir los marcadores (se recalcula al cambiar el tamaño).
   const measure = useCallback(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -86,28 +44,22 @@ export function Timeline({ d, ms, children }: { d: Labels; ms: MsLite[]; childre
       return { x: r.left - tr.left + r.width / 2, y: r.top - tr.top + r.height / 2 };
     });
     if (!pts.length) return;
-    const amp = tr.width < 640 ? 12 : 26;
-    const solidPts = pts.slice(0, hereIdx + 1);
-    const last = pts[pts.length - 1]!;
-    const dottedPts = [...pts.slice(hereIdx), { x: last.x, y: Math.min(tr.height, last.y + 140) }];
-    const dotted = buildPath(dottedPts, amp).d.replace(/^M[^L]+L/, "M");
-    const solid = buildPath(solidPts, amp);
     const key = `${tr.width}|${tr.height}|${pts.map((p) => Math.round(p.y)).join(",")}`;
     if (key === lastKey.current) return;
     lastKey.current = key;
+    const hereY = pts[hereIdx]!.y;
     setGeo({
-      solid: solid.d,
-      lut: solid.lut,
-      total: solid.total,
-      dotted,
+      x: pts[0]!.x,
+      top: 0,
+      hereY,
+      end: Math.min(tr.height, hereY + 120),
       width: tr.width,
       height: tr.height,
-      hereY: pts[hereIdx]!.y,
       markerYs: pts.map((p) => p.y),
     });
   }, [hereIdx]);
 
-  // 0) Recién se arma cuando la sección se acerca a la pantalla: así no compite con la carga inicial.
+  // 0) Recién se arma cuando la sección se acerca a la pantalla.
   const [armed, setArmed] = useState(false);
   useEffect(() => {
     const root = rootRef.current;
@@ -143,84 +95,35 @@ export function Timeline({ d, ms, children }: { d: Labels; ms: MsLite[]; childre
     };
   }, [measure, armed]);
 
-  // 2) Sincronizar el dibujo con el scroll (GSAP + ScrollTrigger, cargados recién acá).
+  // 2) Sincronizar con el scroll.
   useEffect(() => {
     if (!geo) return;
     const track = trackRef.current;
-    const solid = solidRef.current;
+    const line = lineRef.current;
     const root = rootRef.current;
-    if (!track || !solid || !root) return;
+    if (!track || !line || !root) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Tabla y → largo del camino, para que la punta siga exactamente la altura del scroll.
-    const { lut, total } = geo;
-
     const items = Array.from(track.querySelectorAll<HTMLElement>("[data-ms]"));
     const yearEls = Array.from(root.querySelectorAll<HTMLElement>("[data-hud-year]"));
-    const kmEls = Array.from(root.querySelectorAll<HTMLElement>("[data-hud-km]"));
-    const fillEls = Array.from(root.querySelectorAll<HTMLElement>("[data-hud-fill]"));
-    const firstYear = ms.find((m) => m.year)?.year ?? 2002;
-    const totalKm = ms.reduce((a, m) => a + (m.km ?? 0), 0);
-
+    const total = geo.hereY;
     let lastIdx = -2;
-    let kmShown = 0;
-    let kmTween: { kill: () => void } | null = null;
-    let gsapRef: typeof import("gsap").gsap | null = null;
-
-    const setKm = (target: number) => {
-      const write = (v: number) => kmEls.forEach((el) => (el.textContent = String(Math.round(v))));
-      fillEls.forEach((el) => (el.style.transform = `scaleX(${totalKm ? target / totalKm : 0})`));
-      if (!gsapRef || reduce) {
-        kmShown = target;
-        write(target);
-        return;
-      }
-      kmTween?.kill();
-      const o = { v: kmShown };
-      kmTween = gsapRef.to(o, {
-        v: target,
-        duration: 0.9,
-        ease: "power2.out",
-        onUpdate: () => {
-          kmShown = o.v;
-          write(o.v);
-        },
-      });
-    };
 
     const update = (progress: number) => {
-      const y = progress * geo.height;
-      // Línea
+      const y = Math.min(progress * geo.height, geo.hereY);
       if (!reduce) {
-        let lo = 0;
-        let hi = lut.length - 1;
-        while (lo < hi) {
-          const mid = (lo + hi) >> 1;
-          if (lut[mid]!.y < y) lo = mid + 1;
-          else hi = mid;
-        }
-        const p = lut[lo]!;
-        solid.style.strokeDashoffset = String(Math.max(0, total - p.len));
-        runnerRef.current?.setAttribute("transform", `translate(${p.x} ${p.y})`);
+        line.style.strokeDashoffset = String(Math.max(0, total - y));
+        runnerRef.current?.setAttribute("transform", `translate(${geo.x} ${y})`);
         runnerRef.current?.setAttribute("opacity", y > 4 && y < geo.hereY - 4 ? "1" : "0");
       }
-      dottedRef.current?.setAttribute("opacity", reduce || y >= geo.hereY - 6 ? "1" : "0");
-
-      // Hito activo
       let idx = -1;
       geo.markerYs.forEach((my, i) => {
-        if (my <= y + 6) idx = i;
+        if (my <= progress * geo.height + 6) idx = i;
       });
       if (idx === lastIdx) return;
       lastIdx = idx;
       items.forEach((el, i) => el.classList.toggle("is-on", reduce || i <= idx));
-      let year = firstYear;
-      let km = 0;
-      for (let i = 0; i <= idx; i++) {
-        const m = ms[i]!;
-        if (m.year) year = m.year;
-        km += m.km ?? 0;
-      }
+      const year = ms[Math.max(0, idx)]?.year ?? ms[0]?.year;
       yearEls.forEach((el) => {
         if (el.textContent !== String(year)) {
           el.textContent = String(year);
@@ -231,11 +134,10 @@ export function Timeline({ d, ms, children }: { d: Labels; ms: MsLite[]; childre
           }
         }
       });
-      setKm(km);
     };
 
-    solid.style.strokeDasharray = `${total}`;
-    solid.style.strokeDashoffset = reduce ? "0" : `${total}`;
+    line.style.strokeDasharray = `${total}`;
+    line.style.strokeDashoffset = reduce ? "0" : `${total}`;
     update(0);
 
     let st: { kill: () => void } | null = null;
@@ -245,7 +147,6 @@ export function Timeline({ d, ms, children }: { d: Labels; ms: MsLite[]; childre
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
       if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
-      gsapRef = gsap;
       st = ScrollTrigger.create({
         trigger: track,
         start: "top 62%",
@@ -253,7 +154,6 @@ export function Timeline({ d, ms, children }: { d: Labels; ms: MsLite[]; childre
         onUpdate: (self) => update(self.progress),
         onRefresh: (self) => update(self.progress),
       });
-      // Si cambia el alto de la página (por ejemplo, secciones que se renderizan tarde), recalcular.
       let t = 0;
       bodyRO = new ResizeObserver(() => {
         clearTimeout(t);
@@ -266,37 +166,26 @@ export function Timeline({ d, ms, children }: { d: Labels; ms: MsLite[]; childre
       cancelled = true;
       st?.kill();
       bodyRO?.disconnect();
-      kmTween?.kill();
     };
   }, [geo, ms]);
 
-  const kmTotal = ms.reduce((a, m) => a + (m.km ?? 0), 0);
+  const legend = Object.entries(d.legend) as [Exclude<MilestoneKind, "presente">, string][];
 
   return (
-    <div ref={rootRef} className="relative mt-14 grid gap-8 lg:grid-cols-[17rem_1fr] lg:gap-12">
-      {/* HUD fijo: año + km (desktop) */}
+    <div ref={rootRef} className="relative mt-14 grid gap-8 lg:grid-cols-[15rem_1fr] lg:gap-12">
+      {/* Contador fijo (desktop) */}
       <aside className="hidden lg:block" aria-hidden>
-        <div className="sticky top-28 rounded-[1.75rem] border-2 border-cream/20 bg-navy-deep/60 p-6">
-          <p className="text-sm font-bold uppercase tracking-[0.1em] text-cream/70">{d.yearLabel}</p>
-          <p className="mt-1 overflow-hidden font-display text-[5.5rem] font-extrabold leading-none tabular-nums">
-            <span data-hud-year className="inline-block">
+        <div className="card sticky top-28 p-6">
+          <p className="text-sm font-medium text-ink-mute">{d.yearLabel}</p>
+          <p className="mt-1 overflow-hidden text-[4.25rem] font-semibold leading-none tracking-[-0.04em] tabular-nums">
+            <span data-hud-year className="text-gradient inline-block">
               {ms[0]?.year}
             </span>
           </p>
-          <div className="mt-6 border-t border-cream/15 pt-5">
-            <p className="flex items-baseline gap-2 font-display text-5xl font-extrabold tabular-nums">
-              <span data-hud-km>{kmTotal}</span>
-              <span className="font-sans text-base font-semibold text-cream/80">{d.kmLabel}</span>
-            </p>
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-cream/15">
-              <div data-hud-fill className="h-full origin-left rounded-full bg-orange transition-transform duration-700" />
-            </div>
-            <p className="mt-3 text-sm leading-snug text-cream/70">{d.kmHint}</p>
-          </div>
-          <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-cream/15 pt-5 text-sm">
-            {Object.entries(d.legend).map(([k, label]) => (
-              <li key={k} className="flex items-center gap-2 text-cream/85">
-                <span className="h-2.5 w-2.5 rounded-full" style={{ background: KIND_COLOR[k as MilestoneKind] }} />
+          <ul className="mt-6 space-y-2 border-t border-line pt-5 text-sm">
+            {legend.map(([k, label]) => (
+              <li key={k} className="flex items-center gap-2.5 text-ink-soft">
+                <span className={`h-2.5 w-2.5 ${KIND_SHAPE[k]}`} style={{ background: KIND_COLOR[k] }} />
                 {label}
               </li>
             ))}
@@ -305,19 +194,12 @@ export function Timeline({ d, ms, children }: { d: Labels; ms: MsLite[]; childre
       </aside>
 
       <div className="relative">
-        {/* HUD fijo (mobile) */}
-        <div className="sticky top-[4.5rem] z-20 -mx-1 mb-6 lg:hidden" aria-hidden>
-          <div className="flex items-center justify-between gap-3 rounded-full border-2 border-cream/25 bg-navy-deep/90 px-4 py-2 backdrop-blur">
-            <span className="flex items-baseline gap-1.5 font-display text-2xl font-extrabold tabular-nums">
-              <span data-hud-year className="inline-block">
-                {ms[0]?.year}
-              </span>
-            </span>
-            <span className="flex items-baseline gap-1.5 text-sm font-semibold text-cream/85">
-              <span data-hud-km className="font-display text-2xl font-extrabold tabular-nums text-cream">
-                {kmTotal}
-              </span>
-              {d.kmLabel}
+        {/* Contador fijo (mobile) */}
+        <div className="sticky top-[4.75rem] z-20 mb-6 lg:hidden" aria-hidden>
+          <div className="flex items-center justify-between gap-3 rounded-full border border-line bg-paper px-4 py-2 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.3)]">
+            <span className="text-sm font-medium text-ink-mute">{d.yearLabel}</span>
+            <span data-hud-year className="text-gradient inline-block text-2xl font-semibold tabular-nums">
+              {ms[0]?.year}
             </span>
           </div>
         </div>
@@ -325,22 +207,19 @@ export function Timeline({ d, ms, children }: { d: Labels; ms: MsLite[]; childre
         <ol ref={trackRef} className="tl-track relative">
           {geo && (
             <svg className="pointer-events-none absolute left-0 top-0 overflow-visible" width={geo.width} height={geo.height} aria-hidden>
-              <path d={geo.solid} fill="none" stroke="rgba(246,242,233,0.14)" strokeWidth="6" strokeLinecap="round" />
-              <path ref={solidRef} d={geo.solid} pathLength={geo.total} fill="none" stroke="#ff4300" strokeWidth="6" strokeLinecap="round" />
-              <path
-                ref={dottedRef}
-                d={geo.dotted}
-                fill="none"
-                stroke="#f6f2e9"
-                strokeWidth="4"
-                strokeLinecap="round"
-                strokeDasharray="0.5 14"
-                opacity="0"
-                className="transition-opacity duration-700"
-              />
+              <defs>
+                <linearGradient id="tl-grad" x1="0" y1="0" x2="0" y2={geo.hereY} gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stopColor="#95f9e3" />
+                  <stop offset="0.5" stopColor="#49d49d" />
+                  <stop offset="1" stopColor="#558564" />
+                </linearGradient>
+              </defs>
+              <line x1={geo.x} y1={0} x2={geo.x} y2={geo.hereY} stroke="var(--line)" strokeWidth="3" strokeLinecap="round" />
+              <line ref={lineRef} x1={geo.x} y1={0} x2={geo.x} y2={geo.hereY} stroke="url(#tl-grad)" strokeWidth="3" strokeLinecap="round" />
+              <line x1={geo.x} y1={geo.hereY} x2={geo.x} y2={geo.end} stroke="var(--line-strong)" strokeWidth="3" strokeLinecap="round" strokeDasharray="0.5 10" />
               <g ref={runnerRef} opacity="0">
-                <circle r="11" fill="#ff4300" opacity="0.3" />
-                <circle r="6" fill="#fff" stroke="#ff4300" strokeWidth="3" />
+                <circle r="10" fill="#49d49d" opacity="0.25" />
+                <circle r="5" fill="var(--surface)" stroke="#49d49d" strokeWidth="2.5" />
               </g>
             </svg>
           )}

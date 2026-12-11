@@ -29,16 +29,16 @@ export function ArgosDemo({ d }: { d: Dict["projects"]["demos"]["argos"] }) {
   const cols = [d.inbox, d.match, d.load];
 
   return (
-    <div ref={ref} className="flex h-full flex-col rounded-2xl border-2 border-ink bg-paper p-3 sm:p-4" aria-hidden>
+    <div ref={ref} className="flex h-full flex-col rounded-2xl border border-line bg-paper p-3 sm:p-4" aria-hidden>
       <div className="flex items-center justify-between">
         <span className="inline-flex items-center gap-2 rounded-full bg-navy px-3 py-1 text-xs font-bold text-cream">
           <svg width="12" height="12" viewBox="0 0 12 12">
-            <path d="M8.5 1.5A5 5 0 1 0 10.5 8 4 4 0 0 1 8.5 1.5Z" fill="#ffd166" />
+            <path d="M8.5 1.5A5 5 0 1 0 10.5 8 4 4 0 0 1 8.5 1.5Z" fill="#95f9e3" />
           </svg>
           {d.night} · 03:00
         </span>
         <span className="text-right text-xs font-semibold text-ink-soft">
-          <span className="font-display text-2xl font-extrabold tabular-nums text-ink">{reduce ? d.kinds.length : done}</span> {d.processed}
+          <span className="text-2xl font-semibold tabular-nums text-ink">{reduce ? d.kinds.length : done}</span> {d.processed}
         </span>
       </div>
 
@@ -64,8 +64,8 @@ export function ArgosDemo({ d }: { d: Dict["projects"]["demos"]["argos"] }) {
                 style={{ left: `${(Math.min(col, 2) * 100) / 3}%`, opacity: visible ? 1 : 0 }}
               >
                 <div
-                  className={`flex h-full flex-col justify-center rounded-xl border-2 px-1.5 text-left text-[0.65rem] leading-tight sm:px-2 sm:text-[0.7rem] transition-colors duration-500 ${
-                    col === 0 ? "border-ink bg-white" : col === 1 ? "border-blue bg-sky" : "border-[#12a150] bg-[#d9f3e3]"
+                  className={`flex h-full flex-col justify-center rounded-xl border px-1.5 text-left text-[0.65rem] leading-tight sm:px-2 sm:text-[0.7rem] transition-colors duration-500 ${
+                    col === 0 ? "border-line-strong bg-paper" : col === 1 ? "border-turquoise bg-sky" : "border-emerald bg-mint"
                   }`}
                 >
                   <span className="font-bold [overflow-wrap:anywhere]">{k}</span>

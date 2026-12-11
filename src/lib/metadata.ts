@@ -3,7 +3,10 @@ import type { Lang } from "@/content/types";
 import { SITE_URL, getDict } from "./site";
 
 export const viewport: Viewport = {
-  themeColor: "#f6f2e9",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f8f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#121010" },
+  ],
   width: "device-width",
   initialScale: 1,
 };

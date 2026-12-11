@@ -1,12 +1,17 @@
 import type { MilestoneKind } from "@/content/types";
 
+/** Color de cada tipo de hito (siempre acompañado de texto, nunca como única señal). */
 export const KIND_COLOR: Record<MilestoneKind, string> = {
-  vida: "#ff8a5c",
-  trabajo: "#86b6ff",
-  estudio: "#ffd166",
-  proyecto: "#7ee2a8",
-  deporte: "#ff9bb0",
-  valores: "#c9b8ff",
-  presente: "#ff4300",
-  futuro: "#f6f2e9",
+  trabajo: "#558564",
+  estudio: "#95f9e3",
+  proyecto: "#49d49d",
+  presente: "#49d49d",
+};
+
+/** Forma del punto por tipo, para que no dependa solo del color. */
+export const KIND_SHAPE: Record<MilestoneKind, string> = {
+  trabajo: "rounded-full",
+  estudio: "rounded-[4px] rotate-45",
+  proyecto: "rounded-[5px]",
+  presente: "rounded-full",
 };
