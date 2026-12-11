@@ -49,15 +49,32 @@ Fotos descartadas: *ninguna todavía (no llegó ninguna foto).*
 ## 6. Textos para validar
 
 - **Titular del hero:** "Menos carga manual. Más negocio." / "Less manual work. More business." (iterado desde el ejemplo del brief).
-- **Hero nuevo (2026-12-11):**
-  - **Bajada:** "Ordeno la información de tu negocio, automatizo lo repetitivo y te dejo tableros, bots y webs que funcionan solos."
+- **Hero en lenguaje simple y tono de aliado (2026-12-11, segunda vuelta):**
+  - **Ojo:** "Automatización de procesos · Agentes de IA · Webs con GEO · Datos".
+  - **Bajada:** "Automatizo las tareas repetitivas, sumo agentes de IA y armo webs que aparecen en Google y en las respuestas de la IA. Y sigo a tu lado para que todo crezca con tu negocio." (Se sacó "te dejo", que sonaba a vender e irse).
   - **Botón:** "Contame tu caso" / "Tell me your case".
-  - **Salidas del diagrama:** son números de los proyectos propios que ya están en el sitio: Tablero ~1.760 ops (Mozart), Flujo con IA 60+ por día (Argos: notificaciones procesadas; antes decía "Bot con IA", que mezclaba Mozart con el número de Argos), Webs tool·flip y Horas ahorradas 63–84 h/mes (la estimación de la sección 1).
-  - **Entradas:** planillas, WhatsApp, portales y formularios. Son genéricas y no corresponden a ningún cliente.
+  - **Diagrama:**
+    - Entradas: tareas a mano, planillas, WhatsApp y una web que no aparece. Son genéricas y no corresponden a ningún cliente.
+    - Salidas: los servicios (procesos automáticos, agentes de IA, webs con GEO) y "Horas ahorradas 63–84 h/mes" (la estimación de la sección 1).
+- **Servicios (2026-12-11):**
+  - Son 5 y se expanden:
+    1. Automatización de procesos.
+    2. Agentes de IA.
+    3. Webs con GEO (reemplaza a "Desarrollo web").
+    4. Datos y tableros.
+    5. Medición de publicidad (antes "Martech").
+  - Los textos de "Qué es", "Por qué lo necesitás", "Tu ventaja competitiva" y "Qué incluye" son redacción propia. **Revisá que cada "Qué incluye" sea algo que ofrecés hoy.**
+  - **Ejemplos reales:** Argos (automatización), Mozart (agentes y tableros) y ABN Digital (medición; solo rol, sin clientes).
+  - **Webs con GEO, `TODO(nacho)`:** todavía no hay un caso de GEO con resultados medidos. El ejemplo es este mismo sitio (SEO 100 en Lighthouse, datos estructurados de persona, servicios y preguntas frecuentes, dos idiomas). Cuando tengas un cliente con visitas que lleguen desde una IA, se reemplaza por ese caso.
+  - **Herramientas de GEO:** se listan Next.js, Schema.org y GA4. Si usás otras (Search Console, por ejemplo), sumalas.
+- **Proceso y FAQ:**
+  - El último paso pasó a llamarse "Sigo a tu lado".
+  - La pregunta de mantenimiento ahora es "¿Qué pasa después de la entrega?".
+  - Se sumó "¿Qué es GEO y por qué me importa?".
+- **Sección eliminada:** "Así ordeno los datos de tu negocio" (5 pasos). Repetía el diagrama y sumaba información.
 - **FAQ:** las respuestas son redacción propia a partir del brief (remoto desde Buenos Aires, tipo de negocio, plazos por etapas, mantenimiento, privacidad con el ejemplo de Mozart). Revisar que reflejen cómo querés trabajar.
 - **Estudio Jurídico Escalada & Asoc.:** aparece con nombre en la línea de tiempo porque está así en el CV y no es cliente de Argos (verificado: no figura en los repos de Argos). Confirmar que está bien publicarlo. Ahora figura en "Sobre mí".
 - **Títulos nuevos (2026-12-10):**
-  - "Así ordeno los datos de tu negocio."
   - "Qué puedo hacer por tu negocio."
   - "Mis proyectos."
   - "El impacto, en números."

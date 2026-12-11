@@ -48,7 +48,7 @@ Por defecto todo es componente de servidor (HTML estático). Islas cliente:
 |---|---|
 | `Nav` | menú mobile, estado al scrollear, selector de idioma |
 | `ThemeToggle` | interruptor claro/oscuro (guarda la elección; sin elección, sigue al sistema) |
-| `ServiceCard` | toggle Antes/Después y paso automático al entrar en pantalla |
+| `ServiceCard` | servicio expandible (`<details name="servicios">`, funciona sin JS); al abrirse, la ilustración pasa de Antes a Después |
 | `story/Timeline` | medición de los marcadores, ScrollTrigger y contador de año. Los hitos (`MilestoneItem`) se renderizan en el servidor y llegan como `children` |
 | `projects/*Demo` | demos animadas (Mozart, Argos, Iron Horse) e interactiva (tool·flip) |
 | `Counter` | contador animado de los números |

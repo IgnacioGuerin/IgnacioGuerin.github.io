@@ -159,3 +159,20 @@ Resultado local:
 | `/proyectos/mozart/` | 95 | 100 | 100 | 100 |
 
   LCP 2,0–2,4 s, CLS 0.
+
+## Pasada 7 · lenguaje simple, servicios expandibles y Webs con GEO · local · 2026-12-11
+
+| Hallazgo | Corrección |
+|---|---|
+| "Una web que nadie encuentra" no entraba en su píldora del diagrama | Ahora dice "Web que no aparece" / "Hidden website" |
+| En mobile, el ojo del hero cortaba "Agentes de / IA" | Cada servicio del ojo va entero (`whitespace-nowrap` por ítem, `text-balance`) |
+| En mobile, el servicio abierto mostraba la ilustración y el ejemplo antes de explicar qué es | En mobile va primero el texto (Qué es, Por qué…), después la ilustración y el ejemplo |
+
+- **Capturas:** 8 combinaciones sin desbordes ni errores. Se suman `02b-servicio-abierto` y `02b-servicio-geo` (acordeón abierto).
+- **Anclas:** 8/8 a 88 px.
+- **Datos sensibles:** `check:sensitive` OK.
+- **`tsc`:** OK.
+- **DESIGN.md:** lint con 0 errores y 0 avisos (con el componente nuevo `service-toggle-open`).
+- **Lighthouse mobile local:**
+  - `/`: 95 · 100 · 100 · 100.
+  - `/en/`: 94 · 100 · 100 · 100.

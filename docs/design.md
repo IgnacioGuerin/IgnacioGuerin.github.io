@@ -49,11 +49,13 @@ Desde diciembre de 2026 el portfolio usa el design system de Argos (`C:\Argos\DE
 
 Es lo primero que se ve y resume el sitio:
 
-1. **Antes · disperso:** píldoras punteadas desalineadas (planillas, WhatsApp, portales, formularios).
-2. **Mi trabajo:** el asterisco y los pasos Captura → Ordena → **Automatiza** → Mide → Decide.
-3. **Después · funcionando:** tablero, bot con IA, webs y las horas ahorradas en azafrán.
+1. **Antes · disperso:** píldoras punteadas desalineadas (tareas a mano, planillas, WhatsApp, una web que no aparece).
+2. **Mi trabajo:** el asterisco y "Automatización + IA + Web, a tu lado".
+3. **Después · funcionando:** los servicios en palabras simples (procesos automáticos, agentes de IA, webs con GEO) y las horas ahorradas en azafrán.
 
-Las líneas van en tinta. Lo que se mueve porque el sistema trabaja va en acento: los paquetes, el pulso y el paso activo.
+Las líneas van en tinta. Lo que se mueve porque el sistema trabaja va en acento: los paquetes y el pulso.
+
+El sitio se escribe para quien no sabe de tecnología: palabras simples, sin siglas sin explicar y con tono de aliado ("sigo a tu lado"), no de "vendo y me voy".
 
 - **Escritorio:** se lee de izquierda a derecha.
 - **Mobile:** se lee de arriba hacia abajo.
@@ -70,8 +72,7 @@ Las líneas van en tinta. Lo que se mueve porque el sistema trabaja va en acento
 | Sección | Patrón |
 |---|---|
 | Hero | Titular centrado, botón en acento y diagrama caos → orden |
-| Así ordeno los datos | 5 tarjetas con íconos SVG animados en tinta + acento |
-| Qué puedo hacer | Tarjetas con toggle **Antes / Después**; el "antes" usa bermellón del alba |
+| Qué puedo hacer | 5 **servicios expandibles** (acordeón nativo, uno abierto a la vez). Cerrados: título y una línea. Abiertos: Qué es · Por qué lo necesitás · Tu ventaja competitiva · Qué incluye · Ejemplo real · Herramientas, y una ilustración que pasa sola de "Antes" (bermellón del alba) a "Después" |
 | Mis proyectos | Tarjeta con texto + panel de demo (pantallas en "noche") |
 | Impacto | 4 métricas y bloque de **horas hombre**: a mano en brasa, rango en ocre, automatizado en azafrán |
 | Proceso, FAQ | Pasos numerados en mono, acordeón nativo |
