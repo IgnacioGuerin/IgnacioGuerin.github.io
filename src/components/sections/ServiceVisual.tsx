@@ -24,22 +24,63 @@ const tag = (label: string, w = 70, fill = "var(--bg-elevated)") => (
   </g>
 );
 
+const doc = (
+  <g>
+    <rect width="64" height="56" rx="8" fill="var(--bg-elevated)" stroke={INK} strokeWidth="2" />
+    <rect x="10" y="12" width="36" height="6" rx="3" fill={INK} />
+    <rect x="10" y="26" width="44" height="5" rx="2.5" fill="var(--fg-muted)" />
+    <rect x="10" y="37" width="30" height="5" rx="2.5" fill="var(--fg-muted)" />
+  </g>
+);
+
 const PIECES: Record<ServiceId, { pieces: Piece[]; orderExtra?: ReactNode; chaosExtra?: ReactNode }> = {
-  web: {
+  // Tareas que pasan solas, una detrás de otra, hasta quedar hechas.
+  automatizacion: {
     pieces: [
-      { el: box(280, 160, "var(--bg-elevated)", 12, true), c: [44, 16, -7], o: [20, 10] },
-      { el: box(264, 10, "var(--line-strong)", 5), c: [172, 142, 14], o: [28, 20] },
-      { el: box(120, 80, "var(--bg-subtle)", 8), c: [6, 92, -18], o: [36, 42] },
-      { el: box(100, 12, INK, 6), c: [196, 30, 22], o: [172, 46] },
-      { el: box(84, 8, "var(--fg-muted)", 4), c: [64, 8, -25], o: [172, 68] },
-      { el: box(70, 8, "var(--fg-muted)", 4), c: [232, 98, 35], o: [172, 82] },
-      { el: box(62, 20, "var(--accent)", 10), c: [118, 150, -30], o: [172, 100] },
-      { el: box(76, 26, "var(--line-strong)", 6), c: [246, 148, -12], o: [36, 134] },
-      { el: box(76, 26, "var(--line-strong)", 6), c: [0, 34, 20], o: [122, 134] },
-      { el: box(76, 26, "var(--line-strong)", 6), c: [150, 0, -15], o: [208, 134] },
+      { el: doc, c: [30, 100, -24], o: [16, 50] },
+      { el: doc, c: [200, 110, 18], o: [100, 50] },
+      { el: doc, c: [120, 10, -12], o: [184, 50] },
+      {
+        el: (
+          <g>
+            <circle cx="22" cy="22" r="22" fill={INK} />
+            <path d="M12 22l7 7 13-14" fill="none" stroke="var(--bg)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        ),
+        c: [250, 126, 0, 0.7],
+        o: [262, 56],
+      },
+      { el: box(120, 18, "var(--accent)", 9), c: [10, 14, 20], o: [100, 138] },
     ],
+    orderExtra: <path d="M80 78h20M164 78h20M248 78h14" stroke={INK} strokeWidth="2.5" strokeLinecap="round" />,
   },
-  martech: {
+  // Tu web, entendida por la IA: la respuesta te nombra primero (en acento).
+  geo: {
+    pieces: [
+      { el: box(128, 112, "var(--bg-elevated)", 10, true), c: [40, 40, -10], o: [16, 34] },
+      { el: box(112, 8, "var(--line-strong)", 4), c: [180, 146, 16], o: [24, 42] },
+      { el: box(80, 10, INK, 5), c: [10, 10, -22], o: [28, 62] },
+      { el: box(96, 6, "var(--fg-muted)", 3), c: [230, 20, 28], o: [28, 82] },
+      { el: box(84, 6, "var(--fg-muted)", 3), c: [120, 160, -18], o: [28, 94] },
+      { el: tag("{ }", 52, "var(--bg-subtle)"), c: [262, 120, -20], o: [28, 112] },
+      { el: box(140, 118, "var(--bg-elevated)", 14, true), c: [150, 30, 12], o: [164, 30] },
+      {
+        el: (
+          <g>
+            <circle cx="14" cy="14" r="14" fill="var(--accent)" />
+            <path d="M14 6.5l1.9 5.1 5.1 1.9-5.1 1.9L14 20.5l-1.9-5.1L7 13.5l5.1-1.9z" fill="var(--accent-fg)" />
+          </g>
+        ),
+        c: [96, 120, 0, 0.8],
+        o: [176, 40],
+      },
+      { el: box(104, 16, "var(--accent)", 8), c: [30, 146, -28], o: [178, 80] },
+      { el: box(84, 10, "var(--fg-faint)", 5), c: [210, 0, 20], o: [178, 108] },
+      { el: box(92, 10, "var(--fg-faint)", 5), c: [70, 90, 32], o: [178, 126] },
+    ],
+    orderExtra: <path d="M144 90h20" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="4 5" />,
+  },
+  medicion: {
     pieces: [
       { el: box(240, 22, "var(--fg)", 11), c: [6, 118, -14, 0.6], o: [40, 16] },
       { el: box(180, 22, "var(--fg-secondary)", 11), c: [156, 8, 18, 0.7], o: [70, 46] },
@@ -70,7 +111,7 @@ const PIECES: Record<ServiceId, { pieces: Piece[]; orderExtra?: ReactNode; chaos
       </g>
     ),
   },
-  ia: {
+  agentes: {
     pieces: [
       {
         el: (

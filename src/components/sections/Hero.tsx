@@ -1,18 +1,17 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import type { Lang } from "@/content/types";
 import { getDict } from "@/lib/site";
 import { Mark } from "../Mark";
 
 // Diagrama "de lo disperso a lo que queda funcionando" (DESIGN.md · Diagrama).
-// Las líneas van en tinta; lo que se mueve porque el sistema trabaja (paquetes, pulso,
-// paso activo), en acento. Es decorativo: la descripción va en texto (sr-only).
+// Las líneas van en tinta; lo que se mueve porque el sistema trabaja (paquetes, pulso),
+// en acento. Es decorativo: la descripción va en texto (sr-only).
 
 /** Filas de entradas y salidas: 40 px de alto, 10 px de separación → centros en 20/70/120/170. */
 const ROWS = [20, 70, 120, 170];
 const MID = 95;
 /** Desorden de las entradas: corrimiento a la izquierda de cada píldora (px). */
-const SHIFT = [40, 12, 30, 0];
-const ACTIVE_STEP = 2;
+const SHIFT = [32, 10, 24, 0];
 
 const pd = (s: number) => ({ ["--pd" as string]: `${s}s` }) as CSSProperties;
 
@@ -41,22 +40,7 @@ function Hub({ size }: { size: string }) {
   );
 }
 
-function Steps({ steps }: { steps: string[] }) {
-  return (
-    <ul className="flex flex-wrap justify-center gap-1.5 text-[0.8125rem] font-medium">
-      {steps.map((s, i) => (
-        <li
-          key={s}
-          className={`rounded-full border px-3 py-1 ${i === ACTIVE_STEP ? "border-accent bg-accent text-on-accent" : "border-line-strong text-ink"}`}
-        >
-          {s}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Output({ o }: { o: { label: string; data: string; time?: boolean } }) {
+function Output({ o }: { o: { label: string; data?: string; time?: boolean } }) {
   return (
     <li
       className={`flex h-10 items-center justify-between gap-3 rounded-[14px] px-4 text-sm ${
@@ -64,7 +48,7 @@ function Output({ o }: { o: { label: string; data: string; time?: boolean } }) {
       }`}
     >
       <span>{o.label}</span>
-      <span className={`mono text-xs ${o.time ? "font-medium" : "text-ink-soft"}`}>{o.data}</span>
+      {o.data && <span className="mono text-xs font-medium">{o.data}</span>}
     </li>
   );
 }
@@ -77,7 +61,15 @@ export function Hero({ lang }: { lang: Lang }) {
   return (
     <section className="overflow-hidden pb-[clamp(56px,8vw,112px)] pt-[calc(3.5rem+clamp(48px,9vw,112px))] text-center" aria-labelledby="hero-title">
       <div className="container-x flex flex-col items-center gap-6">
-        <p className="kicker hero-in">{d.eyebrow}</p>
+        {/* Cada servicio queda entero en su línea (en mobile no se corta "Agentes de / IA"). */}
+        <p className="kicker hero-in text-balance">
+          {d.eyebrow.split(" · ").map((t, i) => (
+            <Fragment key={t}>
+              {i > 0 && " · "}
+              <span className="whitespace-nowrap">{t}</span>
+            </Fragment>
+          ))}
+        </p>
         {/* El título no entra con fundido: es el LCP y tiene que pintarse apenas llega la fuente. */}
         <h1 id="hero-title" className="text-[clamp(2.75rem,1.2rem+5.6vw,5.5rem)] font-[650] leading-[1.04] tracking-[-0.045em]">
           <span className="block">{d.titleA}</span>
@@ -116,7 +108,7 @@ export function Hero({ lang }: { lang: Lang }) {
               {f.inputs.map((t, i) => (
                 <li
                   key={t}
-                  className="flex h-10 w-[12.5rem] items-center rounded-full border border-dashed border-line-strong px-4 text-sm text-ink-mute"
+                  className="flex h-10 w-[13rem] items-center whitespace-nowrap rounded-full border border-dashed border-line-strong px-4 text-sm text-ink-mute"
                   style={{ marginRight: SHIFT[i] }}
                 >
                   {t}
@@ -146,10 +138,7 @@ export function Hero({ lang }: { lang: Lang }) {
               ))}
             </ul>
           </div>
-          <div className="mt-6 flex flex-col items-center gap-3">
-            <Steps steps={f.steps} />
-            <p className="text-base font-semibold tracking-[-0.02em]">{f.hub}</p>
-          </div>
+          <p className="mt-6 text-center text-base font-semibold tracking-[-0.02em]">{f.hub}</p>
         </div>
 
         {/* Mobile y tablet: de arriba hacia abajo */}
@@ -166,10 +155,7 @@ export function Hero({ lang }: { lang: Lang }) {
             <span className="pk" />
           </span>
           <Hub size="h-24 w-24" />
-          <div className="pt-5">
-            <Steps steps={f.steps} />
-          </div>
-          <p className="pt-3 text-base font-semibold tracking-[-0.02em]">{f.hub}</p>
+          <p className="pt-5 text-base font-semibold tracking-[-0.02em]">{f.hub}</p>
           <span className="flow-line flow-line--y relative mt-4 h-12 w-[7px]">
             <span className="pk" style={pd(1.2)} />
           </span>

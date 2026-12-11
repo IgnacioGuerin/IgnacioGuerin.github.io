@@ -1,6 +1,5 @@
 import type { Lang } from "@/content/types";
 import { Hero } from "../sections/Hero";
-import { Steps } from "../sections/Steps";
 import { Services } from "../sections/Services";
 import { Projects } from "../sections/Projects";
 import { Impact } from "../sections/Impact";
@@ -15,7 +14,6 @@ export function Home({ lang }: { lang: Lang }) {
     <>
       <JsonLd lang={lang} />
       <Hero lang={lang} />
-      <Steps lang={lang} />
       <Services lang={lang} />
       <Projects lang={lang} />
       <Impact lang={lang} />

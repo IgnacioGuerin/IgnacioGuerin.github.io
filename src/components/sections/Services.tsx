@@ -1,5 +1,5 @@
 import type { Lang } from "@/content/types";
-import { getDict } from "@/lib/site";
+import { getDict, projectPath } from "@/lib/site";
 import { ServiceCard } from "./ServiceCard";
 
 export function Services({ lang }: { lang: Lang }) {
@@ -14,9 +14,15 @@ export function Services({ lang }: { lang: Lang }) {
           </h2>
           <p className="lead mt-6 max-w-2xl">{d.intro}</p>
         </div>
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
+        <div className="mt-14 flex flex-col gap-4">
           {d.items.map((item, i) => (
-            <ServiceCard key={item.id} item={item} index={i} labels={d} />
+            <ServiceCard
+              key={item.id}
+              item={item}
+              index={i}
+              labels={d.labels}
+              caseHref={item.example.project ? projectPath(lang, item.example.project) : undefined}
+            />
           ))}
         </div>
       </div>
