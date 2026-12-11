@@ -42,8 +42,8 @@ for (const size of [320, 400]) {
 
 // Imagen para compartir (Open Graph), una por idioma.
 const og = {
-  es: { title: "Menos carga manual.<br/>Más negocio.", tag: "Datos · Automatización · IA aplicada · Web" },
-  en: { title: "Less manual work.<br/>More business.", tag: "Data · Automation · Applied AI · Web" },
+  es: { title: "Menos carga manual.<br/>Más negocio.", tag: "Automatización · Agentes de IA · Webs con GEO" },
+  en: { title: "Less manual work.<br/>More business.", tag: "Automation · AI agents · Websites with GEO" },
 };
 const photo = await grade(sharp(src).resize(400, 400)).png().toBuffer();
 // El asterisco de ocho rayos (design/logo-mark.svg).

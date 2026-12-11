@@ -109,17 +109,15 @@ for (const [lang, P] of Object.entries(PAGES)) {
       const overflowHome = await overflowOf(page);
       if (SECTIONS) {
         await sections(page, tag, "");
-        // Servicios en "Antes"
-        await page.locator("#servicios").scrollIntoViewIfNeeded();
-        await page.waitForTimeout(2200);
-        for (const btn of await page.locator("#servicios [role=group] button:first-child").all()) {
-          await btn.scrollIntoViewIfNeeded();
-          await btn.click();
+        // Un servicio abierto (acordeón): el primero, y el de webs con GEO
+        for (const [n, id] of [[0, "abierto"], [2, "geo"]]) {
+          const card = page.locator("#servicios details").nth(n);
+          await card.locator("summary").scrollIntoViewIfNeeded();
+          await card.locator("summary").click();
+          await page.waitForTimeout(2000);
+          await card.scrollIntoViewIfNeeded();
+          await card.screenshot({ path: `${OUT}/${tag}-02b-servicio-${id}.png` });
         }
-        await page.waitForTimeout(1100);
-        const first = page.locator("#servicios article").first();
-        await first.scrollIntoViewIfNeeded();
-        await first.screenshot({ path: `${OUT}/${tag}-03b-servicio-antes.png` });
       }
 
       // Sobre mí
