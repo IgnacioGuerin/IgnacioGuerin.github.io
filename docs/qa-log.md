@@ -139,3 +139,23 @@ Resultado local:
 | `/en/` | 94 | 100 | 100 | 100 |
 | `/sobre-mi/` · `/en/about/` | 93 · 95 | 100 | 100 | 100 |
 | `/proyectos/mozart/` | 93 | 100 | 100 | 100 |
+
+## Pasada 6 · URL publicada · 2026-12-11
+
+- **Deploy:** GitHub Actions OK.
+- **Rutas:**
+  - 200 en `/`, `/en/`, `/sobre-mi/`, `/en/about/`, el caso de Mozart, el favicon y la OG nueva.
+  - `/no-existe/` devuelve 404.
+- **Capturas** sobre https://ignacioguerin.github.io (8 combinaciones): sin desbordes y sin errores. El diagrama del hero se ve completo en claro y oscuro, desktop y mobile.
+- **Anclas:** 8/8 a 88 px.
+- **Contacto:** ni el email ni el teléfono aparecen en el HTML publicado (ES/EN, home y Sobre mí).
+- **Lighthouse mobile en GitHub Pages:**
+
+| Página | Performance | Accesibilidad | Best Practices | SEO |
+|---|---|---|---|---|
+| `/` | 96 | 100 | 100 | 100 |
+| `/en/` | 95 | 100 | 100 | 100 |
+| `/sobre-mi/` · `/en/about/` | 95 · 97 | 100 | 100 | 100 |
+| `/proyectos/mozart/` | 95 | 100 | 100 | 100 |
+
+  LCP 2,0–2,4 s, CLS 0.
