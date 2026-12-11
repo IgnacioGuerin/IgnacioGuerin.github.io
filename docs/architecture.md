@@ -57,10 +57,16 @@ Por defecto todo es componente de servidor (HTML estático). Islas cliente:
 
 ## Tema claro / oscuro
 
-- Colores como variables CSS (`--bg`, `--surface`, `--fg`, `--accent-ink`…) mapeadas a utilidades de Tailwind con `@theme inline`. Cambian según `data-theme` en `<html>`.
+- Los tokens del sistema "Lacre y alba" viven en `design/tokens.css` (copia exacta de Argos; ver `DESIGN.md`).
+- `globals.css` los importa en la capa más baja: `@layer tokens;` va antes de `@import "tailwindcss";` y después viene `@import "../../design/tokens.css" layer(tokens);`.
+  - Si un nombre choca con una variable de tema de Tailwind (`--text-*`, `--radius-*`, `--shadow-*`…), gana Tailwind. Por eso los tamaños tipográficos del sistema se escriben literales en las clases.
+- `@theme inline` mapea los tokens semánticos (`--bg`, `--bg-elevated`, `--fg`, `--accent`, `--alba-1..5`…) a utilidades (`bg-paper`, `text-ink`, `bg-accent`, `bg-alba-5`…).
+- `@theme static` fija los colores "noche" de las pantallas de las demos, que los SVG usan por `var()`.
+- Los tokens cambian según `data-theme` en `<html>`.
+- Las reglas propias que van sin capa (`.flow-line`, `.tl-card`…) **no** fijan `position` ni nada que el componente ponga con una utilidad, porque sin capa le ganan a Tailwind.
 - Un script en `<head>` (antes del primer pintado) pone `data-theme` según la elección guardada en `localStorage` o, si no hay, según `prefers-color-scheme`. Así no hay parpadeo.
 - Sin JavaScript manda `prefers-color-scheme` por CSS.
-- Las secciones Impacto y Contacto son oscuras en los dos temas (`.on-dark`), igual que las "pantallas" de las demos.
+- Todas las secciones siguen el tema. Solo las "pantallas" de las demos son siempre oscuras ("noche").
 
 ## Línea de tiempo (Sobre mí)
 
@@ -76,13 +82,14 @@ Sin JavaScript se ve una línea de respaldo y todos los hitos completos. Con `pr
 - GSAP y ScrollTrigger se cargan solo cuando la línea de tiempo se acerca a la pantalla. Lenis, con la primera interacción.
 - `content-visibility: auto` en las secciones de abajo que no usan `sticky` ni mediciones.
 - Las demos muestran su estado final hasta que entran en pantalla, y se pausan al salir.
-- Una sola fuente variable (Google Sans Flex) autoalojada con `next/font` (`display: swap`), foto en AVIF/WebP con `fetchpriority="high"`.
+- Inter (variable, con eje `opsz`) y JetBrains Mono, autoalojadas con `next/font` (`display: swap`). Foto en AVIF/WebP con `fetchpriority="high"`.
+- El título del hero es el LCP: no entra con fundido (con `opacity: 0` al inicio, el LCP se atrasaba ~2,6 s).
 - Resultado en GitHub Pages (Lighthouse mobile): ver `qa-log.md`.
 
 ## Accesibilidad
 
 - Navegación por teclado, `:focus-visible` visible, enlace "Saltar al contenido".
-- Contraste AA verificado con Lighthouse en los dos temas. Los verdes claros de la paleta son de relleno; para texto sobre claro se usa `--accent-ink` (#2F6A48).
+- Contraste AA verificado con Lighthouse en los dos temas. `--fg-muted` no va sobre elementos atenuados (por ejemplo, las tarjetas inactivas de la línea de tiempo, al 82 %): ahí se usa `--fg-secondary`.
 - FAQ con `<details>`/`<summary>` nativos. Toggle de servicios con `aria-pressed`. Ilustraciones decorativas con `aria-hidden`, informativas con `role="img"` y `aria-label`.
 - `prefers-reduced-motion`: se cortan las animaciones en CSS y en JS.
 

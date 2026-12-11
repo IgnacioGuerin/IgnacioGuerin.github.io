@@ -32,8 +32,8 @@ Fotos descartadas: *ninguna todavía (no llegó ninguna foto).*
 
 ## 4. Diseño
 
-- **Referencia de Stitch:** la página de Google Stitch (Loop) pide iniciar sesión con Google y no se pudo ver. El diseño sigue la lectura que aprobaste: estilo Google Labs con tu paleta (ver `docs/design.md`).
-- **Ajustes finos:** si querés acercarlo más, pasá capturas de la referencia.
+- **Design system fijo (2026-12-11):** el sitio usa "Lacre y alba", el sistema de Argos, con los mismos valores (`DESIGN.md` + `design/tokens.css`). Reemplaza la paleta verde/mocha y el estilo Google Labs del rediseño anterior.
+- **Hero:** la foto se reemplazó por el diagrama "de lo disperso a lo que queda funcionando", con el asterisco de Argos en el centro. El retrato sigue en "Sobre mí".
 
 ## 5. Números para confirmar
 
@@ -49,6 +49,11 @@ Fotos descartadas: *ninguna todavía (no llegó ninguna foto).*
 ## 6. Textos para validar
 
 - **Titular del hero:** "Menos carga manual. Más negocio." / "Less manual work. More business." (iterado desde el ejemplo del brief).
+- **Hero nuevo (2026-12-11):**
+  - **Bajada:** "Ordeno la información de tu negocio, automatizo lo repetitivo y te dejo tableros, bots y webs que funcionan solos."
+  - **Botón:** "Contame tu caso" / "Tell me your case".
+  - **Salidas del diagrama:** son números de los proyectos propios que ya están en el sitio: Tablero ~1.760 ops (Mozart), Flujo con IA 60+ por día (Argos: notificaciones procesadas; antes decía "Bot con IA", que mezclaba Mozart con el número de Argos), Webs tool·flip y Horas ahorradas 63–84 h/mes (la estimación de la sección 1).
+  - **Entradas:** planillas, WhatsApp, portales y formularios. Son genéricas y no corresponden a ningún cliente.
 - **FAQ:** las respuestas son redacción propia a partir del brief (remoto desde Buenos Aires, tipo de negocio, plazos por etapas, mantenimiento, privacidad con el ejemplo de Mozart). Revisar que reflejen cómo querés trabajar.
 - **Estudio Jurídico Escalada & Asoc.:** aparece con nombre en la línea de tiempo porque está así en el CV y no es cliente de Argos (verificado: no figura en los repos de Argos). Confirmar que está bien publicarlo. Ahora figura en "Sobre mí".
 - **Títulos nuevos (2026-12-10):**

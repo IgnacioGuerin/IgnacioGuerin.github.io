@@ -1,4 +1,4 @@
-// Verifica que cada ancla del nav (desktop y menú mobile) deje la sección justo debajo del nav (88 px).
+// Verifica que cada ancla del nav (desktop, o el CTA del hero para #contacto, y menú mobile) deje la sección justo debajo del nav (88 px).
 // Uso: node scripts/check-anchors.mjs [base]   (por defecto http://localhost:4173)
 import { chromium } from "playwright";
 const base = process.argv[2] ?? "http://localhost:4173";
@@ -16,7 +16,8 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       await p.waitForTimeout(300);
       await p.click(`#menu-mobile a[href$="#${id}"]`);
     } else {
-      await p.click(`header nav a[href$="#${id}"]`);
+      // #contacto ya no está en el nav de escritorio: se llega por el botón principal del hero.
+      await p.locator(`header nav a[href$="#${id}"], main a[href$="#${id}"]`).first().click();
     }
     await p.waitForTimeout(2500);
     const top = await p.evaluate((i) => Math.round(document.getElementById(i).getBoundingClientRect().top), id);

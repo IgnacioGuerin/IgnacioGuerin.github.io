@@ -114,3 +114,28 @@ Resultado local:
 | `/proyectos/mozart/` | 98 | 100 | 100 | 100 |
 
   LCP 2,4–2,6 s, TBT 40–130 ms, CLS 0.
+
+## Pasada 6 · design system "Lacre y alba" + hero nuevo · local · 2026-12-11
+
+| Hallazgo | Corrección |
+|---|---|
+| Las líneas del diagrama del hero no se veían (solo los paquetes, apilados) | `.flow-line` fijaba `position: relative` sin capa y le ganaba a la utilidad `absolute` de Tailwind. Ahora la posición la pone solo el componente |
+| LCP ~3 s (Performance 83–91): el título del hero entraba con `opacity: 0` y Chrome no lo contaba hasta terminar el fundido (2,6 s de "render delay") | El título del hero ya no entra con fundido. Lo demás sí. Performance 93–94 |
+| Accesibilidad 96 en "Sobre mí": la fecha de los hitos en `--fg-muted` quedaba en 4,33:1 sobre las tarjetas atenuadas (82 %) en oscuro | La fecha pasa a `--fg-secondary`. Accesibilidad 100 |
+| La salida "Bot con IA · 60+ por día" mezclaba Mozart (el bot) con el número de Argos | Ahora dice "Flujo con IA" / "AI workflow" |
+| `check-anchors.mjs` buscaba "Hablemos" en el nav de escritorio, que ya no está | Para `#contacto` usa el botón principal del hero |
+
+- **Capturas:**
+  - 8 combinaciones (ES/EN × desktop/mobile × claro/oscuro): sin desbordes y sin errores.
+  - Se revisaron hero, servicios, proyectos, impacto, contacto, Sobre mí, línea de tiempo, caso, 404 y menú mobile.
+- **Anclas:** 8/8 a 88 px.
+- **Datos sensibles:** `check:sensitive` OK.
+- **Design system:** `designmd lint DESIGN.md` da 0 errores y 0 avisos. `tsc` OK.
+- **Lighthouse mobile local:**
+
+| Página | Performance | Accesibilidad | Best Practices | SEO |
+|---|---|---|---|---|
+| `/` | 93 | 100 | 100 | 100 |
+| `/en/` | 94 | 100 | 100 | 100 |
+| `/sobre-mi/` · `/en/about/` | 93 · 95 | 100 | 100 | 100 |
+| `/proyectos/mozart/` | 93 | 100 | 100 | 100 |

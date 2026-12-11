@@ -44,7 +44,11 @@ Lo que espera un dato de Nacho o es una estimación está listado en [`PENDIENTE
 
 ### Colores y tema
 
-Los colores viven en `src/app/globals.css` como variables por tema (`--bg`, `--surface`, `--fg`, `--accent-ink`…). Para cambiar la paleta, editá los dos bloques (claro y oscuro). Detalle en [`docs/design.md`](docs/design.md).
+El diseño es fijo: el sistema "Lacre y alba" de Argos, documentado en [`DESIGN.md`](DESIGN.md) con los tokens en [`design/tokens.css`](design/tokens.css).
+- Acento: lacre en claro, azafrán en oscuro.
+- Fuentes: Inter y JetBrains Mono.
+
+Cualquier cambio visual empieza ahí: primero el token o el componente en DESIGN.md, después el código. Lint: `npx -y -p @google/design.md designmd lint DESIGN.md`. Resumen de cómo se aplica en [`docs/design.md`](docs/design.md).
 
 ### Contacto
 
@@ -83,6 +87,7 @@ Para un deploy manual: pestaña **Actions** → *Deploy a GitHub Pages* → *Run
 ## Documentación
 
 - [`docs/architecture.md`](docs/architecture.md): decisiones técnicas.
-- [`docs/design.md`](docs/design.md): tipografía, paleta, patrones y movimiento.
+- [`DESIGN.md`](DESIGN.md) + [`design/tokens.css`](design/tokens.css): el design system (fuente de verdad).
+- [`docs/design.md`](docs/design.md): cómo se aplica (hero, patrones, movimiento).
 - [`docs/qa-log.md`](docs/qa-log.md): qué se encontró y corrigió en cada pasada de QA.
 - [`docs/screenshots/`](docs/screenshots/): capturas finales.
