@@ -31,18 +31,18 @@ export function ArgosDemo({ d }: { d: Dict["projects"]["demos"]["argos"] }) {
   return (
     <div ref={ref} className="flex h-full flex-col rounded-2xl border border-line bg-paper p-3 sm:p-4" aria-hidden>
       <div className="flex items-center justify-between">
-        <span className="inline-flex items-center gap-2 rounded-full bg-navy px-3 py-1 text-xs font-bold text-cream">
-          <svg width="12" height="12" viewBox="0 0 12 12">
-            <path d="M8.5 1.5A5 5 0 1 0 10.5 8 4 4 0 0 1 8.5 1.5Z" fill="#95f9e3" />
+        <span className="inline-flex items-center gap-2 rounded-full bg-night px-3 py-1 text-xs font-semibold text-on-night">
+          <svg width="12" height="12" viewBox="0 0 12 12" className="text-alba-5">
+            <path d="M8.5 1.5A5 5 0 1 0 10.5 8 4 4 0 0 1 8.5 1.5Z" fill="currentColor" />
           </svg>
-          {d.night} · 03:00
+          {d.night} · <span className="mono">03:00</span>
         </span>
         <span className="text-right text-xs font-semibold text-ink-soft">
-          <span className="text-2xl font-semibold tabular-nums text-ink">{reduce ? d.kinds.length : done}</span> {d.processed}
+          <span className="mono text-2xl font-medium text-ink">{reduce ? d.kinds.length : done}</span> {d.processed}
         </span>
       </div>
 
-      <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[0.7rem] font-bold uppercase tracking-wider text-ink-mute">
+      <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-ink-mute">
         {cols.map((c) => (
           <span key={c} className="rounded-lg bg-sand py-1.5">
             {c}
@@ -57,15 +57,15 @@ export function ArgosDemo({ d }: { d: Dict["projects"]["demos"]["argos"] }) {
           return (
             <div key={i} className="relative h-14 sm:h-12">
               <div className="absolute inset-y-0 left-0 right-0 flex items-center">
-                <div className="mx-[16%] h-0.5 w-[68%] bg-[repeating-linear-gradient(90deg,var(--color-line)_0_6px,transparent_6px_12px)]" />
+                <div className="mx-[16%] h-0 w-[68%] border-t border-dashed border-line-strong" />
               </div>
               <div
-                className="absolute inset-y-0 w-1/3 px-1 transition-[left,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                className="absolute inset-y-0 w-1/3 px-1 transition-[left,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 style={{ left: `${(Math.min(col, 2) * 100) / 3}%`, opacity: visible ? 1 : 0 }}
               >
                 <div
                   className={`flex h-full flex-col justify-center rounded-xl border px-1.5 text-left text-[0.65rem] leading-tight sm:px-2 sm:text-[0.7rem] transition-colors duration-500 ${
-                    col === 0 ? "border-line-strong bg-paper" : col === 1 ? "border-turquoise bg-sky" : "border-emerald bg-mint"
+                    col === 0 ? "border-line-strong bg-paper" : col === 1 ? "border-ink bg-paper" : "border-accent bg-accent-subtle"
                   }`}
                 >
                   <span className="font-bold [overflow-wrap:anywhere]">{k}</span>

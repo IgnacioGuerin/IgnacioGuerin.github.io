@@ -39,23 +39,23 @@ export function ToolflipDemo({ d, lang }: { d: Dict["projects"]["demos"]["toolfl
   ];
 
   const tone = {
-    good: "bg-[#49d49d] text-[#10201a]",
-    fair: "bg-[#ffd166] text-[#2a2310]",
-    bad: "bg-[#f3a58c] text-[#2a1712]",
+    good: "bg-on-night text-night",
+    fair: "border border-alba-4 text-alba-4",
+    bad: "bg-night-danger text-night",
   }[r.verdict];
   const gauge = Math.max(0, Math.min(1, (r.roi + 0.1) / 0.5)); // -10 % → 40 %
 
   return (
     <div className="grid h-full gap-3 rounded-2xl border border-line bg-paper p-3 sm:grid-cols-[1fr_1.15fr] sm:p-4">
       <fieldset className="space-y-3">
-        <legend className="mb-1 text-xs font-bold uppercase tracking-wider text-ink-mute">{d.title}</legend>
+        <legend className="kicker mb-1">{d.title}</legend>
         {sliders.map((s) => (
           <div key={s.k}>
             <div className="flex items-baseline justify-between gap-2 text-sm">
               <label htmlFor={`${id}-${s.k}`} className="font-semibold">
                 {s.label}
               </label>
-              <output htmlFor={`${id}-${s.k}`} className="font-semibold tabular-nums">
+              <output htmlFor={`${id}-${s.k}`} className="mono font-medium">
                 {s.fmt(s.v)}
               </output>
             </div>
@@ -73,37 +73,37 @@ export function ToolflipDemo({ d, lang }: { d: Dict["projects"]["demos"]["toolfl
         ))}
       </fieldset>
 
-      <div className="flex flex-col rounded-xl bg-navy p-4 text-cream" aria-live="polite">
+      <div className="flex flex-col rounded-xl bg-night p-4 text-on-night" aria-live="polite">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-cream/70">{d.roi}</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-on-night-muted">{d.roi}</span>
           <span className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider transition-colors ${tone}`}>
             <span className="sr-only">{d.verdictLabel}: </span>
             {d.verdict[r.verdict]}
           </span>
         </div>
-        <p className="mt-1 text-5xl font-semibold tabular-nums">{pct(r.roi)}</p>
-        <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-cream/15" aria-hidden>
-          <div className="h-full rounded-full bg-gradient-to-r from-[#f3a58c] via-[#ffd166] to-[#49d49d] transition-[width] duration-300" style={{ width: `${gauge * 100}%` }} />
+        <p className="mt-1 text-5xl font-[650] tracking-[-0.045em] tabular-nums">{pct(r.roi)}</p>
+        <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-on-night/15" aria-hidden>
+          <div className="h-full rounded-full bg-alba-5 transition-[width] duration-300" style={{ width: `${gauge * 100}%` }} />
         </div>
         <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5 text-sm">
           <div>
-            <dt className="text-cream/70">{d.invest}</dt>
-            <dd className="whitespace-nowrap font-bold tabular-nums">{usd(r.invest)}</dd>
+            <dt className="text-on-night-muted">{d.invest}</dt>
+            <dd className="whitespace-nowrap mono font-medium">{usd(r.invest)}</dd>
           </div>
           <div>
-            <dt className="text-cream/70">{d.profit}</dt>
-            <dd className={`whitespace-nowrap font-bold tabular-nums ${r.profit < 0 ? "text-[#f3a58c]" : "text-aquamarine"}`}>{usd(r.profit)}</dd>
+            <dt className="text-on-night-muted">{d.profit}</dt>
+            <dd className={`whitespace-nowrap mono font-medium ${r.profit < 0 ? "text-night-danger" : "text-alba-5"}`}>{usd(r.profit)}</dd>
           </div>
           <div>
-            <dt className="text-cream/70">{d.annual}</dt>
-            <dd className="font-bold tabular-nums">{pct(r.annual)}</dd>
+            <dt className="text-on-night-muted">{d.annual}</dt>
+            <dd className="mono font-medium">{pct(r.annual)}</dd>
           </div>
           <div>
-            <dt className="text-cream/70">{d.ceiling}</dt>
-            <dd className={`whitespace-nowrap font-bold tabular-nums ${buy > r.ceiling ? "text-[#f3a58c]" : ""}`}>{usd(r.ceiling)}</dd>
+            <dt className="text-on-night-muted">{d.ceiling}</dt>
+            <dd className={`whitespace-nowrap mono font-medium ${buy > r.ceiling ? "text-night-danger" : ""}`}>{usd(r.ceiling)}</dd>
           </div>
         </dl>
-        <p className="mt-auto pt-3 text-[0.7rem] leading-snug text-cream/70">{d.note}</p>
+        <p className="mt-auto pt-3 text-[0.7rem] leading-snug text-on-night-muted">{d.note}</p>
       </div>
     </div>
   );

@@ -91,25 +91,25 @@ export function IronHorseDemo({ d }: { d: Dict["projects"]["demos"]["ironhorse"]
   const labelW = Math.round((d.signal.length + 5) * 5.4 + 14);
 
   return (
-    <div ref={ref} className="flex h-full flex-col gap-3 rounded-2xl border border-line bg-navy-deep p-3 text-cream sm:p-4" aria-hidden>
-      <div className="flex items-center justify-between text-xs font-semibold text-cream/70">
+    <div ref={ref} className="flex h-full flex-col gap-3 rounded-2xl border border-line bg-night p-3 text-on-night sm:p-4" aria-hidden>
+      <div className="flex items-center justify-between text-xs font-semibold text-on-night-muted">
         <span>{d.chart}</span>
         <span className="flex gap-3">
           <span className="flex items-center gap-1">
-            <span className="h-2 w-2 rounded-sm bg-[#22c55e]" /> ▲
+            <span className="h-2 w-2 rounded-sm bg-on-night" /> ▲
           </span>
           <span className="flex items-center gap-1">
-            <span className="h-2 w-2 rounded-sm bg-[#ef4444]" /> ▼
+            <span className="h-2 w-2 rounded-sm bg-alba-2" /> ▼
           </span>
         </span>
       </div>
       <svg viewBox={`0 0 ${W} ${H + RH + 10}`} className="w-full">
         {[0.25, 0.5, 0.75].map((f) => (
-          <path key={f} d={`M0 ${H * f}H${W}`} stroke="rgba(255,255,255,0.06)" />
+          <path key={f} d={`M0 ${H * f}H${W}`} stroke="var(--color-on-night)" strokeOpacity="0.08" />
         ))}
         {DATA.map((c, i) => {
           const up = c.c >= c.o;
-          const col = up ? "#22c55e" : "#ef4444";
+          const col = up ? "var(--color-on-night)" : "var(--alba-2)";
           return (
             <g
               key={i}
@@ -126,46 +126,46 @@ export function IronHorseDemo({ d }: { d: Dict["projects"]["demos"]["ironhorse"]
         })}
         {/* Panel RSI */}
         <g transform={`translate(0 ${H + 10})`}>
-          <rect width={W} height={RH} rx="6" fill="rgba(255,255,255,0.04)" />
-          <rect y={ry(30)} width={W} height={ry(0) - ry(30)} fill="rgba(34,197,94,0.08)" />
-          <path d={`M0 ${ry(70)}H${W}M0 ${ry(30)}H${W}`} stroke="rgba(255,255,255,0.18)" strokeDasharray="3 4" />
-          <text x="4" y="12" fontSize="8.5" fill="rgba(246,242,233,0.7)" fontFamily="system-ui, sans-serif">
+          <rect width={W} height={RH} rx="6" fill="var(--color-on-night)" fillOpacity="0.04" />
+          <rect y={ry(30)} width={W} height={ry(0) - ry(30)} fill="var(--color-on-night)" fillOpacity="0.06" />
+          <path d={`M0 ${ry(70)}H${W}M0 ${ry(30)}H${W}`} stroke="var(--color-on-night)" strokeOpacity="0.18" strokeDasharray="3 4" />
+          <text x="4" y="12" fontSize="8.5" fill="var(--color-on-night-muted)">
             {d.rsi}
           </text>
           <path
             d={rsiPath}
             pathLength={1}
             fill="none"
-            stroke="#c9b8ff"
+            stroke="var(--color-on-night)" strokeOpacity="0.75"
             strokeWidth="1.8"
             strokeDasharray="1"
             style={{ strokeDashoffset: play ? 0 : 1, transition: play ? "stroke-dashoffset 1.6s ease-out .4s" : "none" }}
           />
           <g style={{ opacity: play ? 1 : 0, transition: play ? "opacity .4s 2s" : "none" }}>
-            <circle cx={x(sig)} cy={ry(sigV)} r="4" fill="#ffd166" />
-            <circle cx={x(sig)} cy={ry(sigV)} r="8" fill="none" stroke="#ffd166" strokeOpacity="0.5" />
+            <circle cx={x(sig)} cy={ry(sigV)} r="4" fill="var(--alba-5)" />
+            <circle cx={x(sig)} cy={ry(sigV)} r="8" fill="none" stroke="var(--alba-5)" strokeOpacity="0.5" />
           </g>
         </g>
         <g style={{ opacity: play ? 1 : 0, transition: play ? "opacity .4s 2s" : "none" }}>
-          <path d={`M${x(sig)} ${y(DATA[sig]!.l) + 6}V${H + 10 + ry(sigV) - 8}`} stroke="#ffd166" strokeDasharray="2 3" />
-          <rect x={x(sig) - labelW / 2} y={y(DATA[sig]!.l) + 8} width={labelW} height="16" rx="8" fill="#ffd166" />
-          <text x={x(sig)} y={y(DATA[sig]!.l) + 19.5} textAnchor="middle" fontSize="9" fontWeight="800" fill="#171312" fontFamily="system-ui, sans-serif">
+          <path d={`M${x(sig)} ${y(DATA[sig]!.l) + 6}V${H + 10 + ry(sigV) - 8}`} stroke="var(--alba-5)" strokeDasharray="2 3" />
+          <rect x={x(sig) - labelW / 2} y={y(DATA[sig]!.l) + 8} width={labelW} height="16" rx="8" fill="var(--alba-5)" />
+          <text x={x(sig)} y={y(DATA[sig]!.l) + 19.5} textAnchor="middle" fontSize="9" fontWeight="700" fill="var(--color-night)">
             {d.signal} · {Math.round(sigV)}
           </text>
         </g>
       </svg>
       <div
-        className="rounded-xl border border-[#c9b8ff]/40 bg-[#c9b8ff]/10 p-3 text-[0.8rem] transition-all duration-500"
+        className="rounded-xl border border-on-night/20 bg-on-night/5 p-3 text-[0.8rem] transition-all duration-500"
         style={{ opacity: play ? 1 : 0, transform: play ? "none" : "translateY(8px)", transitionDelay: play ? "2.4s" : "0s" }}
       >
-        <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#c9b8ff]">
+        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-alba-5">
           <svg width="12" height="12" viewBox="0 0 12 12">
             <path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="currentColor" />
           </svg>
           {d.aiTitle}
         </p>
-        <p className="mt-1 leading-snug text-cream/90">{d.aiText}</p>
-        <p className="mt-1.5 text-[0.7rem] text-cream/70">{d.aiNote}</p>
+        <p className="mt-1 leading-snug text-on-night">{d.aiText}</p>
+        <p className="mt-1.5 text-[0.7rem] text-on-night-muted">{d.aiNote}</p>
       </div>
     </div>
   );

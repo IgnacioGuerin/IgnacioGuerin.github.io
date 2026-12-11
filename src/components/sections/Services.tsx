@@ -5,7 +5,7 @@ import { ServiceCard } from "./ServiceCard";
 export function Services({ lang }: { lang: Lang }) {
   const d = getDict(lang).services;
   return (
-    <section id="servicios" className="cv border-y border-line bg-sand/40 py-20 md:py-28" aria-labelledby="services-title">
+    <section id="servicios" className="cv border-y border-line bg-sand py-24 md:py-32" aria-labelledby="services-title">
       <div className="container-x">
         <div className="max-w-3xl" data-reveal>
           <p className="kicker">{d.kicker}</p>

@@ -177,8 +177,8 @@ export function Timeline({ d, ms, children }: { d: Labels; ms: MsLite[]; childre
       <aside className="hidden lg:block" aria-hidden>
         <div className="card sticky top-28 p-6">
           <p className="text-sm font-medium text-ink-mute">{d.yearLabel}</p>
-          <p className="mt-1 overflow-hidden text-[4.25rem] font-semibold leading-none tracking-[-0.04em] tabular-nums">
-            <span data-hud-year className="text-gradient inline-block">
+          <p className="mono mt-1 overflow-hidden text-[4rem] font-medium leading-none tracking-[-0.04em]">
+            <span data-hud-year className="inline-block">
               {ms[0]?.year}
             </span>
           </p>
@@ -196,9 +196,9 @@ export function Timeline({ d, ms, children }: { d: Labels; ms: MsLite[]; childre
       <div className="relative">
         {/* Contador fijo (mobile) */}
         <div className="sticky top-[4.75rem] z-20 mb-6 lg:hidden" aria-hidden>
-          <div className="flex items-center justify-between gap-3 rounded-full border border-line bg-paper px-4 py-2 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.3)]">
+          <div className="float-shadow flex items-center justify-between gap-3 rounded-full border border-line bg-paper px-4 py-2">
             <span className="text-sm font-medium text-ink-mute">{d.yearLabel}</span>
-            <span data-hud-year className="text-gradient inline-block text-2xl font-semibold tabular-nums">
+            <span data-hud-year className="mono inline-block text-2xl font-medium">
               {ms[0]?.year}
             </span>
           </div>
@@ -207,19 +207,12 @@ export function Timeline({ d, ms, children }: { d: Labels; ms: MsLite[]; childre
         <ol ref={trackRef} className="tl-track relative">
           {geo && (
             <svg className="pointer-events-none absolute left-0 top-0 overflow-visible" width={geo.width} height={geo.height} aria-hidden>
-              <defs>
-                <linearGradient id="tl-grad" x1="0" y1="0" x2="0" y2={geo.hereY} gradientUnits="userSpaceOnUse">
-                  <stop offset="0" stopColor="#95f9e3" />
-                  <stop offset="0.5" stopColor="#49d49d" />
-                  <stop offset="1" stopColor="#558564" />
-                </linearGradient>
-              </defs>
-              <line x1={geo.x} y1={0} x2={geo.x} y2={geo.hereY} stroke="var(--line)" strokeWidth="3" strokeLinecap="round" />
-              <line ref={lineRef} x1={geo.x} y1={0} x2={geo.x} y2={geo.hereY} stroke="url(#tl-grad)" strokeWidth="3" strokeLinecap="round" />
-              <line x1={geo.x} y1={geo.hereY} x2={geo.x} y2={geo.end} stroke="var(--line-strong)" strokeWidth="3" strokeLinecap="round" strokeDasharray="0.5 10" />
+              <line x1={geo.x} y1={0} x2={geo.x} y2={geo.hereY} stroke="var(--line-strong)" strokeWidth="1.5" strokeLinecap="round" />
+              <line ref={lineRef} x1={geo.x} y1={0} x2={geo.x} y2={geo.hereY} stroke="var(--fg)" strokeWidth="1.5" strokeLinecap="round" />
+              <line x1={geo.x} y1={geo.hereY} x2={geo.x} y2={geo.end} stroke="var(--line-strong)" strokeWidth="2" strokeLinecap="round" strokeDasharray="0.5 8" />
               <g ref={runnerRef} opacity="0">
-                <circle r="10" fill="#49d49d" opacity="0.25" />
-                <circle r="5" fill="var(--surface)" stroke="#49d49d" strokeWidth="2.5" />
+                <circle r="9" fill="none" stroke="var(--accent)" strokeWidth="1" opacity="0.5" />
+                <circle r="4" fill="var(--accent)" />
               </g>
             </svg>
           )}

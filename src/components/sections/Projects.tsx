@@ -7,9 +7,9 @@ import { IronHorseDemo } from "../projects/IronHorseDemo";
 import { LazyMount } from "../projects/LazyMount";
 
 export const PROJECT_TINT: Record<ProjectSlug, string> = {
-  mozart: "bg-sky",
-  argos: "bg-mint",
-  toolflip: "bg-sun",
+  mozart: "bg-sand",
+  argos: "bg-sand",
+  toolflip: "bg-sand",
   "iron-horse": "bg-sand",
 };
 
@@ -30,7 +30,7 @@ export function ProjectDemo({ slug, lang }: { slug: ProjectSlug; lang: Lang }) {
 export function Projects({ lang }: { lang: Lang }) {
   const d = getDict(lang).projects;
   return (
-    <section id="proyectos" className="cv py-20 md:py-28" aria-labelledby="projects-title">
+    <section id="proyectos" className="cv py-24 md:py-32" aria-labelledby="projects-title">
       <div className="container-x">
         <div className="grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-end">
           <div data-reveal>
@@ -55,10 +55,10 @@ export function Projects({ lang }: { lang: Lang }) {
             >
               <div className={`flex flex-col p-6 sm:p-8 lg:p-10 ${i % 2 ? "lg:order-2" : ""}`}>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-semibold text-accent-ink">0{i + 1}</span>
-                  <span className="chip !bg-sand">{p.tag}</span>
+                  <span className="mono text-sm text-ink-mute">0{i + 1}</span>
+                  <span className="chip">{p.tag}</span>
                 </div>
-                <h3 id={`p-${p.slug}`} className="mt-4 text-5xl font-semibold sm:text-[3.5rem]">
+                <h3 id={`p-${p.slug}`} className="mt-4 text-5xl font-[650] tracking-[-0.045em] sm:text-[3.5rem]">
                   {p.name}
                 </h3>
                 <p className="mt-4 text-xl leading-snug text-ink-soft">{p.line}</p>
@@ -68,7 +68,7 @@ export function Projects({ lang }: { lang: Lang }) {
                 <ul className="mt-6 space-y-2.5">
                   {p.results.map((r) => (
                     <li key={r} className="flex items-start gap-3 text-[1.025rem] font-medium">
-                      <span aria-hidden className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[linear-gradient(135deg,#95f9e3,#49d49d)] text-[0.65rem] font-bold text-[#10201a]">
+                      <span aria-hidden className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-ink text-[0.65rem] font-bold text-bg">
                         ✓
                       </span>
                       {r}
@@ -89,8 +89,8 @@ export function Projects({ lang }: { lang: Lang }) {
                   </a>
                 </div>
               </div>
-              <div className={`relative m-2 rounded-[1.15rem] p-4 sm:p-6 ${PROJECT_TINT[p.slug]} ${i % 2 ? "lg:order-1" : ""}`}>
-                <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-soft">{d.demo}</p>
+              <div className={`relative m-2 rounded-[18px] p-4 sm:p-6 ${PROJECT_TINT[p.slug]} ${i % 2 ? "lg:order-1" : ""}`}>
+                <p className="kicker mb-3">{d.demo}</p>
                 <div className="min-h-[19rem]">
                   <LazyMount>
                     <ProjectDemo slug={p.slug} lang={lang} />

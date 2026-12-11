@@ -4,7 +4,7 @@ import { getDict } from "@/lib/site";
 export function Faq({ lang }: { lang: Lang }) {
   const d = getDict(lang).faq;
   return (
-    <section className="cv py-20 md:py-28" aria-labelledby="faq-title">
+    <section className="cv border-t border-line py-24 md:py-32" aria-labelledby="faq-title">
       <div className="container-x grid gap-10 lg:grid-cols-[0.9fr_1.4fr] lg:gap-16">
         <div data-reveal>
           <p className="kicker">{d.kicker}</p>
@@ -16,10 +16,10 @@ export function Faq({ lang }: { lang: Lang }) {
           {d.items.map((f, i) => (
             <details key={f.q} className="faq group" open={i === 0}>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-lg font-medium sm:text-xl [&::-webkit-details-marker]:hidden">
-                <span className="tracking-tight">{f.q}</span>
+                <span className="tracking-[-0.02em]">{f.q}</span>
                 <span
                   aria-hidden
-                  className="relative flex h-10 w-10 flex-none items-center justify-center rounded-full border border-line-strong transition-colors duration-300 group-open:border-transparent group-open:bg-[linear-gradient(135deg,#95f9e3,#49d49d)] group-open:text-[#10201a]"
+                  className="relative flex h-10 w-10 flex-none items-center justify-center rounded-full border border-line-strong transition-colors duration-300 group-open:border-transparent group-open:bg-ink group-open:text-bg"
                 >
                   <span className="absolute h-0.5 w-4 bg-current" />
                   <span className="absolute h-4 w-0.5 bg-current transition-transform duration-300 group-open:rotate-90 group-open:scale-0" />

@@ -14,18 +14,16 @@ export function About({ lang }: { lang: Lang }) {
       <JsonLd lang={lang} />
 
       {/* Bio */}
-      <section className="relative isolate overflow-hidden pb-16 pt-28 md:pb-24 md:pt-36" aria-labelledby="about-title">
-        <div aria-hidden className="bg-grid absolute inset-0 -z-10" />
-        <div aria-hidden className="glow-a drift absolute -right-40 -top-48 -z-10 h-[38rem] w-[38rem] rounded-full" />
+      <section className="pb-16 pt-28 md:pb-24 md:pt-40" aria-labelledby="about-title">
         <div className="container-x grid items-center gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
           <div>
             <p className="kicker">{d.kicker}</p>
-            <h1 id="about-title" className="mt-5 text-[clamp(2.5rem,7.5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
+            <h1 id="about-title" className="mt-5 text-[clamp(2.75rem,1.4rem+4.4vw,5rem)] font-[650] leading-[1.04] tracking-[-0.045em]">
               {d.title}
             </h1>
             <div className="mt-7 max-w-2xl space-y-4">
               {d.intro.map((p, i) => (
-                <p key={i} className={i === 0 ? "text-xl leading-relaxed text-ink md:text-[1.375rem]" : "lead"}>
+                <p key={i} className={i === 0 ? "text-xl leading-[1.45] tracking-[-0.015em] text-ink md:text-[1.375rem]" : "lead"}>
                   {p}
                 </p>
               ))}
@@ -33,8 +31,8 @@ export function About({ lang }: { lang: Lang }) {
           </div>
 
           <div className="mx-auto w-full max-w-[22rem] lg:mr-0 lg:max-w-[25rem]">
-            <div className="ring-brand rounded-[2rem] bg-paper p-1.5 shadow-[0_30px_80px_-30px_rgba(73,212,157,0.5)]">
-              <div className="aspect-square overflow-hidden rounded-[1.6rem] bg-sand">
+            <div className="rounded-[32px] border border-line bg-paper p-1.5">
+              <div className="aspect-square overflow-hidden rounded-[26px] bg-sand">
                 <picture>
                   <source type="image/avif" srcSet="/img/nacho-320.avif 320w, /img/nacho-400.avif 400w" sizes="(min-width: 1024px) 400px, 320px" />
                   <source type="image/webp" srcSet="/img/nacho-320.webp 320w, /img/nacho-400.webp 400w" sizes="(min-width: 1024px) 400px, 320px" />
@@ -55,7 +53,7 @@ export function About({ lang }: { lang: Lang }) {
       </section>
 
       {/* Recorrido profesional */}
-      <section id="trayectoria" className="border-t border-line bg-sand/40 py-20 md:py-28" aria-labelledby="path-title">
+      <section id="trayectoria" className="border-t border-line bg-sand py-24 md:py-32" aria-labelledby="path-title">
         <div className="container-x">
           <div className="grid gap-6 md:grid-cols-[1.2fr_1fr] md:items-end">
             <div data-reveal>
@@ -77,7 +75,7 @@ export function About({ lang }: { lang: Lang }) {
       </section>
 
       {/* Herramientas */}
-      <section className="cv border-t border-line py-20 md:py-28" aria-labelledby="skills-title">
+      <section className="cv border-t border-line py-24 md:py-32" aria-labelledby="skills-title">
         <div className="container-x">
           <div data-reveal>
             <p className="kicker">{d.skills.kicker}</p>
@@ -88,11 +86,11 @@ export function About({ lang }: { lang: Lang }) {
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {d.skills.groups.map((g, i) => (
               <div key={g.title} data-reveal style={{ ["--d" as string]: i }} className="card p-6">
-                <span aria-hidden className="block h-1.5 w-10 rounded-full" style={{ background: ["#95f9e3", "#69ebd0", "#49d49d", "#558564"][i] }} />
-                <h3 className="mt-5 text-xl font-semibold">{g.title}</h3>
+                <span className="mono block text-sm text-ink-mute">0{i + 1}</span>
+                <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em]">{g.title}</h3>
                 <ul className="mt-4 flex flex-wrap gap-1.5">
                   {g.items.map((it) => (
-                    <li key={it} className="chip !bg-sand">
+                    <li key={it} className="chip">
                       {it}
                     </li>
                   ))}

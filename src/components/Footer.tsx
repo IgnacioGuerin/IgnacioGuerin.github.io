@@ -6,7 +6,7 @@ export function Footer({ lang }: { lang: Lang }) {
   const d = getDict(lang);
   const home = homePath(lang);
   return (
-    <footer className="border-t border-line bg-paper">
+    <footer className="border-t border-line">
       <div className="container-x grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:py-16">
         <div>
           <a href={home} aria-label={d.nav.home}>
@@ -15,7 +15,7 @@ export function Footer({ lang }: { lang: Lang }) {
           <p className="mt-4 max-w-sm text-ink-soft">{d.footer.tagline}</p>
         </div>
         <nav aria-label={d.footer.navTitle}>
-          <h2 className="mb-4 text-sm font-semibold tracking-normal text-ink-mute">{d.footer.navTitle}</h2>
+          <h2 className="kicker mb-4">{d.footer.navTitle}</h2>
           <ul className="space-y-2.5">
             {d.nav.links.map((l) => (
               <li key={l.href}>
@@ -27,7 +27,7 @@ export function Footer({ lang }: { lang: Lang }) {
           </ul>
         </nav>
         <div>
-          <h2 className="mb-4 text-sm font-semibold tracking-normal text-ink-mute">{d.footer.contactTitle}</h2>
+          <h2 className="kicker mb-4">{d.footer.contactTitle}</h2>
           <ul className="space-y-2.5">
             <li>
               <a className="link-u" href={`${home}#contacto`}>
@@ -49,7 +49,7 @@ export function Footer({ lang }: { lang: Lang }) {
       </div>
       <div className="border-t border-line">
         <div className="container-x flex flex-col gap-2 py-6 text-sm text-ink-mute sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Nacho Guerin. {d.footer.rights}</p>
+          <p>© <span className="mono">2026</span> Nacho Guerin. {d.footer.rights}</p>
           <p>{d.footer.built}</p>
         </div>
       </div>

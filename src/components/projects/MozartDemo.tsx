@@ -52,28 +52,28 @@ export function MozartDemo({ d, lang }: { d: Dict["projects"]["demos"]["mozart"]
       {/* Chat */}
       <div className="flex flex-col rounded-2xl border border-line bg-sand p-3">
         <div className="flex items-center gap-2 border-b border-line pb-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[linear-gradient(135deg,#95f9e3,#49d49d)] text-xs font-black text-[#10201a]">M</span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink text-xs font-bold text-bg">M</span>
           <span className="text-sm font-bold">{d.chatTitle}</span>
         </div>
         <div className="flex flex-1 flex-col gap-2 pt-3 text-[0.8rem]">
-          <div className="self-end rounded-2xl rounded-br-sm bg-mint px-3 py-2 font-medium shadow-sm">
+          <div className="self-end rounded-2xl rounded-br-sm bg-ink px-3 py-2 font-medium text-bg">
             <span className={step === 0 && !reduce ? "caret" : ""}>{d.message.slice(0, typed)}</span>
           </div>
-          <div className={`self-start rounded-2xl rounded-bl-sm border border-line bg-paper px-3 py-2 font-mono text-[0.72rem] leading-relaxed shadow-sm ${show(1)}`}>
+          <div className={`self-start rounded-2xl rounded-bl-sm border border-line bg-paper px-3 py-2 font-mono text-[0.72rem] leading-relaxed ${show(1)}`}>
             <p className="mb-1 font-sans text-[0.7rem] font-bold text-ink-mute">{d.parsed}</p>
             <p>
               {"{ "}
-              <span className="text-violet">{kType}</span>: <span className="text-warn-ink">&quot;{d.typeValue}&quot;</span>,
+              <span className="text-ink-mute">{kType}</span>: <span className="text-ink">&quot;{d.typeValue}&quot;</span>,
             </p>
             <p className="pl-3">
-              <span className="text-violet">{kCur}</span>: <span className="text-warn-ink">&quot;USD&quot;</span>,{" "}
-              <span className="text-violet">{kAmt}</span>: <span className="text-accent-ink">{AMOUNT}</span>,
+              <span className="text-ink-mute">{kCur}</span>: <span className="text-ink">&quot;USD&quot;</span>,{" "}
+              <span className="text-ink-mute">{kAmt}</span>: <span className="text-accent">{AMOUNT}</span>,
             </p>
             <p className="pl-3">
-              <span className="text-violet">{kRate}</span>: <span className="text-accent-ink">{RATE}</span> {"}"}
+              <span className="text-ink-mute">{kRate}</span>: <span className="text-accent">{RATE}</span> {"}"}
             </p>
             <div className="mt-2 flex gap-1.5 font-sans">
-              <span className={`rounded-full px-2.5 py-1 text-[0.7rem] font-bold transition-colors duration-300 ${step >= 2 ? "bg-ok text-bg" : "bg-paper"}`}>
+              <span className={`rounded-full px-2.5 py-1 text-[0.7rem] font-bold transition-colors duration-300 ${step >= 2 ? "bg-accent text-on-accent" : "bg-paper"}`}>
                 ✓ {d.confirm}
               </span>
               <span className="rounded-full bg-paper px-2.5 py-1 text-[0.7rem] font-bold text-ink-mute">{d.cancel}</span>
@@ -85,31 +85,31 @@ export function MozartDemo({ d, lang }: { d: Dict["projects"]["demos"]["mozart"]
       {/* Libro + saldos */}
       <div className="flex flex-col gap-3">
         <div className="rounded-2xl border border-line bg-paper p-3">
-          <p className="text-xs font-bold uppercase tracking-wider text-ink-mute">{d.ledger}</p>
+          <p className="kicker">{d.ledger}</p>
           <div className="mt-2 space-y-1.5 text-[0.78rem]">
-            <div className="flex justify-between rounded-lg bg-sand/70 px-2 py-1.5 text-ink-soft">
+            <div className="flex justify-between rounded-lg bg-sand px-2 py-1.5 text-ink-soft">
               <span>···</span>
               <span>···</span>
             </div>
-            <div className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-lg bg-mint px-2 py-1.5 font-semibold ${show(3)}`}>
+            <div className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-lg bg-accent-subtle px-2 py-1.5 font-semibold ${show(3)}`}>
               <span className="whitespace-nowrap">
                 {d.opBuy} · {AMOUNT} USD
               </span>
               <span className="whitespace-nowrap tabular-nums">× {nf.format(RATE)}</span>
-              <span className="rounded-full bg-ok px-2 text-[0.65rem] text-bg">{d.recorded}</span>
+              <span className="rounded-full bg-ink px-2 text-[0.65rem] text-bg">{d.recorded}</span>
             </div>
           </div>
         </div>
-        <div className="flex-1 rounded-2xl border border-line bg-navy p-3 text-cream">
-          <p className="text-xs font-bold uppercase tracking-wider text-cream/70">{d.balances}</p>
+        <div className="flex-1 rounded-2xl border border-line bg-night p-3 text-on-night">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-on-night-muted">{d.balances}</p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {[
-              { label: d.boxUsd, delta: `+${nf.format(AMOUNT)}`, color: "text-aquamarine" },
-              { label: d.boxArs, delta: `−${nf.format(AMOUNT * RATE)}`, color: "text-[#f3a58c]" },
+              { label: d.boxUsd, delta: `+${nf.format(AMOUNT)}`, color: "text-alba-5" },
+              { label: d.boxArs, delta: `−${nf.format(AMOUNT * RATE)}`, color: "text-on-night" },
             ].map((b) => (
-              <div key={b.label} className="rounded-xl bg-cream/10 p-2.5">
-                <p className="text-[0.7rem] text-cream/75">{b.label}</p>
-                <p className={`mt-1 text-lg font-semibold tabular-nums transition-all duration-500 ${step >= 4 ? b.color : "text-cream/40"}`}>
+              <div key={b.label} className="rounded-xl bg-on-night/10 p-2.5">
+                <p className="text-[0.7rem] text-on-night-muted">{b.label}</p>
+                <p className={`mono mt-1 text-lg font-medium transition-all duration-500 ${step >= 4 ? b.color : "text-on-night-muted"}`}>
                   {step >= 4 ? b.delta : "—"}
                 </p>
               </div>
@@ -119,7 +119,7 @@ export function MozartDemo({ d, lang }: { d: Dict["projects"]["demos"]["mozart"]
             {[30, 45, 38, 52, 48, 60, 56, 72].map((h, i) => (
               <span
                 key={i}
-                className="flex-1 rounded-t bg-emerald transition-[height] duration-700"
+                className={`flex-1 rounded-t transition-[height] duration-700 ${step >= 4 && i === 7 ? "bg-alba-5" : "bg-on-night/25"}`}
                 style={{ height: `${step >= 4 && i === 7 ? 100 : h}%`, transitionDelay: `${i * 40}ms` }}
               />
             ))}

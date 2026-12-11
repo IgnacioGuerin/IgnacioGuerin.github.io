@@ -41,21 +41,21 @@ export function ServiceCard({ item, index, labels }: { item: Item; index: number
     <article ref={ref} data-reveal style={{ ["--d" as string]: index % 2 }} className="card flex flex-col overflow-hidden">
       <div className="flex items-start justify-between gap-4 p-6 pb-0 md:p-8 md:pb-0">
         <div>
-          <p className="text-sm font-semibold text-accent-ink">0{index + 1}</p>
-          <h3 className="mt-1 text-3xl font-semibold md:text-[2.125rem]">{item.title}</h3>
+          <p className="mono text-sm text-ink-mute">0{index + 1}</p>
+          <h3 className="mt-1 text-3xl font-semibold tracking-[-0.03em] md:text-[2.125rem]">{item.title}</h3>
           <p className="mt-2 text-lg text-ink-soft">{item.line}</p>
         </div>
       </div>
 
       <div
-        className={`relative mx-6 mt-6 aspect-[16/9] overflow-hidden rounded-2xl border border-line p-4 transition-colors duration-700 md:mx-8 ${
-          ordered ? "bg-mint" : "bg-sun"
+        className={`relative mx-6 mt-6 aspect-[16/9] overflow-hidden rounded-[14px] border bg-sand p-4 transition-colors duration-700 md:mx-8 ${
+          ordered ? "border-line" : "border-dashed border-line-strong"
         }`}
       >
         <ServiceVisual id={item.id} ordered={ordered} />
         <span
           className={`absolute left-3 top-3 rounded-full border border-line px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider transition-colors duration-500 ${
-            ordered ? "border-transparent bg-ok text-bg" : "bg-paper text-ink"
+            ordered ? "border-transparent bg-ink text-bg" : "border-transparent bg-alba-2 text-on-alba-2"
           }`}
           aria-hidden
         >
@@ -72,7 +72,7 @@ export function ServiceCard({ item, index, labels }: { item: Item; index: number
               aria-pressed={ordered === v}
               onClick={() => set(v)}
               className={`min-h-10 rounded-full px-5 text-sm font-semibold transition-colors duration-300 ${
-                ordered === v ? (v ? "bg-ink text-bg" : "bg-paper text-ink shadow-sm") : "text-ink-soft hover:text-ink"
+                ordered === v ? (v ? "bg-ink text-bg" : "bg-paper text-ink") : "text-ink-soft hover:text-ink"
               }`}
             >
               {v ? labels.after : labels.before}
@@ -88,7 +88,7 @@ export function ServiceCard({ item, index, labels }: { item: Item; index: number
                 <li key={p} className="flex items-start gap-3 text-[1.025rem]">
                   <span
                     aria-hidden
-                    className={`mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full text-[0.7rem] font-black text-bg ${v ? "bg-ok" : "bg-warn-ink"}`}
+                    className={`mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full text-[0.7rem] font-bold text-bg ${v ? "bg-ink" : "bg-danger"}`}
                   >
                     {v ? "✓" : "✕"}
                   </span>
@@ -101,7 +101,7 @@ export function ServiceCard({ item, index, labels }: { item: Item; index: number
 
         <ul className="mt-auto flex flex-wrap gap-2 pt-6" aria-label="Stack">
           {item.tools.map((t) => (
-            <li key={t} className="chip !bg-sand">
+            <li key={t} className="chip">
               {t}
             </li>
           ))}
