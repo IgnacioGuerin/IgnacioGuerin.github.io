@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Lang } from "@/content/types";
-import { sans } from "@/lib/fonts";
+import { mono, sans } from "@/lib/fonts";
 import { getDict } from "@/lib/site";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
@@ -15,7 +15,7 @@ export const bootScript = `(function(){var d=document.documentElement;try{var t=
 export function RootShell({ lang, children }: { lang: Lang; children: ReactNode }) {
   const d = getDict(lang);
   return (
-    <html lang={lang} className={sans.variable} suppressHydrationWarning>
+    <html lang={lang} className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>

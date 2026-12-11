@@ -1,11 +1,16 @@
-import { Google_Sans_Flex } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 
-// Una sola familia variable (eje de peso) para títulos y texto: menos bytes y un tono más sobrio.
-export const sans = Google_Sans_Flex({
+// Sistema "Lacre y alba" (DESIGN.md): Inter carga la voz y la interfaz; JetBrains Mono, los datos.
+// next/font las sirve desde el propio sitio (sin pedidos a Google en tiempo de ejecución).
+export const sans = Inter({
   subsets: ["latin"],
-  weight: "variable",
-  variable: "--font-gsans",
+  axes: ["opsz"],
+  variable: "--font-inter",
   display: "swap",
-  adjustFontFallback: false,
-  fallback: ["system-ui", "Segoe UI", "Arial", "sans-serif"],
+});
+
+export const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jbmono",
+  display: "swap",
 });

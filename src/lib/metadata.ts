@@ -4,8 +4,8 @@ import { SITE_URL, getDict } from "./site";
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f8f6" },
-    { media: "(prefers-color-scheme: dark)", color: "#121010" },
+    { media: "(prefers-color-scheme: light)", color: "#fcf9f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0707" },
   ],
   width: "device-width",
   initialScale: 1,
