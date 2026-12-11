@@ -42,37 +42,32 @@ for (const size of [320, 400]) {
 
 // Imagen para compartir (Open Graph), una por idioma.
 const og = {
-  es: { title: "Datos, automatización<br/>y web para tu negocio.", tag: "Desarrollo web · Martech · Datos · Automatización con IA" },
-  en: { title: "Data, automation<br/>and web for your business.", tag: "Web development · Martech · Data · AI automation" },
+  es: { title: "Menos carga manual.<br/>Más negocio.", tag: "Datos · Automatización · IA aplicada · Web" },
+  en: { title: "Less manual work.<br/>More business.", tag: "Data · Automation · Applied AI · Web" },
 };
 const photo = await grade(sharp(src).resize(400, 400)).png().toBuffer();
+// El asterisco de ocho rayos (design/logo-mark.svg).
+const MARK = [0, 45, 90, 135, 180, 225, 270, 315]
+  .map((a) => `<polygon points="49.1,50 50.9,50 54.8,3 45.2,3" transform="rotate(${a} 50 50)"/>`)
+  .join("");
 for (const [lang, t] of Object.entries(og)) {
   const lines = t.title.split("<br/>");
+  // Sistema "Lacre y alba" (DESIGN.md): papel, tinta, el asterisco y un único acento (lacre) en el botón.
   const svg = `
   <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-    <defs>
-      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#95F9E3"/><stop offset="0.5" stop-color="#49D49D"/><stop offset="1" stop-color="#558564"/>
-      </linearGradient>
-      <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-        <stop offset="0" stop-color="#49D49D" stop-opacity="0.35"/><stop offset="1" stop-color="#49D49D" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <rect width="1200" height="630" fill="#121010"/>
-    <circle cx="980" cy="330" r="420" fill="url(#glow)"/>
-    <circle cx="80" cy="0" r="300" fill="url(#glow)" opacity="0.6"/>
-    <rect x="60" y="58" width="32" height="32" rx="10" fill="url(#g)"/>
-    <text x="106" y="83" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" fill="#F4F1EE">Nacho Guerin</text>
+    <rect width="1200" height="630" fill="#FCF9F7"/>
+    <g transform="translate(60 58) scale(0.32)" fill="#191211">${MARK}</g>
+    <text x="106" y="83" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="-0.9" fill="#191211">Nacho Guerin</text>
     ${lines
       .map(
         (l, i) =>
-          `<text x="60" y="${240 + i * 70}" font-family="Segoe UI Semibold, Segoe UI, Arial, sans-serif" font-size="58" font-weight="600" fill="${i === lines.length - 1 ? "#69EBD0" : "#F4F1EE"}">${l}</text>`,
+          `<text x="60" y="${240 + i * 70}" font-family="Inter, Segoe UI Semibold, Segoe UI, Arial, sans-serif" font-size="60" font-weight="650" letter-spacing="-2.6" fill="#191211">${l}</text>`,
       )
       .join("")}
-    <text x="60" y="${250 + lines.length * 70}" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#D4CDC9">${t.tag}</text>
-    <rect x="60" y="500" width="200" height="64" rx="32" fill="url(#g)"/>
-    <text x="160" y="541" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#10201A">${lang === "es" ? "Hablemos" : "Let’s talk"}</text>
-    <rect x="804" y="194" width="344" height="384" rx="34" fill="url(#g)"/>
+    <text x="60" y="${250 + lines.length * 70}" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" fill="#4B4341">${t.tag}</text>
+    <rect x="60" y="500" width="240" height="64" rx="32" fill="#780116"/>
+    <text x="180" y="541" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="25" font-weight="600" fill="#FCF9F7">${lang === "es" ? "Contame tu caso" : "Tell me your case"}</text>
+    <rect x="804.5" y="194.5" width="343" height="383" rx="34" fill="#FFFEFD" stroke="rgba(25,18,17,0.10)"/>
   </svg>`;
   const mask = Buffer.from(`<svg width="336" height="376"><rect width="336" height="376" rx="30" fill="#fff"/></svg>`);
   const face = await sharp(photo).resize(376, 376).extract({ left: 20, top: 0, width: 336, height: 376 }).composite([{ input: mask, blend: "dest-in" }]).png().toBuffer();
