@@ -18,9 +18,11 @@ Contras asumidos: Next.js manda más JavaScript base que Astro (~250 KB sin comp
 src/app/
 ├── (es)/layout.tsx              → <html lang="es">
 ├── (es)/page.tsx                → /
+├── (es)/sobre-mi/               → /sobre-mi/
 ├── (es)/proyectos/[slug]/       → /proyectos/mozart/ …
 ├── (en)/layout.tsx              → <html lang="en">
 ├── (en)/en/page.tsx             → /en/
+├── (en)/en/about/               → /en/about/
 ├── (en)/en/projects/[slug]/     → /en/projects/mozart/ …
 ├── global-not-found.tsx         → 404.html bilingüe
 ├── sitemap.ts · robots.ts
@@ -30,7 +32,8 @@ src/app/
 - Un **layout raíz por idioma** (route groups) para que cada página tenga el `lang` correcto en `<html>` sin JavaScript.
 - `trailingSlash: true`: cada ruta se exporta como `carpeta/index.html`, que es lo que GitHub Pages sirve sin configuración.
 - **hreflang** (`es`, `en`, `x-default`), canonical, Open Graph y Twitter por página en `src/lib/metadata.ts`.
-- El selector de idioma traduce la ruta actual (home ↔ home, caso ↔ caso).
+- El selector de idioma traduce la ruta actual (home ↔ home, Sobre mí ↔ About, caso ↔ caso).
+- **Home** = solo lo profesional (servicios, proyectos, impacto, proceso). **Sobre mí** = bio, trayectoria y herramientas.
 
 ## Contenido
 
@@ -44,35 +47,42 @@ Por defecto todo es componente de servidor (HTML estático). Islas cliente:
 | Isla | Por qué es cliente |
 |---|---|
 | `Nav` | menú mobile, estado al scrollear, selector de idioma |
+| `ThemeToggle` | interruptor claro/oscuro (guarda la elección; sin elección, sigue al sistema) |
 | `ServiceCard` | toggle Antes/Después y paso automático al entrar en pantalla |
-| `story/Timeline` | geometría de la línea, ScrollTrigger y HUD de año/km. Los hitos (`MilestoneItem`) se renderizan en el servidor y llegan como `children` |
+| `story/Timeline` | medición de los marcadores, ScrollTrigger y contador de año. Los hitos (`MilestoneItem`) se renderizan en el servidor y llegan como `children` |
 | `projects/*Demo` | demos animadas (Mozart, Argos, Iron Horse) e interactiva (tool·flip) |
 | `Counter` | contador animado de los números |
 | `ContactLinks` | arma email y WhatsApp recién al hacer clic |
 | `Reveal`, `SmoothScroll` | entradas suaves y Lenis |
 
-## Línea de tiempo
+## Tema claro / oscuro
+
+- Colores como variables CSS (`--bg`, `--surface`, `--fg`, `--accent-ink`…) mapeadas a utilidades de Tailwind con `@theme inline`. Cambian según `data-theme` en `<html>`.
+- Un script en `<head>` (antes del primer pintado) pone `data-theme` según la elección guardada en `localStorage` o, si no hay, según `prefers-color-scheme`. Así no hay parpadeo.
+- Sin JavaScript manda `prefers-color-scheme` por CSS.
+- Las secciones Impacto y Contacto son oscuras en los dos temas (`.on-dark`), igual que las "pantallas" de las demos.
+
+## Línea de tiempo (Sobre mí)
 
 1. Cuando la sección está a 800 px de la pantalla, se mide el centro de cada marcador (`[data-marker]`).
-2. Se arma un camino SVG con curvas en S que pasa por todos los marcadores. La tabla largo → (x, y) se calcula **en JS** con la fórmula de Bézier. (La primera versión usaba `getPointAtLength` en loop: O(n²), 3,9 s de CPU en mobile. Ver `qa-log.md`.)
-3. ScrollTrigger (cargado con `import()` dinámico) mapea el scroll a una altura `y` sobre la pista. Con la tabla se obtiene el largo exacto y se ajusta `stroke-dashoffset`: la punta de la línea sigue siempre la altura del 62 % del viewport.
-4. El hito activo actualiza el HUD fijo (año y km de carrera, con tween de GSAP), marca los hitos recorridos con `.is-on` y dispara las ilustraciones (mapa de The Speed Project, altimetría del Lanín).
-5. El tramo después de "Estás acá" es punteado y aparece al llegar al presente.
+2. Se dibuja una línea vertical que pasa por todos los marcadores. ScrollTrigger (cargado con `import()` dinámico) mapea el scroll a una altura y ajusta `stroke-dashoffset`: la punta sigue la altura del 62 % del viewport.
+3. El hito activo actualiza el contador fijo de año y marca los hitos recorridos con `.is-on`.
+4. Después de "Hoy", un tramo punteado indica que el recorrido sigue.
 
-Sin JavaScript se ve una línea recta de respaldo y todos los hitos completos. Con `prefers-reduced-motion`, la línea aparece dibujada entera y no hay tweens.
+Sin JavaScript se ve una línea de respaldo y todos los hitos completos. Con `prefers-reduced-motion`, la línea aparece dibujada entera.
 
 ## Rendimiento
 
 - GSAP y ScrollTrigger se cargan solo cuando la línea de tiempo se acerca a la pantalla. Lenis, con la primera interacción.
 - `content-visibility: auto` en las secciones de abajo que no usan `sticky` ni mediciones.
 - Las demos muestran su estado final hasta que entran en pantalla, y se pausan al salir.
-- Fuentes autoalojadas con `next/font` (`display: swap`), foto en AVIF/WebP con `fetchpriority="high"`.
+- Una sola fuente variable (Google Sans Flex) autoalojada con `next/font` (`display: swap`), foto en AVIF/WebP con `fetchpriority="high"`.
 - Resultado en GitHub Pages (Lighthouse mobile): ver `qa-log.md`.
 
 ## Accesibilidad
 
 - Navegación por teclado, `:focus-visible` visible, enlace "Saltar al contenido".
-- Contraste AA verificado con Lighthouse (los acentos naranja y verde tienen variantes oscuras para texto).
+- Contraste AA verificado con Lighthouse en los dos temas. Los verdes claros de la paleta son de relleno; para texto sobre claro se usa `--accent-ink` (#2F6A48).
 - FAQ con `<details>`/`<summary>` nativos. Toggle de servicios con `aria-pressed`. Ilustraciones decorativas con `aria-hidden`, informativas con `role="img"` y `aria-label`.
 - `prefers-reduced-motion`: se cortan las animaciones en CSS y en JS.
 

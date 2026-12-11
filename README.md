@@ -3,7 +3,9 @@
 Sitio personal de Nacho Guerin: freelance en desarrollo web, martech, datos y automatización con IA para pymes y negocios tradicionales.
 
 - **Publicado:** https://ignacioguerin.github.io/ (ES) · https://ignacioguerin.github.io/en/ (EN)
+- **Páginas:** home profesional (`/`, `/en/`), Sobre mí (`/sobre-mi/`, `/en/about/`) y un caso de estudio por proyecto
 - **Stack:** Next.js 16 (export estático) · TypeScript estricto · Tailwind CSS 4 · GSAP + ScrollTrigger · Lenis
+- **Tema:** claro y oscuro (sigue al sistema; interruptor en el nav)
 - **Deploy:** GitHub Actions → GitHub Pages en cada push a `main`
 
 ## Correrlo en local
@@ -26,19 +28,23 @@ Todo el texto vive en dos archivos, uno por idioma:
 
 | Archivo | Ruta del sitio |
 |---|---|
-| `src/content/es.ts` | `/` y `/proyectos/<slug>/` |
-| `src/content/en.ts` | `/en/` y `/en/projects/<slug>/` |
+| `src/content/es.ts` | `/`, `/sobre-mi/` y `/proyectos/<slug>/` |
+| `src/content/en.ts` | `/en/`, `/en/about/` y `/en/projects/<slug>/` |
 
 Los dos cumplen el tipo `Dict` de `src/content/types.ts`: si agregás un campo en uno y no en el otro, TypeScript no compila. Así se mantiene la paridad ES/EN.
 
 Qué se edita dónde:
 
-- **Hitos de la línea de tiempo:** `story.milestones`. Cada hito tiene `date` (texto visible), `year` (para el contador fijo), `kind` (color), `value` (valor asociado), `km` opcional (suma al contador de km de carrera) y `special` (`tsp`, `here`, `goals`).
+- **Sobre mí:** `about` (bio, ficha y herramientas). Los hitos de la línea de tiempo están en `about.timeline.milestones`: cada uno tiene `date` (texto visible), `year` (contador fijo), `kind` (`trabajo`, `estudio`, `proyecto` o `presente`), `link` opcional a un caso y `special: "here"` para el hito de hoy.
 - **Proyectos:** `projects.items` (tarjeta, caso de estudio y textos de las demos en `projects.demos`).
-- **Números:** `numbers.items`. Solo números de proyectos propios y de la vida, nunca de clientes de la agencia.
+- **Impacto:** `impact.items` (métricas) e `impact.hours` (comparación de horas hombre, con la estimación explicada en `note`). Solo números de proyectos propios, nunca de clientes de la agencia.
 - **FAQ, proceso, servicios, contacto:** cada uno en su bloque.
 
-Lo que espera un dato de Nacho está marcado con `TODO(nacho)` en el código y listado en [`PENDIENTES.md`](PENDIENTES.md).
+Lo que espera un dato de Nacho o es una estimación está listado en [`PENDIENTES.md`](PENDIENTES.md).
+
+### Colores y tema
+
+Los colores viven en `src/app/globals.css` como variables por tema (`--bg`, `--surface`, `--fg`, `--accent-ink`…). Para cambiar la paleta, editá los dos bloques (claro y oscuro). Detalle en [`docs/design.md`](docs/design.md).
 
 ### Contacto
 
@@ -59,12 +65,12 @@ npm run images
 ```bash
 npm run lint              # TypeScript estricto
 npm run check:sensitive   # sin nombres de clientes, números internos ni contacto en texto plano
-npm run shots             # capturas Playwright: desktop 1440 y mobile 390, ES y EN → docs/screenshots/
+npm run shots             # capturas Playwright: desktop 1440 y mobile 390, ES y EN, claro y oscuro → docs/screenshots/
 node scripts/lighthouse.mjs [url...]   # Lighthouse mobile (por defecto, el sitio local)
 node scripts/check-anchors.mjs [base]  # las anclas del nav aterrizan exactas (desktop y mobile)
 ```
 
-`npm run shots` necesita el sitio corriendo (`npm start`). Acepta `--base=https://ignacioguerin.github.io` para revisar lo publicado y `--only=es-mobile,en-desktop` para una parte.
+`npm run shots` necesita el sitio corriendo (`npm start`). Acepta `--base=https://ignacioguerin.github.io` para revisar lo publicado y `--only=es-mobile-dark,en-desktop-light` para una parte.
 
 El chequeo de datos sensibles corre también en CI: si falla, no se publica. La lista negra está guardada como hashes para no publicar los nombres en el propio repo.
 

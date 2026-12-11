@@ -65,3 +65,29 @@ Resultado: 4 combinaciones sin desbordes ni errores de consola.
 | casos de estudio (muestra) | 94–97 | 100 | 100 | 100 |
 
   LCP 1,7–2,4 s, CLS 0. La corrida de 89 es variancia de la máquina que corre Lighthouse (TBT 390 ms contra 170–270 en las otras); la mediana queda en 94–95.
+
+## Pasada 5 · rediseño profesional · local · 2026-12-11
+
+Cambios:
+- **Home:** solo lo profesional, con títulos directos.
+- **Sobre mí:** página nueva con la línea de tiempo profesional.
+- **Impacto:** horas hombre a mano vs. automatizado.
+- **Diseño:** paleta nueva y modo oscuro.
+
+Capturas: 1440 y 390 px, ES y EN, claro y oscuro (8 combinaciones), con home, Sobre mí (línea en inicio, mitad y fin), caso, menú y 404.
+
+| Encontrado | Corrección |
+|---|---|
+| Mozart (demo): la fila del libro se partía en 4 líneas con la fuente nueva, más ancha | Fila con `flex-wrap` y piezas que no se cortan |
+| tool·flip (demo): "US$ 119.430" partido en dos líneas | Columna de resultados más ancha y valores sin corte |
+| Sobre mí, mobile: el contador fijo de año era translúcido y se leía el texto de atrás | Fondo sólido con sombra |
+| Sobre mí: la foto (original de 400 px) se estiraba a ~450 px y se veía blanda | Máximo 400 px en pantalla |
+| Sobre mí: "In parallel" partido en dos líneas en la ficha | Rótulos sin corte |
+| Proceso: "Acompañamiento" tocaba el borde de la tarjeta | Título un punto menor |
+| Ancla "Proyectos" en mobile aterrizaba a 64 px (no 88). Las tarjetas de servicios pasan solas de "Antes" a "Después" y cambiaban de alto después de la corrección | Las dos listas se superponen en la misma celda: alto fijo, sin saltos. Las 8 anclas, a 88 px |
+| Lighthouse Accesibilidad 96 en Sobre mí: hitos no activos con opacidad 0,55 (contraste 2,9:1) y la "N" del logo como texto fuera del nombre accesible | Opacidad 0,82 (≥ 4,5:1) y logo en SVG decorativo → 100 |
+
+Resultado local:
+- **Capturas:** 8 combinaciones sin desbordes, sin errores de consola y con el tema esperado aplicado.
+- **Datos sensibles:** `check:sensitive` limpio.
+- **Lighthouse mobile local:** Performance 92–93, y 100 en Accesibilidad, Best Practices y SEO, en `/`, `/en/`, `/sobre-mi/` y `/en/about/`.

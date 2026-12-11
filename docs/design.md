@@ -1,54 +1,92 @@
 # Diseño
 
-Referencia de estilo: loopreturns.com (home y /lp/covered-through-q5/). Se tomó el **lenguaje visual** (crema cálido, display ultra-bold, bordes de tinta, tarjetas con ilustraciones, stats grandes con superíndices, línea de tiempo por fases con "You are here"). No se copió ningún texto, ilustración, archivo Rive, logo ni fuente: todo es original.
+## Dirección (rediseño de diciembre 2026)
+
+El objetivo es una impronta más profesional, para alguien que tiene un negocio y poco tiempo. Por eso los títulos son directos y la home muestra solo lo profesional; la trayectoria vive en "Sobre mí".
+
+La referencia de estilo fue Google Stitch (Loop). La página pide iniciar sesión con Google, así que no se pudo inspeccionar. Se tomó el lenguaje general de los productos de Google Labs:
+
+- mucho aire;
+- tipografía sans limpia;
+- tarjetas muy redondeadas con bordes finos;
+- grilla de fondo suave;
+- brillos con gradiente;
+- modo oscuro de primera clase.
+
+No se copió ningún texto, imagen ni componente.
 
 ## Tipografía
 
 | Uso | Fuente | Por qué |
 |---|---|---|
-| Display (títulos, números) | **Bricolage Grotesque 800** | Grotesca con carácter: terminaciones cálidas y un poco irregulares que se leen "hechas a mano", como el tono híbrido técnico + humano del brief. A 800 tiene el peso compacto y ultra-bold que pide la referencia (ABC Ginto Ultra, comercial), sin ser una copia. Tiene eje óptico, así que se mantiene firme en tamaños enormes. |
-| Cuerpo | **Inter** | Máxima legibilidad en pantallas chicas, números tabulares (`tabular-nums`) para contadores, fechas y la calculadora. Neutra, deja el protagonismo al display. |
+| Todo (títulos, texto y números) | **Google Sans Flex** (variable) | Una sola familia sobria y legible, la del ecosistema de la referencia. Es variable en peso: títulos a 600–650 con tracking −0,035 / −0,045 em y texto a 400–500. Se autoaloja con `next/font` y es un solo archivo latino. |
 
-Se descartó *Archivo Black* (más mecánica y fría) y *Manrope* (muy redonda al lado de Bricolage). Ambas se sirven autoalojadas con `next/font`.
-
-Escala: títulos de sección `clamp(2.5rem, 7vw, 5.25rem)`, interlineado 0.95 y tracking −0.03em. Cuerpo 16–20 px con `text-wrap: pretty`.
+- **Escala:**
+  - títulos de sección: `clamp(2.125rem, 5.2vw, 3.75rem)`;
+  - hero: hasta 5,25rem;
+  - cuerpo: 16–19 px con `text-wrap: pretty`.
+- **Fallback:** `system-ui`, Segoe UI y Arial.
 
 ## Paleta
 
+Colores de marca (los pasó Nacho):
+
 | Token | Valor | Uso |
 |---|---|---|
-| `cream` | `#F6F2E9` | fondo base |
-| `sand` | `#EEE7DB` | fondos alternos, chips |
-| `paper` | `#FFFCF7` | tarjetas |
-| `ink` | `#201F0F` | texto y bordes (charcoal cálido) |
-| `ink-soft` / `ink-mute` | `#4A4636` / `#6B6656` | texto secundario (AA sobre crema) |
-| `blue` | `#0466E8` | botones, sección Números. Se oscureció apenas el `#0472FF` de la referencia para que el texto blanco pase AA (5,2:1) |
-| `blue-ink` | `#0052C2` | links y texto azul sobre crema |
-| `orange` | `#FF4300` | acento decorativo (línea de tiempo, subrayado, puntos) |
-| `orange-ink` | `#C23300` | naranja con texto blanco encima (AA) |
-| `navy` / `navy-deep` | `#0A285A` / `#071D42` | Historia, contacto |
-| verde | `#0B7A3B` | estados "resuelto" con texto blanco (AA); `#12A150` solo decorativo |
+| `aquamarine` | `#95F9E3` | gradientes, brillos, acentos sobre oscuro |
+| `turquoise` | `#69EBD0` | gradientes, barras |
+| `emerald` | `#49D49D` | botón principal, línea de tiempo, barras |
+| `jungle` | `#558564` | final de gradientes, tipo "Trabajo" en la línea de tiempo |
+| `mocha` | `#433937` | base de los fondos oscuros y del texto secundario en claro |
 
-Cada tipo de hito de la línea de tiempo tiene su color (vida, trabajo, estudio, proyecto, deporte, valores), siempre acompañado de texto, nunca como única señal.
+Los verdes claros **no** se usan como texto chico sobre fondo claro, porque no llegan al contraste AA. Para eso está `--accent-ink`:
+- **Claro:** `#2F6A48` (6,4:1 sobre blanco).
+- **Oscuro:** `#95F9E3`.
 
-## Patrones (referencia → este sitio)
+### Tokens por tema
 
-| Referencia | Acá |
+| Token | Claro | Oscuro |
+|---|---|---|
+| `--bg` | `#F6F8F6` | `#121010` |
+| `--surface` (tarjetas) | `#FFFFFF` | `#1B1817` |
+| `--surface-2` | `#EDF3EF` | `#252120` |
+| `--fg` | `#1D1817` | `#F4F1EE` |
+| `--fg-soft` | `#433937` (mocha) | `#D4CDC9` |
+| `--fg-mute` | `#625855` | `#A89F9B` |
+| `--line` | `#DCE5DF` | `#2F2928` |
+| `--accent-ink` | `#2F6A48` | `#95F9E3` |
+
+Las secciones **Impacto** y **Contacto** son siempre oscuras (mocha casi negro con brillo verde) para dar ritmo a la página en los dos temas.
+
+## Modo oscuro
+
+- **Arranque:** usa el tema del sistema (`prefers-color-scheme`).
+- **Interruptor:** el botón sol/luna del nav cambia el tema y guarda la elección en el navegador.
+- **Sin parpadeo:** un script en `<head>` aplica el tema antes del primer pintado.
+
+## Patrones
+
+| Sección | Patrón |
 |---|---|
-| Hero con titular enorme, 2 botones, cielo | "Menos carga manual. Más negocio." sobre un cielo suave, foto en un arco con sombra dura y un pipeline de herramientas que circula alrededor |
-| Fila de pasos ilustrados | "Cómo ayudo": Captura → Ordena → Automatiza → Mide → Decide, con íconos SVG animados y flechas |
-| "From chaotic to covered" | Servicios con toggle **Antes / Después**: las mismas piezas pasan de desordenadas a ordenadas |
-| Línea de tiempo con fases y "You are here" | La carrera como una carrera de larga distancia: cada hito es un km, HUD con año y km, **"Estás acá"** con pulso y el futuro punteado |
-| Stats con superíndices | Números con `~`, `<`, `+`, `ms`, `km` en amarillo |
-| FAQ en acordeón, footer en columnas | Igual, con `<details>` nativo |
+| Hero | Titular con la segunda línea en gradiente, badge "Disponible", foto en tarjeta con borde de gradiente y herramientas que flotan unidas por un circuito animado |
+| Así ordeno los datos | 5 tarjetas con íconos SVG animados |
+| Qué puedo hacer | Tarjetas con toggle **Antes / Después**: las piezas pasan de desordenadas a ordenadas |
+| Mis proyectos | Tarjeta con texto + panel de demo animada (o interactiva en tool·flip) |
+| Impacto | 4 métricas con contador y un bloque de **horas hombre** con barras a mano vs. automatizado |
+| Proceso, FAQ, Contacto | Tarjetas numeradas, acordeón nativo, botones de contacto |
+| Sobre mí | Bio + ficha, **línea de tiempo profesional** que se dibuja con el scroll y contador fijo de año, herramientas por área |
 
 ## Movimiento
 
-- **Una idea por animación**, siempre ligada al contenido: el caos se ordena, la línea avanza con vos, la operación de Mozart viaja del chat al libro, las velas de Iron Horse se dibujan y la IA interpreta al final.
-- Curvas: `cubic-bezier(0.16, 1, 0.3, 1)` (salidas largas) y un resorte suave para hovers.
-- Las animaciones continuas son chicas (pipeline del hero, íconos de pasos). Las demos se pausan fuera de pantalla.
-- `prefers-reduced-motion`: sin animaciones; todo se muestra en su estado final.
+- **Una idea por animación**, siempre ligada al contenido:
+  - el caos se ordena;
+  - la línea avanza con vos;
+  - las barras de horas crecen al verse;
+  - la operación de Mozart viaja del chat al libro.
+- **Curvas:** `cubic-bezier(0.16, 1, 0.3, 1)` para las salidas largas y un resorte suave para los hovers.
+- **`prefers-reduced-motion`:** no hay animaciones y todo se muestra en su estado final.
 
 ## Fotos
 
-Hoy solo se usa el retrato (400 × 400, nunca estirado), enmarcado en un arco. Todas las fotos pasan por `scripts/process-photos.mjs` con el mismo grade cálido. Las secciones de deporte usan ilustraciones propias (mapa de The Speed Project, altimetría del Lanín) hasta que haya fotos que pasen la curaduría (ver `PENDIENTES.md`).
+- **Uso actual:** solo el retrato. El original es de 400 × 400, así que nunca se muestra más grande que eso.
+- **Tratamiento común:** todas las fotos pasan por `scripts/process-photos.mjs` con el mismo grade cálido. Ese script también genera las imágenes OG con la paleta nueva.
