@@ -181,6 +181,12 @@ components:
     typography: "{typography.body-sm}"
     rounded: "{rounded.full}"
     height: 32px
+  service-toggle-open:
+    backgroundColor: "{colors.on-surface}"
+    textColor: "{colors.surface}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    height: 40px
   stat-value:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.on-surface}"
@@ -378,7 +384,7 @@ La profundidad se sugiere, no se dibuja: 1) espacio, 2) reglas finas de 1 px (`b
 
 **Logo.** El asterisco de ocho rayos de Argos (`design/logo-mark.svg`: 8 rayos a 45°, cada uno un trapecio de 1.8 u en el centro y 9.6 u en la punta, lienzo de 100 u) + wordmark "Nacho Guerin" en Inter 600 (−0.035em). Siempre en tinta (`currentColor`), sin fondo ni contenedor. Nunca de color, con gradiente, rotado como pose fija, deformado ni con otra cantidad de rayos. En el hero el asterisco es el centro del diagrama: solo, del tamaño del nodo, girando muy lento (80 s por vuelta) con el pulso en acento alrededor.
 
-**Diagrama.** Nodos con borde `border-strong` sobre `surface-elevated`, líneas de 1.25 px en tinta al 28 %, el nodo central sólido en tinta (`diagram-hub`). Lo que se mueve porque el sistema trabaja (paquetes, pulso, paso activo) va en acento. Todo lo demás, quieto y en tinta.
+**Diagrama.** Nodos con borde `border-strong` sobre `surface-elevated`, líneas de 1.25 px en tinta al 28 %, el nodo central sólido en tinta (`diagram-hub`). Lo que se mueve porque el sistema trabaja (paquetes, pulso) va en acento. Todo lo demás, quieto y en tinta.
 
 **Antes / después.** El "antes" usa contorno punteado y texto `on-surface-muted`; el "después", tarjeta llena con dato en mono. La diferencia la hacen la forma y el peso, no el color.
 
@@ -387,6 +393,8 @@ La profundidad se sugiere, no se dibuja: 1) espacio, 2) reglas finas de 1 px (`b
 **Horas hombre.** Barra manual en brasa (`horas-manual`), su rango hasta el máximo en ocre (`horas-rango`), barra automatizada en azafrán (`horas-auto`), con la cifra en mono al lado (rampa del alba = tiempo).
 
 **Antes / después en servicios.** La etiqueta "Antes" es un relleno bermellón con papel (`estado-antes`): el extremo urgente de la rampa. "Después" es tinta llena con un punto (ok).
+
+**Servicio expandible.** Cada servicio es una tarjeta (`card`) que se abre como acordeón nativo (`<details>`, uno abierto a la vez, funciona sin JavaScript). Cerrada muestra solo número en mono, título y una línea simple, más el botón "Ver más" en contorno `border-strong`. Abierta, el botón pasa a tinta llena (`service-toggle-open`) y aparecen, siempre en el mismo orden: Qué es · Por qué lo necesitás · Tu ventaja competitiva · Qué incluye (✓ en tinta) · Ejemplo real (bloque `surface-subtle`, con enlace al caso si existe) · Herramientas (chips). Al abrirse, la ilustración pasa sola de "Antes" a "Después". Se escribe para quien no sabe de tecnología: palabras simples, nada de siglas sin explicar.
 
 **Tarjetas.** `surface-elevated`, borde `border`, radio 22, padding 32, sin sombra. Solo para objetos comparables (un proyecto, un servicio).
 

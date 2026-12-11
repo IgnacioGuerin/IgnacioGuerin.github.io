@@ -1,6 +1,6 @@
 export type Lang = "es" | "en";
 export type MilestoneKind = "trabajo" | "estudio" | "proyecto" | "presente";
-export type ServiceId = "web" | "martech" | "datos" | "ia";
+export type ServiceId = "automatizacion" | "agentes" | "geo" | "datos" | "medicion";
 export type ProjectSlug = "mozart" | "argos" | "toolflip" | "iron-horse";
 
 export interface Milestone {
@@ -64,22 +64,44 @@ export interface Dict {
       after: string;
       inputs: [string, string, string, string];
       inputsShort: [string, string, string, string];
-      steps: [string, string, string, string, string];
       hub: string;
-      outputs: { label: string; data: string; time?: boolean }[];
+      /** Salidas: los servicios en palabras simples; la de tiempo lleva el dato en mono. */
+      outputs: { label: string; data?: string; time?: boolean }[];
       projects: string;
       projectsLabel: string;
     };
   };
-  steps: { kicker: string; title: string; intro: string; items: { title: string; text: string }[] };
   services: {
     kicker: string;
     title: string;
     intro: string;
-    before: string;
-    after: string;
-    toggleAria: string;
-    items: { id: ServiceId; title: string; line: string; before: string[]; after: string[]; tools: string[] }[];
+    /** Etiquetas del acordeón (iguales para todos los servicios). */
+    labels: {
+      more: string;
+      less: string;
+      what: string;
+      why: string;
+      edge: string;
+      includes: string;
+      example: string;
+      seeCase: string;
+      tools: string;
+      before: string;
+      after: string;
+    };
+    items: {
+      id: ServiceId;
+      title: string;
+      /** Una línea simple, para quien no sabe de tecnología. */
+      line: string;
+      what: string;
+      why: string;
+      edge: string;
+      includes: string[];
+      /** Ejemplo de un proyecto propio (sin inventar datos). */
+      example: { text: string; project?: ProjectSlug };
+      tools: string[];
+    }[];
   };
   about: {
     meta: { title: string; description: string };
