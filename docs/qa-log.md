@@ -91,3 +91,26 @@ Resultado local:
 - **Capturas:** 8 combinaciones sin desbordes, sin errores de consola y con el tema esperado aplicado.
 - **Datos sensibles:** `check:sensitive` limpio.
 - **Lighthouse mobile local:** Performance 92–93, y 100 en Accesibilidad, Best Practices y SEO, en `/`, `/en/`, `/sobre-mi/` y `/en/about/`.
+
+## Pasada 5 · URL publicada · 2026-12-11
+
+- **Rutas:**
+  - 200 en `/`, `/en/`, `/sobre-mi/`, `/en/about/`, los casos de estudio, `sitemap.xml`, la OG nueva y el favicon.
+  - `/no-existe/` devuelve la 404 propia.
+- **Sin carreras:** ni la home ni "Sobre mí" (ES/EN) mencionan maratones, The Speed Project, Ushuaia, Lanín, Ironman ni km de carrera.
+- **Capturas** (`docs/screenshots/`, tomadas sobre https://ignacioguerin.github.io):
+  - 8 combinaciones: ES/EN, desktop/mobile, claro/oscuro.
+  - Sin desbordes, sin errores de consola, sin requests fallidos y con el tema correcto aplicado.
+- **Tema:** el interruptor cambia de claro a oscuro y la elección se mantiene al navegar a otra página. El `aria-label` se actualiza.
+- **Anclas:** 8/8 a 88 px exactos (desktop y menú mobile).
+- **Contacto:** ni el email ni el teléfono aparecen en el HTML publicado.
+- **Lighthouse mobile en GitHub Pages:**
+
+| Página | Performance | Accesibilidad | Best Practices | SEO |
+|---|---|---|---|---|
+| `/` | 96 · 97 · 97 (mediana **97**) | 100 | 100 | 100 |
+| `/en/` | 97 · 97 · 96 (mediana **97**) | 100 | 100 | 100 |
+| `/sobre-mi/` · `/en/about/` | 96 · 97 | 100 | 100 | 100 |
+| `/proyectos/mozart/` | 98 | 100 | 100 | 100 |
+
+  LCP 2,4–2,6 s, TBT 40–130 ms, CLS 0.
